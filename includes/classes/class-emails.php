@@ -38,7 +38,7 @@ class class_uv_emails{
 		//$site_name = get_bloginfo('name');
 
 		$headers = "";
-		$headers .= "From: ".$email_from_name." ".$email_from." \r\n";
+		$headers .= "From: ".$email_from_name." <".$email_from."> \r\n";
 		$headers .= "MIME-Version: 1.0\r\n";
 		$headers .= "Content-Type: text/html; charset=ISO-8859-1\r\n";
 

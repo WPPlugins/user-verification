@@ -27,6 +27,7 @@ class class_uv_emails_templates  {
 		
 			
 			$uv_email_templates_data = get_option( 'uv_email_templates_data' );
+			
 			if(empty($uv_email_templates_data)){
 				
 				$class_uv_emails = new class_uv_emails();
@@ -48,7 +49,7 @@ class class_uv_emails_templates  {
 			
 			//$templates_data = $this->uv_email_templates_data();
 		
-			$html.= '<div class="templates_editor expandable">';		
+			$html.= '<div class="templates_editor uv-expandable">';		
 			foreach($templates_data as $key=>$templates){
 				
 				if(!empty($templates['email_to'])){
@@ -96,7 +97,9 @@ class class_uv_emails_templates  {
 				
 				
 				$html.= '<div class="items template '.$key.'">';
-				$html.= '<div class="header"><span class="remove"><i class="fa fa-times"></i></span>'.$templates['name'].'</div>';
+				$html.= '<div class="header"><span class="expand-collapse"><i class="fa fa-expand"></i><i class="fa fa-compress"></i></span>'.$templates['name'].'</div>';
+							
+				
 				$html.= '<input type="hidden" name="uv_email_templates_data['.$key.'][name]" value="'.$templates['name'].'" />';				
 									
 				$html.= '<div class="options">';
@@ -127,7 +130,7 @@ class class_uv_emails_templates  {
 				
 				
 					
-				$html.= '<label>'.__('Email To:', UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<label>'.__('Email To: (Copy)', UV_TEXTDOMAIN).'<br/>';	// .options				
 				$html.= '<input placeholder="hello_1@hello.com,hello_2@hello.com" type="text" name="uv_email_templates_data['.$key.'][email_to]" value="'.$email_to.'" />';	// .options	
 				$html.= '</label><br /><br />';		
 
@@ -195,11 +198,12 @@ class class_uv_emails_templates  {
 		$html.= '<div id="icon-tools" class="icon32"><br></div><h2>'.__(UV_PLUGIN_NAME.' - Emails Templates', UV_TEXTDOMAIN).'</h2>';	
 		$html.= '<form  method="post" action="'.str_replace( '%7E', '~', $_SERVER['REQUEST_URI']).'">';		
 		$html.= '<input type="hidden" name="uv_hidden" value="Y">';			
-		$html.= '<div class="para-settings job-bm-emails-templates">';
+		$html.= '<div class="para-settings uv-emails-templates">';
 		$html.= $this->uv_templates_editor();
 		$html.= '<p class="submit">
                     <input class="button button-primary" type="submit" name="Submit" value="'.__('Save Changes',UV_TEXTDOMAIN ).'" />
-                    <input class="reset-email-templates button" type="button" value="'.__('Reset',UV_TEXTDOMAIN ).'" /></p>';
+                    <input class="reset-email-templates button" type="button" value="'.__('Reset',UV_TEXTDOMAIN ).'" />
+					</p>';
 		$html.= '</form>';
 
 		$class_uv_emails = new class_uv_emails();

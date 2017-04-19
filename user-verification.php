@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.0
+Version: 1.0.1
 Text Domain: user-verification
 Author: pickplugins
 Author URI: http://pickplugins.com
@@ -92,15 +92,16 @@ class UserVerification{
 		wp_localize_script( 'uv_admin_js', 'uv_ajax', array( 'uv_ajaxurl' => admin_url( 'admin-ajax.php')));
 		
 		wp_enqueue_style('uv_admin_style', UV_PLUGIN_URL.'assets/admin/css/style.css');
-	
+		wp_enqueue_style('uv-expandable', UV_PLUGIN_URL.'assets/admin/css/uv-expandable.css');	
 		
 		// ParaAdmin
-		wp_enqueue_script('uv_ParaAdmin', plugins_url( '/assets/global/ParaAdmin/ParaAdmin.js' , __FILE__ ) , array( 'jquery' ));		
+		//wp_enqueue_script('uv_ParaAdmin', plugins_url( '/assets/global/ParaAdmin/ParaAdmin.js' , __FILE__ ) , array( 'jquery' ));		
 		wp_enqueue_style('uv_paraAdmin', UV_PLUGIN_URL.'assets/global/ParaAdmin/ParaAdmin.css');
 		
 		// Global
 		wp_enqueue_style('font-awesome', UV_PLUGIN_URL.'assets/global/css/font-awesome.css');
 		wp_enqueue_style('uv_global_style', UV_PLUGIN_URL.'assets/global/css/style.css');
+	
 		
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_script( 'uv_color_picker', plugins_url('/assets/admin/js/color-picker.js', __FILE__ ), array( 'wp-color-picker' ), false, true );

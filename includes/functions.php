@@ -8,6 +8,25 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 	
 	
 	
+	
+	function user_verification_reset_email_templates( ) {
+		
+		if(current_user_can('manage_options')){
+			
+			delete_option('uv_email_templates_data');
+			
+			}
+		
+		
+		}	
+	
+	
+	add_action('wp_ajax_user_verification_reset_email_templates', 'user_verification_reset_email_templates');
+	add_action('wp_ajax_nopriv_user_verification_reset_email_templates', 'user_verification_reset_email_templates');
+	
+	
+	
+	
 
 	function uv_filter_check_activation( ) {
 		
@@ -133,7 +152,7 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 		$link 		= isset( $args['link'] ) ? $args['link'] : '';
 		$user_info 	= get_userdata( $user_id );
 		
-		update_option( 'uv_check_data', $action );
+		//update_option( 'uv_check_data', $action );
 
 		if( empty( $action ) ) return false; 
 		
@@ -177,19 +196,23 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 		$enable 			= strtr( $message_data['enable'], $parametar_vars );	
 		
 		
-		$emails = array();
-		$emails[] = $email_to;
-		$emails[] = $email_to_add;
+		//$emails = array();
+		//$emails[] = $email_to;
+		//$emails[] = $email_to_add;
 		
 		$headers = "";
 		$headers .= "From: ".$email_from_name." <".$email_from."> \r\n";
+		$headers .= "Bcc: ".$email_to." \r\n";		
 		$headers .= "MIME-Version: 1.0\r\n";
 		$headers .= "Content-Type: text/html; charset=ISO-8859-1\r\n";
 
-
-
-		$status = wp_mail( $emails, $email_subject, $email_body, array('Content-Type: text/html; charset=ISO-8859-1\r\n') );
-		update_option( 'uv_check_data', $status );
+		$attachments = '';	
+		
+		$status = wp_mail( $email_to_add, $email_subject, $email_body, $headers, $attachments );
+		
+		//$status = wp_mail($email_to, $subject, $email_body, $headers, $attachments);
+		
+		//update_option( 'uv_check_data', $status );
 		
 		return $status;
 	}

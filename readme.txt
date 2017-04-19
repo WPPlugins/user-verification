@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.7
-	Stable tag: 1.0.0
+	Stable tag: 1.0.1
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,9 @@ Pluign is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+
+= 1.0.1 =
+* 16/04/2016 Email form name and email address fixed.
 
 = 1.0.0 =
 * 07/11/2016 Initial release.
