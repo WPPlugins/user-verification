@@ -23,13 +23,29 @@ class class_uv_settings_page  {
 		
 		$section_options = array(
 			
-			// 'uv_question_item_per_page'=>array(
-				// 'css_class'=>'uv_question_item_per_page',					
-				// 'title'=>__('Question - Item per Page',UV_TEXTDOMAIN),
-				// 'option_details'=>__('Question per page in Question Archive page. <br>Default: 10.',UV_TEXTDOMAIN),						
-				// 'input_type'=>'text', 
-				// 'placeholder'=>'10',
-			// ),
+
+             'user_verification_verification_page'=>array(
+                    'css_class'=>'user_verification_verification_page',
+                    'title'=>__('verification page?',UV_TEXTDOMAIN),
+                    'option_details'=>__('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.',UV_TEXTDOMAIN),
+                    'input_type'=>'select',
+                    'input_values'=>'',
+                    'input_args'=> user_verification_get_pages_list(),
+                 ),
+
+
+            'user_verification_redirect_verified'=>array(
+                'css_class'=>'user_verification_redirect_verified',
+                'title'=>__('Redirect after verification?',UV_TEXTDOMAIN),
+                'option_details'=>__('Redirect page after successfully verified account.',UV_TEXTDOMAIN),
+                'input_type'=>'select',
+                'input_values'=>'',
+                'input_args'=> user_verification_get_pages_list(),
+            ),
+
+
+
+
 			// 'uv_question_excerpt_length'=>array(
 				// 'css_class'=>'uv_question_excerpt_length',					
 				// 'title'=>__('Question - Excerpt Length in Question Archive',UV_TEXTDOMAIN),
@@ -55,11 +71,11 @@ class class_uv_settings_page  {
 			// ),
 			
 		);	
-		$options['<i class="fa fa-question-circle"></i> '.__('Question',UV_TEXTDOMAIN)] = apply_filters( 'uv_settings_archive_options', $section_options );
+		$options['<i class="fa fa-question-circle"></i> '.__('Options',UV_TEXTDOMAIN)] = apply_filters( 'uv_settings_archive_options', $section_options );
 
 		
 		$options = apply_filters( 'uv_filter_settings_options', $options );
-		
+
 		return $options;
 	}
 	

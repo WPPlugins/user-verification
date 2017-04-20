@@ -8,7 +8,7 @@
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
 
-class class_uv_settings  {
+class class_user_verification_settings{
 	
 	public function __construct(){
 
@@ -17,11 +17,11 @@ class class_uv_settings  {
 	
 	public function admin_menu() {
 		
-		add_menu_page( __( 'Email Templates', UV_TEXTDOMAIN ), __( 'User Verification', UV_TEXTDOMAIN ), 'manage_options', 'email_template', array( $this, 'email_template' ),'dashicons-hammer',72);	
+		add_menu_page( __( 'User Verification', UV_TEXTDOMAIN ), __( 'User Verification', UV_TEXTDOMAIN ), 'manage_options', 'user-verification', array( $this, 'settings' ), 'dashicons-shield-alt');
 		
-		//add_submenu_page( 'uv-settings', __( 'Email Templates', UV_TEXTDOMAIN ), __( 'Email Templates', UV_TEXTDOMAIN ), 'manage_options', 'email-template', array( $this, 'email_template' ) );			
-		
-	}
+		add_submenu_page( 'user-verification', __( 'Email Templates', UV_TEXTDOMAIN ), __( 'Email Templates', UV_TEXTDOMAIN ), 'manage_options', 'uv-email-template', array( $this, 'email_template' ) );
+
+    }
 	
 	public function settings(){
 		
@@ -34,5 +34,7 @@ class class_uv_settings  {
 	}	
 	
 	
-} new class_uv_settings();
+}
+
+new class_user_verification_settings();
 

@@ -5,8 +5,72 @@
 */
 
 if ( ! defined('ABSPATH')) exit;  // if direct access 
-	
-	
+
+
+
+function user_verification_admin_notices(){
+
+    $html= '';
+
+    $uv_option_update = get_option('uv_option_update');
+
+    if($uv_option_update=='done'):
+
+    else:
+
+        if(isset($_GET['_wpnonce']) && wp_verify_nonce( sanitize_text_field($_GET['_wpnonce']), 'uv_option_update' ) ){
+
+            update_option('uv_option_update','done');
+
+        }
+
+        $html.= '<div class="update-nag">';
+
+        $html.= "We have update plugin, please review <a href='".wp_nonce_url(admin_url('admin.php?page=user-verification'), 'uv_option_update')."'>User Verification - Settings</a>";
+
+
+        $html.= '</div>';
+
+
+    endif;
+
+
+
+
+   // if(wp_verify_nonce( $nonce, 'plugin_slug_license' )) {}
+
+
+
+
+
+
+    echo $html;
+}
+
+add_action('admin_notices', 'user_verification_admin_notices');
+
+
+
+
+
+
+
+
+ function user_verification_get_pages_list() {
+    $array_pages[''] = __('None', UV_TEXTDOMAIN);
+
+    foreach( get_pages() as $page )
+        if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
+
+    return $array_pages;
+}
+
+
+
+
+
+
+
 	
 	
 	function user_verification_reset_email_templates( ) {
@@ -26,35 +90,141 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 	
 	
 	
-	
+	add_shortcode('user_verification_check', 'uv_filter_check_activation');
 
-	function uv_filter_check_activation( ) {
-		
-		if( isset( $_GET['activation_key'] ) ) $activation_key = $_GET['activation_key'];
-		else return;
-		
-		global $wpdb;
-		
-		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->usermeta WHERE meta_value = %s", $activation_key ) );
-		if( empty( $meta_data ) ) {
-			
-			uv_show_box_key_error();
-			return;
-		}
+	function uv_filter_check_activation() {
 
-		$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true ); 
-		
-		if( $user_activation_status != 0 ) {
-			
-			uv_show_box_key_expired();
-			return;
-		}
-		
-		uv_show_box_finished();
-		update_user_meta( $meta_data->user_id, 'user_activation_status', 1 ); 	
+	    $html = '<div class="user-verification check">';
+
+
+		if( isset( $_GET['activation_key'] ) ){
+            $activation_key = sanitize_text_field($_GET['activation_key']);
+
+
+
+            global $wpdb;
+            $table = $wpdb->prefix . "usermeta";
+
+            $meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
+
+            if( empty( $meta_data ) ) {
+
+                $html.= '<div class="wrong-key"><i class="fa fa-times" aria-hidden="true"></i> Wrong activation key.</div>';
+
+                //uv_show_box_key_error();
+               // return;
+                }
+            else{
+                //echo '<pre>'.var_export($activation_key, true).'</pre>';
+
+                    $user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
+
+                    if( $user_activation_status != 0 ) {
+
+                        $html.= '<div class="expired"><i class="fa fa-calendar-times-o" aria-hidden="true"></i> Your key is expired.</div>';
+                        //uv_show_box_key_expired();
+                        // return;
+                        }
+                    else {
+
+                            $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
+                            $redirect_page_url = get_permalink($user_verification_redirect_verified);
+
+                            if(!empty($user_verification_redirect_verified)):
+
+                                $html.= '<div class="verified"><i class="fa fa-check-square-o" aria-hidden="true"></i> Your account is now verified.</div>';
+                                // uv_show_box_finished();
+                                update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
+
+                                $html.= "<script>
+    
+                                    jQuery(document).ready(function($){
+                                    //console.log('$redirect_page_url');
+                                    window.location.href = '$redirect_page_url';
+                                        
+                                    })
+                                    
+                                    
+                                    </script>";
+
+                            else:
+
+                            endif;
+
+                    }
+
+                }
+            }
+
+        elseif (isset( $_GET['uv_action']) && isset($_GET['id'])){
+
+            $uv_action = sanitize_text_field($_GET['uv_action']);
+            $user_id = (int) sanitize_text_field($_GET['id']);
+
+            if($uv_action=='resend'):
+
+                $user_activation_key = md5(uniqid('', true) );
+
+                update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
+
+                $user_verification_verification_page = get_option('user_verification_verification_page');
+                $verification_page_url = get_permalink($user_verification_verification_page);
+
+                $user_data 	= get_userdata( $user_id );
+                $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
+                // $message 	= "<h3>Please verify your account by clicking the link below</h3>";
+                // $message   .= "<a href='$link' style='padding:10px 25px; background:#16A05C; color:#fff;font-size:17px;text-decoration:none;'>Activate</a>";
+                // $headers 	= array('Content-Type: text/html; charset=UTF-8');
+
+                uv_mail(
+                    $user_data->user_email,
+                    array(
+                        'action' 	=> 'email_confirmed',
+                        'user_id' 	=> $user_id,
+                        'link'		=> $link
+                    )
+                );
+
+
+                $html.= '<div class="resend"><i class="fa fa-paper-plane" aria-hidden="true"></i> Activation email sent.</div>';
+
+            endif;
+
+        }
+
+
+        else{
+            $html.= '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Sorry! invalid activation key.';
+
+            //return $html;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        $html.= '</div>';
+
+		return $html;
+
+
 	}			 
 
-	add_action( 'wp_footer', 'uv_filter_check_activation', 100 ); 
+	//add_action( 'wp_footer', 'uv_filter_check_activation', 100 );
 
 	
 	
@@ -70,10 +240,13 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 		
 		$user_activation_key = md5(uniqid('', true) );
 		
-		update_user_meta( $user_id, 'user_activation_key', $user_activation_key ); 
-		
+		update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
+
+        $user_verification_verification_page = get_option('user_verification_verification_page');
+        $verification_page_url = get_permalink($user_verification_verification_page);
+
 		$user_data 	= get_userdata( $user_id );
-		$link 		= get_site_url().'/?activation_key='.$user_activation_key;
+		$link 		= $verification_page_url.'?activation_key='.$user_activation_key;
 		// $message 	= "<h3>Please verify your account by clicking the link below</h3>";
 		// $message   .= "<a href='$link' style='padding:10px 25px; background:#16A05C; color:#fff;font-size:17px;text-decoration:none;'>Activate</a>";
 		// $headers 	= array('Content-Type: text/html; charset=UTF-8');
@@ -91,8 +264,9 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 		// uv_mail( $user_data->user_email, 'Verify Your Account', $message );
 		
 		uv_show_box_resend_email();
-	}			 
-	add_action( 'wp_footer', 'uv_filter_resend_activation_link', 101 ); 
+	}
+
+	//add_action( 'wp_footer', 'uv_filter_resend_activation_link', 101 );
 
 	
 	
@@ -117,17 +291,21 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 		$user_activation_status = get_user_meta( $user->ID, 'user_activation_status', true ); 
 		
 		if( $user_activation_status == 0 && $user->ID != 1 ) {
-			
-			$resend_link = get_site_url().'?uv_action=resend&id='. $user->ID;
+
+            $user_verification_verification_page = get_option('user_verification_verification_page');
+            $verification_page_url = get_permalink($user_verification_verification_page);
+
+
+			$resend_link = $verification_page_url.'?uv_action=resend&id='. $user->ID;
 			
 			$message = apply_Filters(
 				'account_lock_message', 
 				sprintf(
 					'<strong>%s</strong> %s <a href="%s">%s</a>', 
 					'Error:', 
-					'Verified your Email first !',
+					'Verify your email first !',
 					$resend_link,
-					'Resend Verification Email'
+					'Resend verification email'
 				), 
 				$username
 			);

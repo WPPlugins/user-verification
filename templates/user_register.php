@@ -11,7 +11,7 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 
 	while ( have_posts() ) : the_post(); 
 	?>
-	<div itemscope itemtype="http://schema.org/Question" id="question-<?php the_ID(); ?>" <?php post_class('single-question entry-content'); ?>>
+	<div id="question-<?php the_ID(); ?>" <?php post_class('single-question entry-content'); ?>>
         
     <?php do_action('uv_action_single_question_main'); ?>
 

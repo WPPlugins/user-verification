@@ -2,58 +2,25 @@
 /* CSS Document */
 
 
-
-
-/* Popup Boxes */
-
-.uv_popup_box_container {
-    background: none repeat scroll 0 0 rgba(0, 0, 0, 0.3);
-    height: 100%;
-    left: 0;
-    position: fixed;
-    text-align: center;
-    top: 0;
-    width: 100%;
-    z-index: 9999;
-}
-
-.uv_popup_box_container .uv_popup_box_content {
-    background: none repeat scroll 0 0 rgb(255, 255, 255);
-    height: auto;
-    margin: 0 auto;
+.user-verification{}
+.user-verification {
+    background: #eeeeee none repeat scroll 0 0;
     padding: 20px;
-    position: relative;
-    text-align: center;
-    top: 20%;
-    width: 280px;
-    border-radius: 15px;
-    box-shadow: 0 10px 8px rgba(100, 100, 100, 0.9);
 }
 
-.uv_popup_box_container .uv_popup_box_content .uv_popup_box_close {
-    font-size: 35px;
-    color: #3A3A36;
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    cursor: pointer;
+.user-verification .wrong-key {
+    color: #ff6060;
+}
+.user-verification .expired {
+    color: #238bf9;
 }
 
-.uv_popup_box_container .uv_popup_box_content .uv_popup_box_close:hover {
-    color: #e27d7d;
+.user-verification .verified {
+    color: #19ad0c;
 }
 
-.uv_popup_box_container .uv_popup_box_content .fa-exclamation-triangle {
-    font-size: 50px;
-    padding: 25px 0;
-    color: #e27d7d;
-}
 
-.uv_popup_box_container .uv_popup_box_content .fa-check-square {
-    font-size: 50px;
-    padding: 25px 0;
-    color: #16A05C;
-}
+
 
 
 
