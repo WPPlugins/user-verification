@@ -130,11 +130,12 @@ add_action('admin_notices', 'user_verification_admin_notices');
                             $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
                             $redirect_page_url = get_permalink($user_verification_redirect_verified);
 
-                            if(!empty($user_verification_redirect_verified)):
+                        $html.= '<div class="verified"><i class="fa fa-check-square-o" aria-hidden="true"></i> Your account is now verified.</div>';
+                        // uv_show_box_finished();
+                        update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 
-                                $html.= '<div class="verified"><i class="fa fa-check-square-o" aria-hidden="true"></i> Your account is now verified.</div>';
-                                // uv_show_box_finished();
-                                update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
+
+                            if(!empty($user_verification_redirect_verified)):
 
                                 $html.= "<script>
     

@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.7
-	Stable tag: 1.0.2
+	Stable tag: 1.0.3
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Pluign is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.3 =
+* 20/04/2016 add - redirection is not mandatory, when  Redirect after verification > None.
 
 = 1.0.2 =
 * 20/04/2016 add - add settings page.
