@@ -25,10 +25,7 @@ function user_verification_admin_notices(){
         }
 
         $html.= '<div class="update-nag">';
-
         $html.= "We have update plugin, please review <a href='".wp_nonce_url(admin_url('admin.php?page=user-verification'), 'uv_option_update')."'>User Verification - Settings</a>";
-
-
         $html.= '</div>';
 
 
@@ -109,7 +106,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 
             if( empty( $meta_data ) ) {
 
-                $html.= '<div class="wrong-key"><i class="fa fa-times" aria-hidden="true"></i> Wrong activation key.</div>';
+                $html.= '<div class="wrong-key"><i class="fa fa-times" aria-hidden="true"></i> '.__('Wrong activation key.', UV_TEXTDOMAIN).'</div>';
 
                 //uv_show_box_key_error();
                // return;
@@ -121,7 +118,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 
                     if( $user_activation_status != 0 ) {
 
-                        $html.= '<div class="expired"><i class="fa fa-calendar-times-o" aria-hidden="true"></i> Your key is expired.</div>';
+                        $html.= '<div class="expired"><i class="fa fa-calendar-times-o" aria-hidden="true"></i> '.__('Your key is expired.', UV_TEXTDOMAIN).'</div>';
                         //uv_show_box_key_expired();
                         // return;
                         }
@@ -130,7 +127,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
                             $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
                             $redirect_page_url = get_permalink($user_verification_redirect_verified);
 
-                        $html.= '<div class="verified"><i class="fa fa-check-square-o" aria-hidden="true"></i> Your account is now verified.</div>';
+                        $html.= '<div class="verified"><i class="fa fa-check-square-o" aria-hidden="true"></i> '.__('Your account is now verified.', UV_TEXTDOMAIN).'</div>';
                         // uv_show_box_finished();
                         update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 
@@ -187,7 +184,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
                 );
 
 
-                $html.= '<div class="resend"><i class="fa fa-paper-plane" aria-hidden="true"></i> Activation email sent.</div>';
+                $html.= '<div class="resend"><i class="fa fa-paper-plane" aria-hidden="true"></i> '.__('Activation email sent.', UV_TEXTDOMAIN).'</div>';
 
             endif;
 
@@ -195,25 +192,10 @@ add_action('admin_notices', 'user_verification_admin_notices');
 
 
         else{
-            $html.= '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Sorry! invalid activation key.';
+            $html.= '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i> '.__('Sorry! invalid activation key.', UV_TEXTDOMAIN);
 
             //return $html;
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -303,10 +285,10 @@ add_action('admin_notices', 'user_verification_admin_notices');
 				'account_lock_message', 
 				sprintf(
 					'<strong>%s</strong> %s <a href="%s">%s</a>', 
-					'Error:', 
-					'Verify your email first !',
+					__('Error:', UV_TEXTDOMAIN),
+					__('Verify your email first!', UV_TEXTDOMAIN),
 					$resend_link,
-					'Resend verification email'
+					__('Resend verification email',UV_TEXTDOMAIN )
 				), 
 				$username
 			);
@@ -410,7 +392,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 			<div class="uv_popup_box_content">
 				<span class="uv_popup_box_close"><i class="fa fa-times-circle-o"></i></span>
 				<i class="fa fa-check-square"></i>
-				<h3 class="uv_popup_box_data">Activation Email Sent.</h3>
+				<h3 class="uv_popup_box_data">'.__('Activation Email Sent.', UV_TEXTDOMAIN).'</h3>
 			</div>
 		</div>';
 	}
@@ -422,7 +404,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 			<div class="uv_popup_box_content">
 				<span class="uv_popup_box_close"><i class="fa fa-times-circle-o"></i></span>
 				<i class="fa fa-exclamation-triangle"></i>
-				<h3 class="uv_popup_box_data">Wrong activation Key !!!.</h3>
+				<h3 class="uv_popup_box_data">'.__('Wrong activation Key!', UV_TEXTDOMAIN).'</h3>
 			</div>
 		</div>';
 	}
@@ -434,7 +416,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 			<div class="uv_popup_box_content">
 				<span class="uv_popup_box_close"><i class="fa fa-times-circle-o"></i></span>
 				<i class="fa fa-check-square"></i>
-				<h3 class="uv_popup_box_data">Your account is now verified.</h3>
+				<h3 class="uv_popup_box_data">'.__('Your account is now verified.', UV_TEXTDOMAIN).'</h3>
 			</div>
 		</div>';
 	}
@@ -446,7 +428,7 @@ add_action('admin_notices', 'user_verification_admin_notices');
 			<div class="uv_popup_box_content">
 				<span class="uv_popup_box_close"><i class="fa fa-times-circle-o"></i></span>
 				<i class="fa fa-exclamation-triangle"></i>
-				<h3 class="uv_popup_box_data">Your key is Expired !!!</h3>
+				<h3 class="uv_popup_box_data">'.__('Your key is Expired!', UV_TEXTDOMAIN ).'</h3>
 			</div>
 		</div>';
 	}

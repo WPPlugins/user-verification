@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 4.7
-	Stable tag: 1.0.3
+	Tested up to: 4.8
+	Stable tag: 1.0.4
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,15 +48,18 @@ Pluign is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+= 1.0.4 =
+* 12/09/2017 add - ready for translation.
+
 = 1.0.3 =
-* 20/04/2016 add - redirection is not mandatory, when  Redirect after verification > None.
+* 20/04/2017 add - redirection is not mandatory, when  Redirect after verification > None.
 
 = 1.0.2 =
-* 20/04/2016 add - add settings page.
-* 20/04/2016 add - add shortcode for checking verification.
+* 20/04/2017 add - add settings page.
+* 20/04/2017 add - add shortcode for checking verification.
 
 = 1.0.1 =
-* 16/04/2016 Email form name and email address fixed.
+* 16/04/2017 Email form name and email address fixed.
 
 = 1.0.0 =
-* 07/11/2016 Initial release.
+* 07/11/2017 Initial release.
