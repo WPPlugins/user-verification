@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.4
+Version: 1.0.5
 Text Domain: user-verification
 Author: pickplugins
 Author URI: http://pickplugins.com

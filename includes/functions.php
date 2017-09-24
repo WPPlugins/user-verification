@@ -8,6 +8,66 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 
 
 
+
+add_filter( 'wp_login_errors', 'user_verification_registered_message', 10, 2 );
+
+function user_verification_registered_message( $errors, $redirect_to ) {
+
+	$user_verification_registered_message = get_option('user_verification_registered_message');
+
+	if( isset( $errors->errors['registered'] ) ) {
+		// Use the magic __get method to retrieve the errors array:
+		$tmp = $errors->errors;
+
+		// What text to modify:
+		$old = 'Registration complete. Please check your email.';
+		$new = $user_verification_registered_message;
+
+		// Loop through the errors messages and modify the corresponding message:
+		foreach( $tmp['registered'] as $index => $msg ){
+			if( $msg === $old )
+				$tmp['registered'][$index] = $new;
+		}
+		// Use the magic __set method to override the errors property:
+		$errors->errors = $tmp;
+
+		// Cleanup:
+		unset( $tmp );
+	}
+	return $errors;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function user_verification_admin_notices(){
 
     $html= '';

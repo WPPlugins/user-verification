@@ -41,9 +41,16 @@ class class_uv_settings_page  {
                 'input_type'=>'select',
                 'input_values'=>'',
                 'input_args'=> user_verification_get_pages_list(),
-            ),
+                ),
 
-
+             'user_verification_registered_message'=>array(
+	             'css_class'=>'user_verification_registered_message',
+	             'title'=>__('Message after registration completed',UV_TEXTDOMAIN),
+	             'option_details'=>__('change the default message "Registration complete. Please check your email".',UV_TEXTDOMAIN),
+	             'input_type'=>'text',
+	             'input_values'=>'Please check your email for verification link.',
+	             //'input_args'=> user_verification_get_pages_list(),
+             ),
 
 
 			// 'uv_question_excerpt_length'=>array(
