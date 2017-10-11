@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.5
+Version: 1.0.6
 Text Domain: user-verification
 Author: pickplugins
 Author URI: http://pickplugins.com
@@ -95,7 +95,7 @@ class UserVerification{
 		wp_enqueue_style('uv-expandable', UV_PLUGIN_URL.'assets/admin/css/uv-expandable.css');	
 		
 		// ParaAdmin
-		//wp_enqueue_script('uv_ParaAdmin', plugins_url( '/assets/global/ParaAdmin/ParaAdmin.js' , __FILE__ ) , array( 'jquery' ));		
+		wp_enqueue_script('uv_ParaAdmin', plugins_url( '/assets/global/ParaAdmin/ParaAdmin.js' , __FILE__ ) , array( 'jquery' ));		
 		wp_enqueue_style('uv_paraAdmin', UV_PLUGIN_URL.'assets/global/ParaAdmin/ParaAdmin.css');
 		
 		// Global
@@ -106,8 +106,6 @@ class UserVerification{
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_script( 'uv_color_picker', plugins_url('/assets/admin/js/color-picker.js', __FILE__ ), array( 'wp-color-picker' ), false, true );
 	}
-	
-	
 } 
 
 new UserVerification();

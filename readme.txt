@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.8
-	Stable tag: 1.0.5
+	Stable tag: 1.0.6
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,13 +14,13 @@
 
 Protect your website from spam user and stop instant access by using spam email address, by this plugin user will need to verify their email before login to your website.
 
-### User Verification by http://www.pickplugins.com
+### User Verification by [http://www.pickplugins.com](http://www.pickplugins.com)
 
 
 
 <strong>Translation</strong>
 
-Pluign is translation ready , please find the 'en.po' for default translation file under 'languages' folder and add your own translation. you can also contribute in translation, please contact us http://www.pickplugins.com/contact/
+Plugin is translation ready , please find the 'en.po' for default translation file under 'languages' folder and add your own translation. you can also contribute in translation, please contact us http://www.pickplugins.com/contact/
 
 
 
@@ -48,9 +48,14 @@ Pluign is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+= 1.0.6 =
+* 24/09/2017 add - compatibility with WooCommerce.
+* 24/09/2017 add - custom message option panel.
+* 24/09/2017 add - Block spam registration by domain.
+* 24/09/2017 add - Block registration by username.
 
 = 1.0.5 =
-* 16/09/2017 add - Message after registration completed.
+16/09/2017 add – Message after registration completed.
 
 = 1.0.4 =
 * 12/09/2017 add - ready for translation.
@@ -67,3 +72,5 @@ Pluign is translation ready , please find the 'en.po' for default translation fi
 
 = 1.0.0 =
 * 07/11/2017 Initial release.
+
+

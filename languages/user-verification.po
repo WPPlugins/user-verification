@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: User Verification\n"
-"POT-Creation-Date: 2017-09-12 23:26+0600\n"
-"PO-Revision-Date: 2017-09-12 23:26+0600\n"
+"POT-Creation-Date: 2017-09-24 14:35+0600\n"
+"PO-Revision-Date: 2017-09-24 14:35+0600\n"
 "Last-Translator: \n"
 "Language-Team: pickplugins <support@pickplugins.com>\n"
 "Language: en\n"
@@ -57,40 +57,57 @@ msgstr ""
 msgid "Email Templates"
 msgstr ""
 
-#: includes/functions.php:60
+#: includes/functions.php:159
+msgid "Blocked Domains"
+msgstr ""
+
+#: includes/functions.php:160
+msgid "One domain per line. wihtout http:// or https://"
+msgstr ""
+
+#: includes/functions.php:173
+msgid "Blocked Usernames"
+msgstr ""
+
+#: includes/functions.php:174
+msgid "Press Plus button to add new option"
+msgstr ""
+
+#: includes/functions.php:247
 msgid "None"
 msgstr ""
 
-#: includes/functions.php:112
-msgid "Wrong activation key."
+#: includes/functions.php:270 includes/functions.php:524
+msgid "Invalid activation Key"
 msgstr ""
 
-#: includes/functions.php:124
-msgid "Your key is expired."
+#: includes/functions.php:274
+msgid "Your key is expired"
 msgstr ""
 
-#: includes/functions.php:133 includes/functions.php:422
-msgid "Your account is now verified."
+#: includes/functions.php:278 includes/functions.php:535
+#: includes/functions.php:546
+msgid "Your account is now verified"
 msgstr ""
 
-#: includes/functions.php:190
-msgid "Activation email sent."
+#: includes/functions.php:282
+msgid "Activation email sent, Please check latest item on email inbox"
 msgstr ""
 
-#: includes/functions.php:198
-msgid "Sorry! invalid activation key."
+#: includes/functions.php:422
+msgid "Verify your email first!"
 msgstr ""
 
-#: includes/functions.php:398
-msgid "Activation Email Sent."
+#: includes/functions.php:428
+msgid "Error:"
 msgstr ""
 
-#: includes/functions.php:410
-msgid "Wrong activation Key!"
+#: includes/functions.php:431
+msgid "Resend verification email"
 msgstr ""
 
-#: includes/functions.php:434
-msgid "Your key is Expired!"
+#: includes/functions.php:513
+msgid "Activation Email Sent"
 msgstr ""
 
 #: includes/menus/email-templates.php:110
@@ -117,7 +134,7 @@ msgstr ""
 msgid "Email Body:"
 msgstr ""
 
-#: includes/menus/email-templates.php:192 includes/menus/settings.php:304
+#: includes/menus/email-templates.php:192 includes/menus/settings.php:316
 msgid "Changes Saved."
 msgstr ""
 
@@ -125,7 +142,7 @@ msgstr ""
 msgid " - Emails Templates"
 msgstr ""
 
-#: includes/menus/email-templates.php:204 includes/menus/settings.php:344
+#: includes/menus/email-templates.php:204 includes/menus/settings.php:337
 msgid "Save Changes"
 msgstr ""
 
@@ -133,29 +150,123 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: includes/menus/settings.php:29
+#: includes/menus/settings.php:27
 msgid "verification page?"
 msgstr ""
 
-#: includes/menus/settings.php:30
+#: includes/menus/settings.php:28
 msgid ""
 "Verification checker page where you place the shortcode "
 "<code>[user_verification_check]</code>, please create a page and use this "
 "shortcode uder post content."
 msgstr ""
 
-#: includes/menus/settings.php:39
+#: includes/menus/settings.php:36
 msgid "Redirect after verification?"
 msgstr ""
 
-#: includes/menus/settings.php:40
+#: includes/menus/settings.php:37
 msgid "Redirect page after successfully verified account."
 msgstr ""
 
-#: includes/menus/settings.php:74
+#: includes/menus/settings.php:45
+msgid "Registration success message"
+msgstr ""
+
+#: includes/menus/settings.php:46
+msgid "User will get this message as soon as registered on your website"
+msgstr ""
+
+#: includes/menus/settings.php:52
+msgid "Do you want users to login automatically after verification?"
+msgstr ""
+
+#: includes/menus/settings.php:53
+msgid ""
+"Yes means, users click on the Account activation link from email and they "
+"login automaticcaly to your website, No means they don't"
+msgstr ""
+
+#: includes/menus/settings.php:56 includes/menus/settings.php:74
+#: includes/menus/settings.php:85
+msgid "Yes"
+msgstr ""
+
+#: includes/menus/settings.php:57 includes/menus/settings.php:73
+#: includes/menus/settings.php:84
+msgid "No"
+msgstr ""
+
+#: includes/menus/settings.php:62
 msgid "Options"
 msgstr ""
 
-#: includes/menus/settings.php:322
+#: includes/menus/settings.php:69
+msgid "Enable domain block"
+msgstr ""
+
+#: includes/menus/settings.php:70
+msgid "Enable domain blocking."
+msgstr ""
+
+#: includes/menus/settings.php:80
+msgid "Enable username block"
+msgstr ""
+
+#: includes/menus/settings.php:81
+msgid "Enable username blocking."
+msgstr ""
+
+#: includes/menus/settings.php:90
+msgid "Security"
+msgstr ""
+
+#: includes/menus/settings.php:98
+msgid "Invalid activation key"
+msgstr ""
+
+#: includes/menus/settings.php:99
+msgid "Show custom message when user activation key is invalid or wrong"
+msgstr ""
+
+#: includes/menus/settings.php:103
+msgid "Activation key send"
+msgstr ""
+
+#: includes/menus/settings.php:104
+msgid "Show custom message when activation key is sent on user email"
+msgstr ""
+
+#: includes/menus/settings.php:108
+msgid "Verify email address"
+msgstr ""
+
+#: includes/menus/settings.php:109
+msgid ""
+"Show custom message when user an user try to login without verifying his/her "
+"email with proper activation key"
+msgstr ""
+
+#: includes/menus/settings.php:113
+msgid "Verification successfull"
+msgstr ""
+
+#: includes/menus/settings.php:114
+msgid "Show custom message when user successfully verified"
+msgstr ""
+
+#: includes/menus/settings.php:118
+msgid "Activation key Expired"
+msgstr ""
+
+#: includes/menus/settings.php:119
+msgid "Show custom message when user activation key is expired"
+msgstr ""
+
+#: includes/menus/settings.php:124
+msgid "Messages"
+msgstr ""
+
+#: includes/menus/settings.php:328
 msgid " Settings"
 msgstr ""
