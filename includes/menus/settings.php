@@ -40,16 +40,11 @@ class class_uv_settings_page {
                 'input_args'=> user_verification_get_pages_list(),
             ),
 			
-			'user_verification_registered_message'=>array(
-                'css_class'=>'user_verification_registered_message',
-                'title'=>__('Registration success message',UV_TEXTDOMAIN),
-                'option_details'=>__('User will get this message as soon as registered on your website',UV_TEXTDOMAIN),
-                'input_type'=>'textarea',
-            ),
+
 			
 			'user_verification_login_automatically'=>array(
                 'css_class'=>'user_verification_login_automatically',
-                'title'=>__('Do you want users to login automatically after verification?',UV_TEXTDOMAIN),
+                'title'=>__('Automatically login after verification?',UV_TEXTDOMAIN),
                 'option_details'=>__('Yes means, users click on the Account activation link from email and they login automaticcaly to your website, No means they don\'t',UV_TEXTDOMAIN),
                 'input_type'=>'select',
 				'input_args'=> array(
@@ -109,6 +104,14 @@ class class_uv_settings_page {
                 'option_details'=>__('Show custom message when user an user try to login without verifying his/her email with proper activation key',UV_TEXTDOMAIN),
                 'input_type'=>'textarea',
 			),
+
+            'user_verification_registered_message'=>array(
+	            'css_class'=>'user_verification_registered_message',
+	            'title'=>__('Registration success message',UV_TEXTDOMAIN),
+	            'option_details'=>__('User will get this message as soon as registered on your website',UV_TEXTDOMAIN),
+	            'input_type'=>'textarea',
+            ),
+
 			'uv_message_verification_success'=>array(
 				'title'=>__('Verification successfull',UV_TEXTDOMAIN),
                 'option_details'=>__('Show custom message when user successfully verified',UV_TEXTDOMAIN),

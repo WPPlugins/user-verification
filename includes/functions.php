@@ -290,17 +290,17 @@ function uv_filter_check_activation() {
 		$table = $wpdb->prefix . "usermeta";
 		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
 		if( empty( $meta_data ) ) {
-			$html.= "<div class='wrong-key'><i class='fa fa-times'></i>$uv_message_invalid_key</div>";
+			$html.= "<div class='wrong-key'><i class='fa fa-times'></i> $uv_message_invalid_key</div>";
 		}
 		else{
 			$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
 			if( $user_activation_status != 0 ) {
-				$html.= "<div class='expired'><i class='fa fa-calendar-times-o'></i>$uv_message_key_expired</div>";
+				$html.= "<div class='expired'><i class='fa fa-calendar-times-o'></i> $uv_message_key_expired</div>";
 			}
             else {
                 $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
 				$redirect_page_url = get_permalink($user_verification_redirect_verified);
-				$html.= "<div class='verified'><i class='fa fa-check-square-o'></i>$uv_message_verification_success</div>";
+				$html.= "<div class='verified'><i class='fa fa-check-square-o'></i> $uv_message_verification_success</div>";
                 update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 				
 				if( "yes" == get_option( 'user_verification_login_automatically', 'yes' ) ){
@@ -555,11 +555,11 @@ function woocommerce_checkout_order_processed( $order_id, $posted_data, $order )
 	wp_logout();
 }
 
-add_action( 'woocommerce_checkout_order_processed', 'woocommerce_checkout_order_processed', 10, 3 );
+//add_action( 'woocommerce_checkout_order_processed', 'woocommerce_checkout_order_processed', 10, 3 );
 
 
 function woocommerce_registration_auth_new_customer_function($bool){
 
 	return false;
 }
-add_filter( 'woocommerce_registration_auth_new_customer', 'woocommerce_registration_auth_new_customer_function', 10, 1 );
+//add_filter( 'woocommerce_registration_auth_new_customer', 'woocommerce_registration_auth_new_customer_function', 10, 1 );

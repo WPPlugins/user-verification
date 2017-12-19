@@ -1,10 +1,10 @@
-=== User Verification ===
+﻿=== User Verification ===
 	Contributors: pickplugins
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 4.8
-	Stable tag: 1.0.6
+	Tested up to: 4.9
+	Stable tag: 1.0.7
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,18 @@ Protect your website from spam user and stop instant access by using spam email 
 
 ### User Verification by [http://www.pickplugins.com](http://www.pickplugins.com)
 
+* [Support](https://www.pickplugins.com/support/)
+* [Documentation](https://pickplugins.com/docs/documentation/user-verification/)
+
+
+<strong>Protect spam email</strong>
+Some user are try temporary email service for registration, by this plugin you can list of spammy domain so user will not able to use these domain email for registration.
+
+<strong>Protect user name</strong>
+Default WordPress registration will create user name from email, in most case some user name will look like admin1 or admin2 or some critical username may confused other users. sometime bad people may take advantages from this case, you can protect user name to register.
+
+<strong>Automatically login after verification</strong>
+Your site user will automatically logged to account just after verified account and you can also set custom page link where to redirect.
 
 
 <strong>Translation</strong>
@@ -28,7 +40,7 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 == Installation ==
 
 1. Install as regular WordPress plugin.<br />
-2. Go your plugin setting via WordPress Dashboard and find "<strong>Question Answer</strong>" activate it.<br />
+2. Go your plugin setting via WordPress Dashboard and find "<strong>User Verification</strong>" activate it.<br />
 
 
 == Screenshots ==
@@ -47,6 +59,10 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.7 =
+* 11/10/2017 fix - WooCommerce checkout issue.
 
 = 1.0.6 =
 * 24/09/2017 add - compatibility with WooCommerce.
