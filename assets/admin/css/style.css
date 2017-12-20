@@ -3,9 +3,6 @@ Admin css
 */
 
 
-
-
-
 .uv-pending-question-count {
 	background-color:#FE8163 !important;
 }
@@ -29,9 +26,18 @@ Admin css
 .uv_solved 	{ background-color: #27ae60; }
 .uv_hold 	{ background-color: #f1c40f; }
 
-
-
-
 .section_title {
 	margin:3px 0;
 }
+
+
+.row-actions .uv_approve{
+	color: #138E77;
+	cursor: pointer;
+}
+
+.row-actions .uv_remove_approval{
+	color: #DC4840;
+	cursor: pointer;
+}
+

@@ -7,6 +7,36 @@
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
 
+function uv_ajax_approve_user_manually(){
+	
+	$user_id 	= isset( $_POST['user_id'] ) ? $_POST['user_id'] : '';
+	$do 		= isset( $_POST['do'] ) ? $_POST['do'] : '';
+	
+	if( empty( $user_id ) || empty( $do ) ) die();
+	
+	if( $do == 'approve' ) update_user_meta( $user_id, 'user_activation_status', 1 );
+	if( $do == 'remove_approval' ) update_user_meta( $user_id, 'user_activation_status', 0 );
+	
+	$user_activation_status = get_user_meta( $user_id, 'user_activation_status', true );
+	$user_activation_status = empty( $user_activation_status ) ? 0 : $user_activation_status;
+	$uv_status 				= $user_activation_status == 1 ? __('Approved', UV_TEXTDOMAIN) : __('Pending approval', UV_TEXTDOMAIN);
+	
+	if( $user_activation_status == 1 ){
+		
+		$user_data 	= get_userdata( $user_id );
+		uv_mail( $user_data->user_email, array(
+			'action' => 'email_confirmed',
+			'user_id' => $user_id,
+		) );
+	}
+
+	
+	echo $uv_status;
+	die();
+}
+add_action('wp_ajax_uv_ajax_approve_user_manually', 'uv_ajax_approve_user_manually');
+add_action('wp_ajax_nopriv_uv_ajax_approve_user_manually', 'uv_ajax_approve_user_manually');
+
 function uv_woocommerce_registration_control_on_myaccount( $validation_error, $username, $password, $email ){
 	
 	if( 'yes' === get_option( 'woocommerce_registration_generate_username' ) ){
@@ -409,7 +439,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 
 		$user_activation_status = get_user_meta( $user->ID, 'user_activation_status', true ); 
 		
-		if( $user_activation_status == 0 && $user->ID != 1 ) {
+		if( $user_activation_status == 0 ){
 
             $user_verification_verification_page = get_option('user_verification_verification_page');
             $verification_page_url = get_permalink($user_verification_verification_page);
@@ -487,11 +517,11 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		$email_from 		= strtr( $message_data['email_from'], $parametar_vars );	
 		$email_from_name 	= strtr( $message_data['email_from_name'], $parametar_vars );				
 		$enable 			= strtr( $message_data['enable'], $parametar_vars );	
-		
-		
-		//$emails = array();
-		//$emails[] = $email_to;
-		//$emails[] = $email_to_add;
+			
+		// wp_update_post( array(
+			// 'ID'	=> 1,
+			// 'post_content' => $email_body,
+		// ) );
 		
 		$headers = "";
 		$headers .= "From: ".$email_from_name." <".$email_from."> \r\n";

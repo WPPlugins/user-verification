@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.7
+Version: 1.0.9
 Text Domain: user-verification
 Author: pickplugins
 Author URI: http://pickplugins.com
@@ -51,6 +51,7 @@ class UserVerification{
 		
 		require_once( UV_PLUGIN_DIR . 'includes/classes/class-emails.php');	
 		require_once( UV_PLUGIN_DIR . 'includes/classes/class-settings.php');	
+		require_once( UV_PLUGIN_DIR . 'includes/classes/class-column-users.php');	
 	}
 	
 	public function uv_define_constants() {
@@ -90,7 +91,11 @@ class UserVerification{
 		
 		wp_enqueue_script('uv_admin_js', plugins_url( '/assets/admin/js/scripts.js' , __FILE__ ) , array( 'jquery' ));
 		wp_localize_script( 'uv_admin_js', 'uv_ajax', array( 'uv_ajaxurl' => admin_url( 'admin-ajax.php')));
-		
+		wp_localize_script( 'uv_admin_js', 'L10n_user_verification', array(
+			'confirm_text' => __( 'Are you sure?', 'user-verification' )
+		));
+
+
 		wp_enqueue_style('uv_admin_style', UV_PLUGIN_URL.'assets/admin/css/style.css');
 		wp_enqueue_style('uv-expandable', UV_PLUGIN_URL.'assets/admin/css/uv-expandable.css');	
 		

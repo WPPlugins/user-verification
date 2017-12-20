@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 4.9
-	Stable tag: 1.0.7
+	Tested up to: 4.9.2
+	Stable tag: 1.0.9
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.9 =
+* 19/12/2017 add - admin can manually approved user account.
 
 
 = 1.0.7 =

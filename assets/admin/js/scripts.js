@@ -1,5 +1,36 @@
 jQuery(document).ready(function($){
-
+	
+	
+	$(document).on('click', '.row-actions .uv_action', function() {
+		
+		if( ! confirm( L10n_user_verification.confirm_text ) ) return;
+		
+		_user_id 	= $(this).attr( 'user_id' );
+		_do 		= $(this).attr( 'do' );
+		
+		$('body').css( 'opacity', '0.6' );
+		
+		$.ajax(
+			{
+		type: 'POST',
+		context: this,
+		url:uv_ajax.uv_ajaxurl,
+		data: {
+			"action"	: "uv_ajax_approve_user_manually", 
+			"user_id"	: _user_id, 
+			"do"		: _do, 
+		},
+		success: function(data){
+			
+			// console.log( data );
+			$('body').css( 'opacity', '1' );
+			if( data.length > 0 ) $(this).parent().prev().html( data );
+			
+		}
+			});		
+	})
+		
+		
 	$(document).on('click', '.uv_domain_add', function() {
 	
 		html  = "<li class='uv_domain'>";
@@ -44,7 +75,7 @@ jQuery(document).ready(function($){
 			
 			})	
 
-
+		
 		$(document).on('click', '.uv-emails-templates .reset-email-templates', function()
 			{
 
