@@ -8,7 +8,7 @@ jQuery(document).ready(function($){
 		_user_id 	= $(this).attr( 'user_id' );
 		_do 		= $(this).attr( 'do' );
 		
-		$('body').css( 'opacity', '0.6' );
+		$(this).parent().prev().html( L10n_user_verification.text_updateing + ' <i class="fa fa-spin fa-cog"></i>' );
 		
 		$.ajax(
 			{
@@ -22,10 +22,23 @@ jQuery(document).ready(function($){
 		},
 		success: function(data){
 			
-			// console.log( data );
-			$('body').css( 'opacity', '1' );
-			if( data.length > 0 ) $(this).parent().prev().html( data );
+			if( _do == 'approve' ) {
+				
+				$(this).text( L10n_user_verification.text_remove_approve );
+				$(this).attr( 'do', 'remove_approval' );
+				$(this).removeClass( 'uv_approve' );
+				$(this).addClass( 'uv_remove_approval' );
+			}
 			
+			if( _do == 'remove_approval' ) {
+				
+				$(this).text( L10n_user_verification.text_approve_now );
+				$(this).attr( 'do', 'approve' );
+				$(this).removeClass( 'uv_remove_approval' );
+				$(this).addClass( 'uv_approve' );
+			}
+			
+			if( data.length > 0 ) $(this).parent().prev().html( data );
 		}
 			});		
 	})
@@ -79,7 +92,7 @@ jQuery(document).ready(function($){
 		$(document).on('click', '.uv-emails-templates .reset-email-templates', function()
 			{
 
-				if(confirm("Do you really want to reset ?")){
+				if(confirm( L10n_user_verification.reset_confirm_text )){
 					
 					$.ajax(
 						{

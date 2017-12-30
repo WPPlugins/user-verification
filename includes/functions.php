@@ -29,7 +29,6 @@ function uv_ajax_approve_user_manually(){
 			'user_id' => $user_id,
 		) );
 	}
-
 	
 	echo $uv_status;
 	die();
@@ -439,7 +438,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 
 		$user_activation_status = get_user_meta( $user->ID, 'user_activation_status', true ); 
 		
-		if( $user_activation_status == 0 ){
+		if( $user_activation_status == 0 && $user->ID != 1 ) {
 
             $user_verification_verification_page = get_option('user_verification_verification_page');
             $verification_page_url = get_permalink($user_verification_verification_page);

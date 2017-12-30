@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 4.9.2
-	Stable tag: 1.0.9
+	Tested up to: 4.9
+	Stable tag: 1.0.10
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,9 +60,12 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
-= 1.0.9 =
-* 19/12/2017 add - admin can manually approved user account.
 
+= 1.0.10 =
+* 20/12/2017 fix - translation issue fix.
+
+= 1.0.9 =
+* 18/12/2017 fix - admin can manually approve user account.
 
 = 1.0.7 =
 * 11/10/2017 fix - WooCommerce checkout issue.
@@ -89,7 +92,8 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 = 1.0.1 =
 * 16/04/2017 Email form name and email address fixed.
 
-= 1.0.0 =
-* 07/11/2017 Initial release.
+= 1.0.11 =
+* 20/12/2017 Email notification added
+* 20/12/2017 Bug Fixed
 
 
