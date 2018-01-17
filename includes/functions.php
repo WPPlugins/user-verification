@@ -7,6 +7,78 @@
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
 
+
+add_filter('bulk_actions-users','user_verification_bulk_approve');
+function user_verification_bulk_approve($actions){
+	unset( $actions['delete'] );
+
+	$actions['uv_bulk_approve'] = __('Approve', UV_TEXTDOMAIN);
+	$actions['uv_bulk_disapprove'] = __('Disapprove', UV_TEXTDOMAIN);
+
+	return $actions;
+}
+
+
+
+
+
+add_filter( 'handle_bulk_actions-users', 'user_verification_bulk_approve_handler', 10, 3 );
+function user_verification_bulk_approve_handler( $redirect_to, $doaction, $items ) {
+
+	if ( $doaction == 'uv_bulk_approve' ){
+
+		foreach ( $items as $user_id ) {
+			// Perform action for each post.
+			update_user_meta( $user_id, 'user_activation_status', 1 );
+
+		}
+
+		$redirect_to = add_query_arg( 'uv_bulk_approve', count( $items ), $redirect_to );
+	}
+	elseif ($doaction =='uv_bulk_disapprove'){
+
+		foreach ( $items as $user_id ) {
+			// Perform action for each post.
+			update_user_meta( $user_id, 'user_activation_status', 0 );
+
+		}
+
+		$redirect_to = add_query_arg( 'uv_bulk_disapprove', count( $items ), $redirect_to );
+
+	}
+
+
+	return $redirect_to;
+
+}
+
+
+
+add_action( 'admin_notices', 'user_verification_bulk_action_admin_notice' );
+function user_verification_bulk_action_admin_notice() {
+	if ( isset($_REQUEST['uv_bulk_approve']) ) {
+
+		$user_count = intval( $_REQUEST['uv_bulk_approve'] );
+
+		echo '<div id="message" class="notice notice-success is-dismissible">';
+		echo $user_count.' user account marked as approved.';
+		echo '</div>';
+
+	}
+	elseif (isset($_REQUEST['uv_bulk_disapprove'])){
+
+		$user_count = intval( $_REQUEST['uv_bulk_disapprove'] );
+
+		echo '<div id="message" class="notice notice-success is-dismissible">';
+		echo $user_count.' user account marked as disapproved.';
+		echo '</div>';
+
+
+	}
+}
+
+
+
 function uv_ajax_approve_user_manually(){
 	
 	$user_id 	= isset( $_POST['user_id'] ) ? $_POST['user_id'] : '';
