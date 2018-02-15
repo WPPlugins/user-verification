@@ -12,8 +12,8 @@ add_filter('bulk_actions-users','user_verification_bulk_approve');
 function user_verification_bulk_approve($actions){
 	unset( $actions['delete'] );
 
-	$actions['uv_bulk_approve'] = __('Approve', UV_TEXTDOMAIN);
-	$actions['uv_bulk_disapprove'] = __('Disapprove', UV_TEXTDOMAIN);
+	$actions['uv_bulk_approve'] = __('Approve', 'user-verification');
+	$actions['uv_bulk_disapprove'] = __('Disapprove', 'user-verification');
 
 	return $actions;
 }
@@ -91,7 +91,7 @@ function uv_ajax_approve_user_manually(){
 	
 	$user_activation_status = get_user_meta( $user_id, 'user_activation_status', true );
 	$user_activation_status = empty( $user_activation_status ) ? 0 : $user_activation_status;
-	$uv_status 				= $user_activation_status == 1 ? __('Approved', UV_TEXTDOMAIN) : __('Pending approval', UV_TEXTDOMAIN);
+	$uv_status 				= $user_activation_status == 1 ? __('Approved', 'user-verification') : __('Pending approval', 'user-verification');
 	
 	if( $user_activation_status == 1 ){
 		
@@ -202,7 +202,7 @@ function uv_check_security_permissions( $args = array() ){
 		if( !empty( $email_domain ) && in_array( $email_domain[0], $uv_settings_blocked_domain ) ){
 			
 			$ret['response']	= 'blocked_domain';
-			$ret['message'] 	= __( "This email domain <strong>{$email_domain[0]}</strong> is not allowed!", UV_TEXTDOMAIN );
+			$ret['message'] 	= __( "This email domain <strong>{$email_domain[0]}</strong> is not allowed!", 'user-verification' );
 		}
 		
 		if( empty( $ret ) )
@@ -213,7 +213,7 @@ function uv_check_security_permissions( $args = array() ){
 			if( isset( $match_domain[1] ) && isset( $email_domain[1] ) && strpos($email_domain[0], $match_domain[1] ) !== false ) {
 
 				$ret['response']	= 'blocked_domain';
-				$ret['message'] 	= __( "<strong>{$email_domain[0]}</strong> email domain contains <strong>{$match_domain[1]}</strong>, which is not allowed!", UV_TEXTDOMAIN );
+				$ret['message'] 	= __( "<strong>{$email_domain[0]}</strong> email domain contains <strong>{$match_domain[1]}</strong>, which is not allowed!", 'user-verification' );
 				break;
 			}
 		}
@@ -226,7 +226,7 @@ function uv_check_security_permissions( $args = array() ){
 		if( !empty( $user_name ) && in_array( $user_name, $uv_settings_blocked_username ) ){
 			
 			$ret['response']	= 'blocked_username';
-			$ret['message'] 	= __( "This username <strong>$user_name</strong> is not allowed!", UV_TEXTDOMAIN );
+			$ret['message'] 	= __( "This username <strong>$user_name</strong> is not allowed!", 'user-verification' );
 		}
 		
 		if( empty( $ret ) )
@@ -237,7 +237,7 @@ function uv_check_security_permissions( $args = array() ){
 			if( isset( $match_username[1] ) && strpos($user_name, $match_username[1] ) !== false ) {
 
 				$ret['response']	= 'blocked_username';
-				$ret['message'] 	= __( "<strong>{$user_name}</strong> username contains <strong>{$match_username[1]}</strong>, which is not allowed!", UV_TEXTDOMAIN );
+				$ret['message'] 	= __( "<strong>{$user_name}</strong> username contains <strong>{$match_username[1]}</strong>, which is not allowed!", 'user-verification' );
 				break;
 			}
 		}
@@ -257,8 +257,8 @@ function uv_filters_setting_box_uv_settings_security_function($html){
 	if( empty( $uv_settings_blocked_domain ) ) $uv_settings_blocked_domain = array();
 	
 	$html .= "<div class='option-box'>";
-	$html .= "<p class='option-title'>".__('Blocked Domains', UV_TEXTDOMAIN)."</p>";
-	$html .= "<p class='option-info'>".__('One domain per line. wihtout http:// or https://', UV_TEXTDOMAIN)."</p>";
+	$html .= "<p class='option-title'>".__('Blocked Domains', 'user-verification')."</p>";
+	$html .= "<p class='option-info'>".__('One domain per line. wihtout http:// or https://', 'user-verification')."</p>";
 	$html .= "<ul class='uv_domain_list'>";
 	$html .= "<li><div class='button uv_domain_add'><i class='fa fa-plus'></i></div></li>";
 	foreach( $uv_settings_blocked_domain as $domain ):
@@ -271,8 +271,8 @@ function uv_filters_setting_box_uv_settings_security_function($html){
 	$html .= "</div>";
 	
 	$html .= "<div class='option-box'>";
-	$html .= "<p class='option-titl e'>".__('Blocked Usernames', UV_TEXTDOMAIN)."</p>";
-	$html .= "<p class='option-info'>".__('Press Plus button to add new option', UV_TEXTDOMAIN)."</p>";
+	$html .= "<p class='option-titl e'>".__('Blocked Usernames', 'user-verification')."</p>";
+	$html .= "<p class='option-info'>".__('Press Plus button to add new option', 'user-verification')."</p>";
 	$html .= "<ul class='uv_username_list'>";
 	$html .= "<li><div class='button uv_username_add'><i class='fa fa-plus'></i></div></li>";
 	foreach( $uv_settings_blocked_username as $username ):
@@ -345,7 +345,7 @@ function user_verification_admin_notices(){
 add_action('admin_notices', 'user_verification_admin_notices');
 
 function user_verification_get_pages_list() {
-	$array_pages[''] = __('None', UV_TEXTDOMAIN);
+	$array_pages[''] = __('None', 'user-verification');
 
     foreach( get_pages() as $page )
 		if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
@@ -368,19 +368,19 @@ function uv_filter_check_activation() {
 	
 	$uv_message_invalid_key = get_option( 'uv_message_invalid_key' );
 	if( empty( $uv_message_invalid_key ) ) 
-	$uv_message_invalid_key = __( 'Invalid activation Key', UV_TEXTDOMAIN );
+	$uv_message_invalid_key = __( 'Invalid activation Key', 'user-verification' );
 	
 	$uv_message_key_expired = get_option( 'uv_message_key_expired' );
 	if( empty( $uv_message_key_expired ) ) 
-	$uv_message_key_expired = __( 'Your key is expired', UV_TEXTDOMAIN );
+	$uv_message_key_expired = __( 'Your key is expired', 'user-verification' );
 	
 	$uv_message_verification_success = get_option( 'uv_message_verification_success' );
 	if( empty( $uv_message_verification_success ) ) 
-	$uv_message_verification_success = __( 'Your account is now verified', UV_TEXTDOMAIN );
+	$uv_message_verification_success = __( 'Your account is now verified', 'user-verification' );
 	
 	$uv_message_activation_sent = get_option( 'uv_message_activation_sent' );
 	if( empty( $uv_message_activation_sent ) ) 
-	$uv_message_activation_sent = __( 'Activation email sent, Please check latest item on email inbox', UV_TEXTDOMAIN );
+	$uv_message_activation_sent = __( 'Activation email sent, Please check latest item on email inbox', 'user-verification' );
 	
 	
     $html = '<div class="user-verification check">';
@@ -520,16 +520,16 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 			
 			$uv_message_verify_email = get_option( 'uv_message_verify_email' );
 			if( empty( $uv_message_verify_email ) ) 
-			$uv_message_verify_email = __( 'Verify your email first!', UV_TEXTDOMAIN );
+			$uv_message_verify_email = __( 'Verify your email first!', 'user-verification' );
 		
 			$message = apply_Filters(
 				'account_lock_message', 
 				sprintf(
 					'<strong>%s</strong> %s <a href="%s">%s</a>', 
-					__('Error:', UV_TEXTDOMAIN),
+					__('Error:', 'user-verification'),
 					$uv_message_verify_email,
 					$resend_link,
-					__('Resend verification email',UV_TEXTDOMAIN )
+					__('Resend verification email','user-verification' )
 				), 
 				$username
 			);
@@ -611,7 +611,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		$uv_message_activation_sent = get_option( 'uv_message_activation_sent' );
 		if( empty( $uv_message_activation_sent ) ) 
-		$uv_message_activation_sent = __( 'Activation Email Sent', UV_TEXTDOMAIN );
+		$uv_message_activation_sent = __( 'Activation Email Sent', 'user-verification' );
 		
 		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
 		<span class='uv_popup_box_close'><i class='fa fa-times-circle-o'></i></span><i class='fa fa-check-square'></i>
@@ -622,7 +622,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		$uv_message_invalid_key = get_option( 'uv_message_invalid_key' );
 		if( empty( $uv_message_invalid_key ) ) 
-		$uv_message_invalid_key = __( 'Invalid activation Key', UV_TEXTDOMAIN );
+		$uv_message_invalid_key = __( 'Invalid activation Key', 'user-verification' );
 	
 		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
 		<span class='uv_popup_box_close'><i class='fa fa-times-circle-o'></i></span>
@@ -633,7 +633,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		$uv_message_verification_success = get_option( 'uv_message_verification_success' );
 		if( empty( $uv_message_verification_success ) )
-		$uv_message_verification_success = __( 'Your account is now verified', UV_TEXTDOMAIN );
+		$uv_message_verification_success = __( 'Your account is now verified', 'user-verification' );
 	
 		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
 		<span class='uv_popup_box_close'><i class='fa fa-times-circle-o'></i></span>
@@ -644,7 +644,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		$uv_message_key_expired = get_option( 'uv_message_key_expired' );
 		if( empty( $uv_message_key_expired ) )
-		$uv_message_key_expired = __( 'Your account is now verified', UV_TEXTDOMAIN );
+		$uv_message_key_expired = __( 'Your account is now verified', 'user-verification' );
 	
 		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
 		<span class='uv_popup_box_close'><i class='fa fa-times-circle-o'></i></span>

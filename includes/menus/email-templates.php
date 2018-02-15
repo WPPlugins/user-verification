@@ -107,39 +107,39 @@ class class_uv_emails_templates  {
 				$html.= '<div class="description">'.$description.'</div><br/><br/>';				
 				
 				
-				$html.= '<label>'.__('Enable ?', UV_TEXTDOMAIN).'<br/>';	// .options			
+				$html.= '<label>'.__('Enable ?', 'user-verification').'<br/>';	// .options			
 				$html.= '<select name="uv_email_templates_data['.$key.'][enable]" >';
 				
 				if($enable=='yes'){
 					
-					$html.= '<option selected  value="yes" >Yes</option>';
+					$html.= '<option selected  value="yes" >'.__('Yes', 'user-verification').'</option>';
 					}
 				else{
-					$html.= '<option value="yes" >Yes</option>';
+					$html.= '<option value="yes" >'.__('Yes', 'user-verification').'</option>';
 					}
 					
 				if($enable=='no'){
 					
-					$html.= '<option selected value="no" >No</option>';		
+					$html.= '<option selected value="no" >'.__('No', 'user-verification').'</option>';
 					}
 				else{
-					$html.= '<option value="no" >No</option>';		
+					$html.= '<option value="no" >'.__('No', 'user-verification').'</option>';
 					}					
 				$html.= '</select>';
 				$html.= '</label><br /><br />';	
 				
 				
 					
-				$html.= '<label>'.__('Email To: (Copy)', UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<label>'.__('Email To: (Copy)', 'user-verification').'<br/>';	// .options				
 				$html.= '<input placeholder="hello_1@hello.com,hello_2@hello.com" type="text" name="uv_email_templates_data['.$key.'][email_to]" value="'.$email_to.'" />';	// .options	
 				$html.= '</label><br /><br />';		
 
 		
-				$html.= '<label>'.__('Email from name:', UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<label>'.__('Email from name:', 'user-verification').'<br/>';	// .options				
 				$html.= '<input placeholder="hello_1@hello.com" type="text" name="uv_email_templates_data['.$key.'][email_from_name]" value="'.$email_from_name.'" />';	// .options	
 				$html.= '</label><br /><br />';			
 		
-				$html.= '<label>'.__('Email from:', UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<label>'.__('Email from:', 'user-verification').'<br/>';	// .options				
 				$html.= '<input placeholder="hello_1@hello.com" type="text" name="uv_email_templates_data['.$key.'][email_from]" value="'.$email_from.'" />';	// .options	
 				$html.= '</label><br /><br />';			
 		
@@ -148,7 +148,7 @@ class class_uv_emails_templates  {
 		
 				
 				
-				$html.= '<label>'.__('Email Subject:',UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<label>'.__('Email Subject:','user-verification').'<br/>';	// .options				
 				$html.= '<input type="text" name="uv_email_templates_data['.$key.'][subject]" value="'.$templates['subject'].'" />';	// .options	
 				$html.= '</label>';					
 						
@@ -157,7 +157,7 @@ class class_uv_emails_templates  {
 				wp_editor( $templates['html'], $key, $settings = array('textarea_name'=>'uv_email_templates_data['.$key.'][html]','media_buttons'=>false,'wpautop'=>true,'teeny'=>true,'editor_height'=>'400px', ) );				
 				$editor_contents = ob_get_clean();
 			
-				$html.= '<br/><label>'.__('Email Body:',UV_TEXTDOMAIN).'<br/>';	// .options				
+				$html.= '<br/><label>'.__('Email Body:','user-verification').'<br/>';	// .options				
 				$html.= $editor_contents;
 				$html.= '</label>';		
 
@@ -189,20 +189,20 @@ class class_uv_emails_templates  {
 				$uv_email_templates_data = stripslashes_deep($_POST['uv_email_templates_data']);
 				update_option('uv_email_templates_data', $uv_email_templates_data);				
 		
-				$html.= '<div class="updated"><p><strong>'.__('Changes Saved.', UV_TEXTDOMAIN ).'</strong></p></div>';	
+				$html.= '<div class="updated"><p><strong>'.__('Changes Saved.', 'user-verification' ).'</strong></p></div>';	
 			}
 		}
 		
 		
 		$html.= '<div class="wrap">';
-		$html.= '<div id="icon-tools" class="icon32"><br></div><h2>'.__(UV_PLUGIN_NAME.' - Emails Templates', UV_TEXTDOMAIN).'</h2>';	
+		$html.= '<div id="icon-tools" class="icon32"><br></div><h2>'.__(UV_PLUGIN_NAME.' - Emails Templates', 'user-verification').'</h2>';	
 		$html.= '<form  method="post" action="'.str_replace( '%7E', '~', $_SERVER['REQUEST_URI']).'">';		
 		$html.= '<input type="hidden" name="uv_hidden" value="Y">';			
 		$html.= '<div class="para-settings uv-emails-templates">';
 		$html.= $this->uv_templates_editor();
 		$html.= '<p class="submit">
-                    <input class="button button-primary" type="submit" name="Submit" value="'.__('Save Changes',UV_TEXTDOMAIN ).'" />
-                    <input class="reset-email-templates button" type="button" value="'.__('Reset',UV_TEXTDOMAIN ).'" />
+                    <input class="button button-primary" type="submit" name="Submit" value="'.__('Save Changes','user-verification' ).'" />
+                    <input class="reset-email-templates button" type="button" value="'.__('Reset','user-verification' ).'" />
 					</p>';
 		$html.= '</form>';
 

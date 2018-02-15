@@ -17,9 +17,9 @@ class class_user_verification_settings{
 	
 	public function admin_menu() {
 		
-		add_menu_page( __( 'User Verification', UV_TEXTDOMAIN ), __( 'User Verification', UV_TEXTDOMAIN ), 'manage_options', 'user-verification', array( $this, 'settings' ), 'dashicons-shield-alt');
+		add_menu_page( __( 'User Verification', 'user-verification' ), __( 'User Verification', 'user-verification' ), 'manage_options', 'user-verification', array( $this, 'settings' ), 'dashicons-shield-alt');
 		
-		add_submenu_page( 'user-verification', __( 'Email Templates', UV_TEXTDOMAIN ), __( 'Email Templates', UV_TEXTDOMAIN ), 'manage_options', 'uv-email-template', array( $this, 'email_template' ) );
+		add_submenu_page( 'user-verification', __( 'Email Templates', 'user-verification' ), __( 'Email Templates', 'user-verification' ), 'manage_options', 'uv-email-template', array( $this, 'email_template' ) );
 
     }
 	

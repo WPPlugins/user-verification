@@ -3,9 +3,10 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.11
+Version: 1.0.12
 Text Domain: user-verification
-Author: pickplugins
+Domain Path: /languages
+Author: PickPlugins
 Author URI: http://pickplugins.com
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -25,6 +26,17 @@ class UserVerification{
 		$this->uv_loading_script();
 		
 		$this->uv_loading_functions();
+
+		add_action( 'init', array( $this, 'textdomain' ));
+	}
+
+
+	public function textdomain() {
+
+		$locale = apply_filters( 'plugin_locale', get_locale(), 'user-verification' );
+		load_textdomain('user-verification', WP_LANG_DIR .'/user-verification/user-verification-'. $locale .'.mo' );
+
+		load_plugin_textdomain( 'user-verification', false, plugin_basename( dirname( __FILE__ ) ) . '/languages/' );
 	}
 
 
@@ -58,8 +70,7 @@ class UserVerification{
 
 		$this->_define('UV_PLUGIN_URL', plugins_url('/', __FILE__)  );
 		$this->_define('UV_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-		$this->_define('UV_TEXTDOMAIN', 'user-verification' );
-		$this->_define('UV_PLUGIN_NAME', __('User Verification',UV_TEXTDOMAIN) );
+		$this->_define('UV_PLUGIN_NAME', __('User Verification','user-verification') );
 	}
 	
 	private function _define( $name, $value ) {
@@ -92,11 +103,11 @@ class UserVerification{
 		wp_enqueue_script('uv_admin_js', plugins_url( '/assets/admin/js/scripts.js' , __FILE__ ) , array( 'jquery' ));
 		wp_localize_script( 'uv_admin_js', 'uv_ajax', array( 'uv_ajaxurl' => admin_url( 'admin-ajax.php')));
 		wp_localize_script( 'uv_admin_js', 'L10n_user_verification', array(
-			'confirm_text' => __( 'Are you sure?', UV_TEXTDOMAIN ),
-			'reset_confirm_text' => __( 'Do you really want to reset?', UV_TEXTDOMAIN ),
-			'text_approve_now' => __( 'Approve now', UV_TEXTDOMAIN ),
-			'text_remove_approve' => __( 'Remove Approval', UV_TEXTDOMAIN ),
-			'text_updateing' => __( 'Updating user', UV_TEXTDOMAIN ),
+			'confirm_text' => __( 'Are you sure?', 'user-verification' ),
+			'reset_confirm_text' => __( 'Do you really want to reset?', 'user-verification' ),
+			'text_approve_now' => __( 'Approve now', 'user-verification' ),
+			'text_remove_approve' => __( 'Remove Approval', 'user-verification' ),
+			'text_updateing' => __( 'Updating user', 'user-verification' ),
 		));
 							
 		wp_enqueue_style('uv_admin_style', UV_PLUGIN_URL.'assets/admin/css/style.css');

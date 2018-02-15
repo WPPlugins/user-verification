@@ -59,18 +59,18 @@ class class_uv_emails{
 		
 		$templates_data = array(
 							
-			'user_registered'=>array(	'name'=>__('New User Registeres',UV_TEXTDOMAIN),
-				'description'=>__('Notification email for admin when a new user is registered.',UV_TEXTDOMAIN),			
-				'subject'=>__('New User Submitted - {site_url}',UV_TEXTDOMAIN),
+			'user_registered'=>array(	'name'=>__('New User Registered','user-verification'),
+				'description'=>__('Notification email for admin when a new user is registered.','user-verification'),
+				'subject'=>__('New User Submitted - {site_url}','user-verification'),
 				'html'=>$templates_data_html['user_registered'],
 				'email_to'=>get_option('admin_email'),
 				'email_from'=>get_option('admin_email'),
 				'email_from_name'=> get_bloginfo('name'),																		
 				'enable'=> 'yes',										
 			),
-			'email_confirmed'=>array(	'name'=>__('New User Confirmed',UV_TEXTDOMAIN),
-				'description'=>__('Notification email for confirming a new User.',UV_TEXTDOMAIN),
-				'subject'=>__('New User Confirmed - {site_url}',UV_TEXTDOMAIN),
+			'email_confirmed'=>array(	'name'=>__('New User Confirmed','user-verification'),
+				'description'=>__('Notification email for confirming a new User.','user-verification'),
+				'subject'=>__('New User Confirmed - {site_url}','user-verification'),
 				'html'=>$templates_data_html['email_confirmed'],
 				'email_to'=>get_option('admin_email'),
 				'email_from'=>get_option('admin_email'),
@@ -95,12 +95,12 @@ class class_uv_emails{
 		
 		
 			$parameters['site_parameter'] = array(
-												'title'=>__('Site Parameters',UV_TEXTDOMAIN),
+												'title'=>__('Site Parameters','user-verification'),
 												'parameters'=>array('{site_name}','{site_description}','{site_url}','{site_logo_url}'),										
 												);
 												
 			$parameters['user_parameter'] = array(
-												'title'=>__('Users Parameters',UV_TEXTDOMAIN),
+												'title'=>__('Users Parameters','user-verification'),
 												'parameters'=>array('{user_name}','{user_avatar}','{user_email}'),										
 												);	
 												

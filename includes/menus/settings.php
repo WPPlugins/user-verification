@@ -24,8 +24,8 @@ class class_uv_settings_page {
 
              'user_verification_verification_page'=>array(
                     'css_class'=>'user_verification_verification_page',
-                    'title'=>__('verification page?',UV_TEXTDOMAIN),
-                    'option_details'=>__('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.',UV_TEXTDOMAIN),
+                    'title'=>__('verification page?','user-verification'),
+                    'option_details'=>__('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.','user-verification'),
                     'input_type'=>'select',
                     'input_values'=>'',
 					'input_args'=> user_verification_get_pages_list(),
@@ -33,8 +33,8 @@ class class_uv_settings_page {
 
             'user_verification_redirect_verified'=>array(
                 'css_class'=>'user_verification_redirect_verified',
-                'title'=>__('Redirect after verification?',UV_TEXTDOMAIN),
-                'option_details'=>__('Redirect page after successfully verified account.',UV_TEXTDOMAIN),
+                'title'=>__('Redirect after verification?','user-verification'),
+                'option_details'=>__('Redirect page after successfully verified account.','user-verification'),
                 'input_type'=>'select',
                 'input_values'=>'',
                 'input_args'=> user_verification_get_pages_list(),
@@ -44,45 +44,45 @@ class class_uv_settings_page {
 			
 			'user_verification_login_automatically'=>array(
                 'css_class'=>'user_verification_login_automatically',
-                'title'=>__('Automatically login after verification?',UV_TEXTDOMAIN),
-                'option_details'=>__('Yes means, users click on the Account activation link from email and they login automaticcaly to your website, No means they don\'t',UV_TEXTDOMAIN),
+                'title'=>__('Automatically login after verification?','user-verification'),
+                'option_details'=>__('Yes means, users click on the Account activation link from email and they login automaticcaly to your website, No means they don\'t','user-verification'),
                 'input_type'=>'select',
 				'input_args'=> array(
-					'yes'=>__('Yes', UV_TEXTDOMAIN),
-					'no'=>__('No', UV_TEXTDOMAIN),
+					'yes'=>__('Yes', 'user-verification'),
+					'no'=>__('No', 'user-verification'),
 				)
             ),
 			
 		);	
-		$options['uv_settings_options']['title'] = '<i class="fa fa-cogs"></i> '.__('Options',UV_TEXTDOMAIN);
+		$options['uv_settings_options']['title'] = '<i class="fa fa-cogs"></i> '.__('Options','user-verification');
 		$options['uv_settings_options']['fields'] = apply_filters( 'uv_settings_options', $section_options );
 		
 		$section_options = array(
 		
             'user_verification_enable_block_domain'=>array(
 				'css_class'=>'user_verification_enable_block_domain',
-                'title'=>__('Enable domain block',UV_TEXTDOMAIN),
-                'option_details'=>__('Enable domain blocking.',UV_TEXTDOMAIN),
+                'title'=>__('Enable domain block','user-verification'),
+                'option_details'=>__('Enable domain blocking.','user-verification'),
                 'input_type'=>'select',
 				'input_args'=> array(
-					'no'=>__('No', UV_TEXTDOMAIN),
-					'yes'=>__('Yes', UV_TEXTDOMAIN),
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
 				)
 			),
 			
 			'user_verification_enable_block_username'=>array(
 				'css_class'=>'user_verification_enable_block_username',
-                'title'=>__('Enable username block',UV_TEXTDOMAIN),
-                'option_details'=>__('Enable username blocking.',UV_TEXTDOMAIN),
+                'title'=>__('Enable username block','user-verification'),
+                'option_details'=>__('Enable username blocking.','user-verification'),
                 'input_type'=>'select',
 				'input_args'=> array(
-					'no'=>__('No', UV_TEXTDOMAIN),
-					'yes'=>__('Yes', UV_TEXTDOMAIN),
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
 				)
 			),
 			
 		);	
-		$options['uv_settings_security']['title'] = '<i class="fa fa-shield"></i> '.__('Security',UV_TEXTDOMAIN);
+		$options['uv_settings_security']['title'] = '<i class="fa fa-shield"></i> '.__('Security','user-verification');
 		$options['uv_settings_security']['fields'] = apply_filters( 'uv_settings_security', $section_options );
 		
 		
@@ -90,41 +90,41 @@ class class_uv_settings_page {
 		$section_options = array(
 		
             'uv_message_invalid_key'=>array(
-				'title'=>__('Invalid activation key',UV_TEXTDOMAIN),
-                'option_details'=>__('Show custom message when user activation key is invalid or wrong',UV_TEXTDOMAIN),
+				'title'=>__('Invalid activation key','user-verification'),
+                'option_details'=>__('Show custom message when user activation key is invalid or wrong','user-verification'),
                 'input_type'=>'textarea',
 			),
 			'uv_message_activation_sent'=>array(
-				'title'=>__('Activation key send',UV_TEXTDOMAIN),
-                'option_details'=>__('Show custom message when activation key is sent on user email',UV_TEXTDOMAIN),
+				'title'=>__('Activation key send','user-verification'),
+                'option_details'=>__('Show custom message when activation key is sent on user email','user-verification'),
                 'input_type'=>'textarea',
 			),
 			'uv_message_verify_email'=>array(
-				'title'=>__('Verify email address',UV_TEXTDOMAIN),
-                'option_details'=>__('Show custom message when user an user try to login without verifying his/her email with proper activation key',UV_TEXTDOMAIN),
+				'title'=>__('Verify email address','user-verification'),
+                'option_details'=>__('Show custom message when user an user try to login without verifying his/her email with proper activation key','user-verification'),
                 'input_type'=>'textarea',
 			),
 
             'user_verification_registered_message'=>array(
 	            'css_class'=>'user_verification_registered_message',
-	            'title'=>__('Registration success message',UV_TEXTDOMAIN),
-	            'option_details'=>__('User will get this message as soon as registered on your website',UV_TEXTDOMAIN),
+	            'title'=>__('Registration success message','user-verification'),
+	            'option_details'=>__('User will get this message as soon as registered on your website','user-verification'),
 	            'input_type'=>'textarea',
             ),
 
 			'uv_message_verification_success'=>array(
-				'title'=>__('Verification successfull',UV_TEXTDOMAIN),
-                'option_details'=>__('Show custom message when user successfully verified',UV_TEXTDOMAIN),
+				'title'=>__('Verification successfull','user-verification'),
+                'option_details'=>__('Show custom message when user successfully verified','user-verification'),
                 'input_type'=>'textarea',
 			),
 			'uv_message_key_expired'=>array(
-				'title'=>__('Activation key Expired',UV_TEXTDOMAIN),
-                'option_details'=>__('Show custom message when user activation key is expired',UV_TEXTDOMAIN),
+				'title'=>__('Activation key Expired','user-verification'),
+                'option_details'=>__('Show custom message when user activation key is expired','user-verification'),
                 'input_type'=>'textarea',
 			),
 			
 		);	
-		$options['uv_settings_message']['title'] = '<i class="fa fa-commenting"></i> '.__('Messages',UV_TEXTDOMAIN);
+		$options['uv_settings_message']['title'] = '<i class="fa fa-commenting"></i> '.__('Messages','user-verification');
 		$options['uv_settings_message']['fields'] = apply_filters( 'uv_settings_message', $section_options );
 		
 		
@@ -316,7 +316,7 @@ if( ! empty( $_POST['uv_hidden'] ) && $_POST['uv_hidden'] == 'Y') {
 	}
 	do_action( 'uv_settings_save' );
 	
-	?><div class="updated"><p><strong><?php _e('Changes Saved.', UV_TEXTDOMAIN ); ?></strong></p></div><?php
+	?><div class="updated"><p><strong><?php _e('Changes Saved.', 'user-verification' ); ?></strong></p></div><?php
 }	
 
 foreach($uv_settings_options as $options_tab=>$options){
@@ -328,7 +328,7 @@ foreach($uv_settings_options as $options_tab=>$options){
 ?>
 
 <div class="wrap">
-	<div id="icon-tools" class="icon32"><br></div><?php echo "<h2>".__(UV_PLUGIN_NAME.' Settings', UV_TEXTDOMAIN)."</h2>";?>
+	<div id="icon-tools" class="icon32"><br></div><?php echo "<h2>".__(UV_PLUGIN_NAME.' Settings', 'user-verification')."</h2>";?>
 	<form  method="post" action="<?php echo str_replace( '%7E', '~', $_SERVER['REQUEST_URI']); ?>">
 		
 		<input type="hidden" name="uv_hidden" value="Y">
@@ -337,7 +337,7 @@ foreach($uv_settings_options as $options_tab=>$options){
 			do_settings_sections( 'uv_plugin_options' );
 			echo $class_uv_settings_page->uv_settings_options_form(); 
 		?>
-		<p class="submit"><input class="button button-primary" type="submit" name="Submit" value="<?php _e('Save Changes',UV_TEXTDOMAIN ); ?>" /></p>
+		<p class="submit"><input class="button button-primary" type="submit" name="Submit" value="<?php _e('Save Changes','user-verification' ); ?>" /></p>
 	
 	</form>
 </div>
