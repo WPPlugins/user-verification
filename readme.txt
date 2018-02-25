@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.0.12
+	Stable tag: 1.0.13
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+
+= 1.0.13 =
+* 15/02/2018 fix - Cannot modify header information fixzed
 
 = 1.0.12 =
 * 17/01/2018 add - translation ready.
