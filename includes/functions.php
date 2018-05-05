@@ -345,7 +345,7 @@ function user_verification_admin_notices(){
 add_action('admin_notices', 'user_verification_admin_notices');
 
 function user_verification_get_pages_list() {
-	$array_pages[''] = __('None', 'user-verification');
+	$array_pages['none'] = __('None', 'user-verification');
 
     foreach( get_pages() as $page )
 		if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
@@ -400,7 +400,13 @@ function uv_filter_check_activation() {
 			}
             else {
                 $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
-				$redirect_page_url = get_permalink($user_verification_redirect_verified);
+                if($user_verification_redirect_verified=='none'){
+	                $redirect_page_url = '';
+                }else{
+	                $redirect_page_url = get_permalink($user_verification_redirect_verified);
+                }
+
+
 				$html.= "<div class='verified'><i class='fa fa-check-square-o'></i> $uv_message_verification_success</div>";
                 update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 				
@@ -408,7 +414,7 @@ function uv_filter_check_activation() {
 					wp_set_current_user( $meta_data->user_id );
 				}
 				
-				if(!empty($user_verification_redirect_verified)):
+				if(($user_verification_redirect_verified!='none')):
 					$html.= "<script>jQuery(document).ready(function($){window.location.href = '$redirect_page_url';})</script>";
 				else:
 				endif;
