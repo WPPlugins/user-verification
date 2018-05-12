@@ -54,12 +54,15 @@ class class_uv_emails{
 		$templates_data_html = array();
 		
 		include UV_PLUGIN_DIR . 'templates/emails/user_registered.php';	
-		include UV_PLUGIN_DIR . 'templates/emails/email_confirmed.php';	
+		include UV_PLUGIN_DIR . 'templates/emails/email_confirmed.php';
+		include UV_PLUGIN_DIR . 'templates/emails/email_resend_key.php';
+
 					
 		
 		$templates_data = array(
 							
-			'user_registered'=>array(	'name'=>__('New User Registered','user-verification'),
+			'user_registered'=>array(
+				'name'=>__('New User Registered','user-verification'),
 				'description'=>__('Notification email for admin when a new user is registered.','user-verification'),
 				'subject'=>__('New User Submitted - {site_url}','user-verification'),
 				'html'=>$templates_data_html['user_registered'],
@@ -68,7 +71,8 @@ class class_uv_emails{
 				'email_from_name'=> get_bloginfo('name'),																		
 				'enable'=> 'yes',										
 			),
-			'email_confirmed'=>array(	'name'=>__('New User Confirmed','user-verification'),
+			'email_confirmed'=>array(
+				'name'=>__('New User Confirmed','user-verification'),
 				'description'=>__('Notification email for confirming a new User.','user-verification'),
 				'subject'=>__('New User Confirmed - {site_url}','user-verification'),
 				'html'=>$templates_data_html['email_confirmed'],
@@ -76,8 +80,20 @@ class class_uv_emails{
 				'email_from'=>get_option('admin_email'),
 				'email_from_name'=> get_bloginfo('name'),										
 				'enable'=> 'yes',
-			),									
-			
+			),
+
+			'email_resend_key'=>array(
+				'name'=>__('Resend Activation key','user-verification'),
+                 'description'=>__('Notification email for resend activation key.','user-verification'),
+                 'subject'=>__('Please verify account - {site_url}','user-verification'),
+                 'html'=>$templates_data_html['email_resend_key'],
+                 'email_to'=>get_option('admin_email'),
+                 'email_from'=>get_option('admin_email'),
+                 'email_from_name'=> get_bloginfo('name'),
+                 'enable'=> 'yes',
+			),
+
+
 						
 			
 

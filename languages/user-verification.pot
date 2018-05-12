@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: User Verification\n"
-"POT-Creation-Date: 2018-01-17 10:37+0600\n"
+"POT-Creation-Date: 2018-05-05 11:01+0600\n"
 "PO-Revision-Date: 2018-01-16 23:50+0600\n"
 "Last-Translator: \n"
 "Language-Team: pickplugins <support@pickplugins.com>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.5\n"
+"X-Generator: Poedit 2.0.6\n"
 "X-Poedit-Basepath: ..\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-KeywordsList: __;_e\n"
@@ -18,35 +18,47 @@ msgstr ""
 "X-Poedit-SearchPath-1: includes\n"
 "X-Poedit-SearchPath-2: templates\n"
 
-#: includes/classes/class-emails.php:62
+#: includes/classes/class-emails.php:65
 msgid "New User Registered"
 msgstr ""
 
-#: includes/classes/class-emails.php:63
+#: includes/classes/class-emails.php:66
 msgid "Notification email for admin when a new user is registered."
 msgstr ""
 
-#: includes/classes/class-emails.php:64
+#: includes/classes/class-emails.php:67
 msgid "New User Submitted - {site_url}"
 msgstr ""
 
-#: includes/classes/class-emails.php:71
+#: includes/classes/class-emails.php:75
 msgid "New User Confirmed"
 msgstr ""
 
-#: includes/classes/class-emails.php:72
+#: includes/classes/class-emails.php:76
 msgid "Notification email for confirming a new User."
 msgstr ""
 
-#: includes/classes/class-emails.php:73
+#: includes/classes/class-emails.php:77
 msgid "New User Confirmed - {site_url}"
 msgstr ""
 
-#: includes/classes/class-emails.php:98
+#: includes/classes/class-emails.php:86
+msgid "Resend Activation key"
+msgstr ""
+
+#: includes/classes/class-emails.php:87
+msgid "Notification email for resend activation key."
+msgstr ""
+
+#: includes/classes/class-emails.php:88
+msgid "Please verify account - {site_url}"
+msgstr ""
+
+#: includes/classes/class-emails.php:114
 msgid "Site Parameters"
 msgstr ""
 
-#: includes/classes/class-emails.php:103
+#: includes/classes/class-emails.php:119
 msgid "Users Parameters"
 msgstr ""
 
@@ -62,11 +74,11 @@ msgstr ""
 msgid "Verification Status"
 msgstr ""
 
-#: includes/classes/uv-class-column-users.php:43 includes/functions.php:94
+#: includes/classes/uv-class-column-users.php:43 includes/functions.php:108
 msgid "Approved"
 msgstr ""
 
-#: includes/classes/uv-class-column-users.php:43 includes/functions.php:94
+#: includes/classes/uv-class-column-users.php:43 includes/functions.php:108
 msgid "Pending approval"
 msgstr ""
 
@@ -78,64 +90,64 @@ msgstr ""
 msgid "Remove Approval"
 msgstr ""
 
-#: includes/functions.php:15
+#: includes/functions.php:29
 msgid "Approve"
 msgstr ""
 
-#: includes/functions.php:16
+#: includes/functions.php:30
 msgid "Disapprove"
 msgstr ""
 
-#: includes/functions.php:260
+#: includes/functions.php:274
 msgid "Blocked Domains"
 msgstr ""
 
-#: includes/functions.php:261
+#: includes/functions.php:275
 msgid "One domain per line. wihtout http:// or https://"
 msgstr ""
 
-#: includes/functions.php:274
+#: includes/functions.php:288
 msgid "Blocked Usernames"
 msgstr ""
 
-#: includes/functions.php:275
+#: includes/functions.php:289
 msgid "Press Plus button to add new option"
 msgstr ""
 
-#: includes/functions.php:348
+#: includes/functions.php:362
 msgid "None"
 msgstr ""
 
-#: includes/functions.php:371 includes/functions.php:625
+#: includes/functions.php:385 includes/functions.php:691
 msgid "Invalid activation Key"
 msgstr ""
 
-#: includes/functions.php:375
+#: includes/functions.php:389
 msgid "Your key is expired"
 msgstr ""
 
-#: includes/functions.php:379 includes/functions.php:636
-#: includes/functions.php:647
+#: includes/functions.php:393 includes/functions.php:702
+#: includes/functions.php:713
 msgid "Your account is now verified"
 msgstr ""
 
-#: includes/functions.php:383
+#: includes/functions.php:397
 msgid "Activation email sent, Please check latest item on email inbox"
 msgstr ""
 
-#: includes/functions.php:523
+#: includes/functions.php:589
 msgid "Verify your email first!"
 msgstr ""
 
-#: includes/functions.php:529
+#: includes/functions.php:595
 msgid "Error:"
 msgstr ""
 
-#: includes/functions.php:532
+#: includes/functions.php:598
 msgid "Resend verification email"
 msgstr ""
 
-#: includes/functions.php:614
+#: includes/functions.php:680
 msgid "Activation Email Sent"
 msgstr ""
 

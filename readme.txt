@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.0.14
+	Stable tag: 1.0.15
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,8 +16,23 @@ Protect your website from spam user and stop instant access by using spam email 
 
 ### User Verification by [http://www.pickplugins.com](http://www.pickplugins.com)
 
-* [Support](https://www.pickplugins.com/support/)
-* [Documentation](https://pickplugins.com/docs/documentation/user-verification/)
+* [Buy Pro](https://www.pickplugins.com/item/user-verification/?ref=wordpress.org)
+* [Support](https://www.pickplugins.com/support/?ref=wordpress.org)
+* [Documentation](https://pickplugins.com/docs/documentation/user-verification/?ref=wordpress.org)
+
+
+### Plugin Features
+
+* Translation Ready
+* Block username for registration.
+* Block email domain for registration.
+* Customizable email template for verify notification mails.
+* Automatically login after verification.
+* Custom message for various action.
+
+### Premium  Features
+* Pro WooCommerce compatible, Disable Auto login after registration on WooCommerce.
+
 
 
 <strong>Protect spam email</strong>
@@ -60,6 +75,8 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+= 1.0.15 =
+* 05/05/2018 fix - issue fixed Automatically login after verification.
 
 = 1.0.14 =
 * 29/03/2018 fix - option "Redirect after verification?" none selection issue fixed.

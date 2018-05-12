@@ -8,9 +8,23 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 add_filter('bulk_actions-users','user_verification_bulk_approve');
 function user_verification_bulk_approve($actions){
-	unset( $actions['delete'] );
+	//unset( $actions['delete'] );
 
 	$actions['uv_bulk_approve'] = __('Approve', 'user-verification');
 	$actions['uv_bulk_disapprove'] = __('Disapprove', 'user-verification');
@@ -411,7 +425,9 @@ function uv_filter_check_activation() {
                 update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 				
 				if( "yes" == get_option( 'user_verification_login_automatically', 'yes' ) ){
-					wp_set_current_user( $meta_data->user_id );
+
+					$redirect_page_url = $redirect_page_url.'?uv_autologin=yes&key='.$activation_key;
+
 				}
 				
 				if(($user_verification_redirect_verified!='none')):
@@ -442,7 +458,7 @@ function uv_filter_check_activation() {
                 uv_mail(
                     $user_data->user_email,
                     array(
-                        'action' 	=> 'email_confirmed',
+                        'action' 	=> 'email_resend_key',
                         'user_id' 	=> $user_id,
                         'link'		=> $link
                     )
@@ -460,7 +476,51 @@ function uv_filter_check_activation() {
 		return $html;
 	}	
 
-add_shortcode('user_verification_check', 'uv_filter_check_activation');	
+add_shortcode('user_verification_check', 'uv_filter_check_activation');
+
+
+
+
+
+
+add_action('init','user_verification_auto_login');
+function user_verification_auto_login(){
+
+
+	if( isset( $_GET['uv_autologin'] ) && $_GET['uv_autologin']=='yes' && isset( $_GET['key'] ) ){
+
+		global $wpdb;
+		$table = $wpdb->prefix . "usermeta";
+		$activation_key = $_GET['key'];
+		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
+
+		$user = get_user_by( 'id', $meta_data->user_id );
+
+		$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
+
+		if($user_activation_status != 0){
+			wp_set_current_user( $meta_data->user_id, $user->user_login );
+			wp_set_auth_cookie( $meta_data->user_id );
+			do_action( 'wp_login', $user->user_login );
+		}
+
+
+
+
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
 
 //add_action( 'wp_footer', 'uv_filter_check_activation', 100 );
 
