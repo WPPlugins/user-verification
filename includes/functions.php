@@ -11,17 +11,6 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 add_filter('bulk_actions-users','user_verification_bulk_approve');
 function user_verification_bulk_approve($actions){
 	//unset( $actions['delete'] );
@@ -361,7 +350,28 @@ add_action('admin_notices', 'user_verification_admin_notices');
 function user_verification_get_pages_list() {
 	$array_pages['none'] = __('None', 'user-verification');
 
-    foreach( get_pages() as $page )
+
+	$args = array(
+		'sort_order' => 'asc',
+		'sort_column' => 'post_title',
+		'hierarchical' => 1,
+		'exclude' => '',
+		'include' => '',
+		'meta_key' => '',
+		'meta_value' => '',
+		'authors' => '',
+		'child_of' => 0,
+		'parent' => -1,
+		'exclude_tree' => '',
+		'number' => '',
+		'offset' => 0,
+		'post_type' => 'page',
+		'post_status' => 'publish,private'
+	);
+	$pages = get_pages($args);
+
+
+	foreach( $pages as $page )
 		if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
 
     return $array_pages;

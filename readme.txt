@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 4.9
-	Stable tag: 1.0.15
+	Stable tag: 1.0.16
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,7 +32,7 @@ Protect your website from spam user and stop instant access by using spam email 
 
 ### Premium  Features
 * Pro WooCommerce compatible, Disable Auto login after registration on WooCommerce.
-
+* Resend verification key form via shortcode.
 
 
 <strong>Protect spam email</strong>
@@ -74,6 +74,10 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.16 =
+* 12/05/2018 add - Private pages included on "verification page?" settings".
 
 = 1.0.15 =
 * 05/05/2018 fix - issue fixed Automatically login after verification.

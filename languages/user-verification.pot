@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: User Verification\n"
-"POT-Creation-Date: 2018-05-05 11:01+0600\n"
+"POT-Creation-Date: 2018-05-12 10:28+0600\n"
 "PO-Revision-Date: 2018-01-16 23:50+0600\n"
 "Last-Translator: \n"
 "Language-Team: pickplugins <support@pickplugins.com>\n"
@@ -74,11 +74,11 @@ msgstr ""
 msgid "Verification Status"
 msgstr ""
 
-#: includes/classes/uv-class-column-users.php:43 includes/functions.php:108
+#: includes/classes/uv-class-column-users.php:43 includes/functions.php:97
 msgid "Approved"
 msgstr ""
 
-#: includes/classes/uv-class-column-users.php:43 includes/functions.php:108
+#: includes/classes/uv-class-column-users.php:43 includes/functions.php:97
 msgid "Pending approval"
 msgstr ""
 
@@ -90,64 +90,64 @@ msgstr ""
 msgid "Remove Approval"
 msgstr ""
 
-#: includes/functions.php:29
+#: includes/functions.php:18
 msgid "Approve"
 msgstr ""
 
-#: includes/functions.php:30
+#: includes/functions.php:19
 msgid "Disapprove"
 msgstr ""
 
-#: includes/functions.php:274
+#: includes/functions.php:263
 msgid "Blocked Domains"
 msgstr ""
 
-#: includes/functions.php:275
+#: includes/functions.php:264
 msgid "One domain per line. wihtout http:// or https://"
 msgstr ""
 
-#: includes/functions.php:288
+#: includes/functions.php:277
 msgid "Blocked Usernames"
 msgstr ""
 
-#: includes/functions.php:289
+#: includes/functions.php:278
 msgid "Press Plus button to add new option"
 msgstr ""
 
-#: includes/functions.php:362
+#: includes/functions.php:351
 msgid "None"
 msgstr ""
 
-#: includes/functions.php:385 includes/functions.php:691
+#: includes/functions.php:395 includes/functions.php:701
 msgid "Invalid activation Key"
 msgstr ""
 
-#: includes/functions.php:389
+#: includes/functions.php:399
 msgid "Your key is expired"
 msgstr ""
 
-#: includes/functions.php:393 includes/functions.php:702
-#: includes/functions.php:713
+#: includes/functions.php:403 includes/functions.php:712
+#: includes/functions.php:723
 msgid "Your account is now verified"
 msgstr ""
 
-#: includes/functions.php:397
+#: includes/functions.php:407
 msgid "Activation email sent, Please check latest item on email inbox"
 msgstr ""
 
-#: includes/functions.php:589
+#: includes/functions.php:599
 msgid "Verify your email first!"
 msgstr ""
 
-#: includes/functions.php:595
+#: includes/functions.php:605
 msgid "Error:"
 msgstr ""
 
-#: includes/functions.php:598
+#: includes/functions.php:608
 msgid "Resend verification email"
 msgstr ""
 
-#: includes/functions.php:680
+#: includes/functions.php:690
 msgid "Activation Email Sent"
 msgstr ""
 
