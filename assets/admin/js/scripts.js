@@ -47,7 +47,7 @@ jQuery(document).ready(function($){
 	$(document).on('click', '.uv_domain_add', function() {
 	
 		html  = "<li class='uv_domain'>";
-		html += "<input type='text' placeholder='thread.com' name='uv_settings_blocked_domain[]'/>";
+		html += "<input type='text' placeholder='spamdomain.com' name='uv_settings_blocked_domain[]'/>";
 		html += "<div class='button uv_domain_remove'><i class='fa fa-times'></i></div>";
 		html += "</li>";
 		
@@ -61,7 +61,7 @@ jQuery(document).ready(function($){
 	$(document).on('click', '.uv_username_add', function() {
 	
 		html  = "<li class='uv_username'>";
-		html += "<input type='text' placeholder='thread' name='uv_settings_blocked_username[]'/>";
+		html += "<input type='text' placeholder='username' name='uv_settings_blocked_username[]'/>";
 		html += "<div class='button uv_username_remove'><i class='fa fa-times'></i></div>";
 		html += "</li>";
 		

@@ -20,16 +20,18 @@ class class_uv_settings_page {
 		// $class_uv_functions = new class_uv_functions();
 		
 		$section_options = array(
-			
 
              'user_verification_verification_page'=>array(
                     'css_class'=>'user_verification_verification_page',
-                    'title'=>__('verification page?','user-verification'),
+                    'title'=>__('Verification page?','user-verification'),
                     'option_details'=>__('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.','user-verification'),
                     'input_type'=>'select',
                     'input_values'=>'',
 					'input_args'=> user_verification_get_pages_list(),
 			),
+
+
+
 
             'user_verification_redirect_verified'=>array(
                 'css_class'=>'user_verification_redirect_verified',
@@ -39,9 +41,7 @@ class class_uv_settings_page {
                 'input_values'=>'',
                 'input_args'=> user_verification_get_pages_list(),
             ),
-			
 
-			
 			'user_verification_login_automatically'=>array(
                 'css_class'=>'user_verification_login_automatically',
                 'title'=>__('Automatically login after verification?','user-verification'),
@@ -52,7 +52,28 @@ class class_uv_settings_page {
 					'no'=>__('No', 'user-verification'),
 				)
             ),
-			
+
+             'uv_wc_disable_auto_login'=>array(
+	             'css_class'=>'uv_wc_disable_auto_login',
+	             'title'=>__('Disable Auto login after registration on WooCommerce?','user-verification'),
+	             'option_details'=>__('You can disable auto login after registration via woocommerce register form. this also disable login on checkout page','user-verification'),
+	             'input_type'=>'select',
+	             'input_args'=> array(
+		             'yes'=>__('Yes', 'user-verification'),
+		             'no'=>__('No', 'user-verification'),
+	             )
+             ),
+
+             'uv_exclude_user_roles'=>array(
+	             'css_class'=>'uv_exclude_user_roles',
+	             'title'=>__('Exclude these user role to verification','user-verification'),
+	             'option_details'=>__('You can exclude verification for these user roles','user-verification'),
+	             'input_type'=>'selectmultiple',
+	             'input_values'=> array('administrator'),
+	             'input_args'=> uv_all_user_roles(),
+             ),
+
+
 		);	
 		$options['uv_settings_options']['title'] = '<i class="fa fa-cogs"></i> '.__('Options','user-verification');
 		$options['uv_settings_options']['fields'] = apply_filters( 'uv_settings_options', $section_options );
@@ -61,8 +82,8 @@ class class_uv_settings_page {
 		
             'user_verification_enable_block_domain'=>array(
 				'css_class'=>'user_verification_enable_block_domain',
-                'title'=>__('Enable domain block','user-verification'),
-                'option_details'=>__('Enable domain blocking.','user-verification'),
+                'title'=>__('Enable domain blocking on registration.','user-verification'),
+                'option_details'=>__('User will not able to register blocked username, like admin, info, etc.','user-verification'),
                 'input_type'=>'select',
 				'input_args'=> array(
 					'no'=>__('No', 'user-verification'),
@@ -72,8 +93,8 @@ class class_uv_settings_page {
 			
 			'user_verification_enable_block_username'=>array(
 				'css_class'=>'user_verification_enable_block_username',
-                'title'=>__('Enable username block','user-verification'),
-                'option_details'=>__('Enable username blocking.','user-verification'),
+                'title'=>__('Enable username blocking on registration.','user-verification'),
+                'option_details'=>__('You can enable domain name blocking for spammy/temporary email account services.','user-verification'),
                 'input_type'=>'select',
 				'input_args'=> array(
 					'no'=>__('No', 'user-verification'),
@@ -122,13 +143,130 @@ class class_uv_settings_page {
                 'option_details'=>__('Show custom message when user activation key is expired','user-verification'),
                 'input_type'=>'textarea',
 			),
+
+            'uv_message_captcha_error'=>array(
+	            'title'=>__('Captcha error message','user-verification'),
+	            'option_details'=>__('Show custom message when captcha error occurred','user-verification'),
+	            'input_type'=>'textarea',
+            ),
 			
 		);	
 		$options['uv_settings_message']['title'] = '<i class="fa fa-commenting"></i> '.__('Messages','user-verification');
 		$options['uv_settings_message']['fields'] = apply_filters( 'uv_settings_message', $section_options );
-		
-		
-		
+
+
+
+
+
+
+		$section_options = array(
+
+
+			'uv_recaptcha_sitekey'=>array(
+				'title'=>__('reCAPTCHA sitekey','user-verification'),
+				'option_details'=>__('Google reCAPTCHA sitekey, please register here <a href="https://www.google.com/recaptcha/">https://www.google.com/recaptcha/</a>','user-verification'),
+				'input_type'=>'text',
+			),
+
+
+			'uv_recaptcha_login_page'=>array(
+				'css_class'=>'uv_recaptcha_login_page',
+				'title'=>__('reCAPTCHA on default login page','user-verification'),
+				'option_details'=>__('Enable recaptcha on default login page','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+
+			'uv_recaptcha_register_page'=>array(
+				'css_class'=>'uv_recaptcha_register_page',
+				'title'=>__('reCAPTCHA on default registration page','user-verification'),
+				'option_details'=>__('Enable recaptcha on default registration page','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+			'uv_recaptcha_lostpassword_page'=>array(
+				'css_class'=>'uv_recaptcha_lostpassword_page',
+				'title'=>__('reCAPTCHA on default reset password page','user-verification'),
+				'option_details'=>__('Enable recaptcha on default reset password page','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+			'uv_recaptcha_comment_form'=>array(
+				'css_class'=>'uv_recaptcha_comment_form',
+				'title'=>__('reCAPTCHA on comment form','user-verification'),
+				'option_details'=>__('Enable recaptcha on comment form','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+
+
+			'uv_recaptcha_wc_login_form'=>array(
+				'css_class'=>'uv_recaptcha_wc_login_form',
+				'title'=>__('reCAPTCHA on WooCommerce login from','user-verification'),
+				'option_details'=>__('Enable reCAPTCHA on WooCommerce login from','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+
+			'uv_recaptcha_wc_register_form'=>array(
+				'css_class'=>'uv_recaptcha_wc_register_form',
+				'title'=>__('reCAPTCHA on WooCommerce register from','user-verification'),
+				'option_details'=>__('Enable reCAPTCHA on WooCommerce register from','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+			'uv_recaptcha_wc_lostpassword_form'=>array(
+				'css_class'=>'uv_recaptcha_wc_lostpassword_form',
+				'title'=>__('reCAPTCHA on WooCommerce lost password from','user-verification'),
+				'option_details'=>__('Enable reCAPTCHA on WooCommerce lost password from','user-verification'),
+				'input_type'=>'select',
+				'input_args'=> array(
+					'no'=>__('No', 'user-verification'),
+					'yes'=>__('Yes', 'user-verification'),
+				)
+			),
+
+
+		);
+		$options['uv_settings_recaptcha']['title'] = '<i class="fa fa-user-secret"></i> '.__('Recaptcha','user-verification');
+		$options['uv_settings_recaptcha']['fields'] = apply_filters( 'uv_settings_recaptcha', $section_options );
+
+
+
+
+
+
+
+
+
+
+
+
+
 		$options = apply_filters( 'uv_filter_settings_options', $options );
 
 		return $options;
