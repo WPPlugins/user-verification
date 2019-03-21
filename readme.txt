@@ -1,10 +1,10 @@
-=== User Verification ===
+﻿=== User Verification ===
 	Contributors: PickPlugins
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 4.9
-	Stable tag: 1.0.19
+	Tested up to: 5.1
+	Stable tag: 1.0.21
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,12 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+
+= 1.0.21 =
+* 05/03/2019 fix - Exclude user by role to verification.
+
+= 1.0.20 =
+* 27/09/2018 add - Email Templates reset button is back.
 
 = 1.0.19 =
 * 24/09/2018 fix - Minor PHP issue fixed

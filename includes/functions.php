@@ -866,7 +866,8 @@ function pick_settings_action_custom_field_email_templates($option) {
     }
 
     ?>
-    <div class="templates_editor uv-expandable">
+    <div class="button reset-email-templates">Reset Templates</div>
+    <div class="templates_editor">
     <?php
 
     foreach($values as $key=>$templates){
