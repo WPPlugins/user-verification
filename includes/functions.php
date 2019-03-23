@@ -416,6 +416,30 @@ add_shortcode('user_verification_check', 'uv_filter_check_activation');
 
 
 
+add_shortcode('user_verification_message', 'uv_filter_check_status');
+
+function uv_filter_check_status($attr) {
+
+    $uv_check = isset($_GET['uv_check']) ? $_GET['uv_check'] : '';
+
+    $msg = isset($attr['message']) ? $attr['message'] : 'Please check email to get verify frist.';
+    if(is_user_logged_in() && $uv_check == 'true'){
+        $userid = get_current_user_id();
+        $status = user_verification_is_verified($userid);
+
+        if(!$status){
+            $html = $msg;
+            wp_logout();
+            return $html;
+        }
+
+
+    }
+
+
+}
+
+
 
 add_shortcode('uv_resend_verification_form', 'uv_resend_verification_form');
 

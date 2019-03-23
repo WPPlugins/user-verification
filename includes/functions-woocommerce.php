@@ -106,19 +106,31 @@ function uv_woocommerce_registration_protect_blocked_domain( $validation_error, 
 
 
 
-add_action( 'woocommerce_checkout_order_processed', 'user_verification_woocommerce_checkout_order_processed', 10, 3 );
+//add_action( 'woocommerce_checkout_order_processed', 'user_verification_woocommerce_checkout_order_processed', 10, 3 );
 
 function user_verification_woocommerce_checkout_order_processed( $order_id, $posted_data, $order ){
 
 	$uv_wc_disable_auto_login = get_option('uv_wc_disable_auto_login','no');
 	if ( is_user_logged_in() && $uv_wc_disable_auto_login=='yes' ) {
-		wp_logout();
+		//wp_logout();
 	}
 
 }
 
 
+add_action( 'woocommerce_thankyou', 'user_verification_woocommerce_thankyou');
 
+function user_verification_woocommerce_thankyou( $order_id ){
+    $order = new WC_Order( $order_id );
+    $uv_wc_redirect_after_payment = get_option('uv_wc_redirect_after_payment', wc_get_page_id('myaccount'));
+
+    $url = get_permalink($uv_wc_redirect_after_payment).'?uv_check=true';
+
+    if ( $order->status != 'failed' ) {
+        wp_redirect($url);
+        exit;
+    }
+}
 
 
 

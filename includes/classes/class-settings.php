@@ -79,6 +79,16 @@ $settings_general = array(
                     'placeholder' => __('Thanks for your registration, please follow email we sent.','user-verification'),
                 ),
 
+                array(
+                    'id'		=> 'uv_wc_redirect_after_payment',
+                    'title'		=> __('Redirect after payment','user-verification'),
+                    'details'	=> __('You can set custom page to redirect after successfully payment, and this page should check verification status and take action to stay logged-in or logged-out the user automatically. 
+                    <br>please use following shortcode <code>[user_verification_message message="Please check email to verifry account first"]</code> to check verification status, it will automatically logged-out the unverified user and display the custom message.
+                    ','user-verification'),
+                    'type'		=> 'select2',
+                    'args'		=> user_verification_get_pages_list(),
+                ),
+
 
 
 
