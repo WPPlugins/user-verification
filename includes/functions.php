@@ -349,8 +349,11 @@ function uv_filter_check_activation() {
 
 				$html.= "<div class='verified'><i class='fas fa-check-square'></i> $uv_message_verification_success</div>";
                 update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
-				
-				if( $user_verification_login_automatically ==  "yes"  ){
+
+                $user_data = get_userdata( $meta_data->user_id );
+                uv_mail( $user_data->user_email, array( 'action' => 'email_confirmed', 'user_id' => $meta_data->user_id, ) );
+
+                if( $user_verification_login_automatically ==  "yes"  ){
 
 
 					$user = get_user_by( 'id', $meta_data->user_id );
