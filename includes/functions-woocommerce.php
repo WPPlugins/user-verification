@@ -124,6 +124,11 @@ function user_verification_woocommerce_thankyou( $order_id ){
     $order = new WC_Order( $order_id );
     $uv_wc_redirect_after_payment = get_option('uv_wc_redirect_after_payment', wc_get_page_id('myaccount'));
 
+    if($uv_wc_redirect_after_payment == 'none'){
+        return;
+    }
+
+
     $url = get_permalink($uv_wc_redirect_after_payment).'?uv_check=true';
 
     if ( $order->status != 'failed' ) {

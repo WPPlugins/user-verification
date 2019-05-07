@@ -284,8 +284,12 @@ function user_verification_get_pages_list(){
 	);
 	$pages = get_pages($args);
 
-    foreach( $pages as $page )
-		if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
+    //$array_pages[0] = 'None';
+
+    foreach( $pages as $page ){
+        if ( $page->post_title ) $array_pages[$page->ID] = $page->post_title;
+    }
+
 
     return $array_pages;
 }

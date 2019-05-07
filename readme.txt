@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.1
-	Stable tag: 1.0.24
+	Stable tag: 1.0.25
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.24 =
+* 16/04/2019 fix - WooCommerce Redirect after payment.
 
 = 1.0.24 =
 * 29/03/2019 fix - user verification confirmed mail issue fixed.
