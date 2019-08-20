@@ -138,4 +138,4 @@ class class_uv_emails{
 
 	}
 	
-new class_uv_emails();
+//new class_uv_emails();

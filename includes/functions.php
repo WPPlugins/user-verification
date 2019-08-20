@@ -679,7 +679,9 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 	function uv_mail( $email_to_add = '', $args = array() ) {
 		
 		if( empty( $email_to_add ) ) return false;
-		
+
+        require_once( UV_PLUGIN_DIR . 'includes/classes/class-emails.php');
+
 		$action 	= isset( $args['action'] ) ? $args['action'] : '';
 		$user_id 	= isset( $args['user_id'] ) ? $args['user_id'] : 1;
 		$link 		= isset( $args['link'] ) ? $args['link'] : '';
@@ -882,6 +884,7 @@ add_action('pick_settings_action_custom_field_email_templates','pick_settings_ac
 
 function pick_settings_action_custom_field_email_templates($option) {
 
+    require_once( UV_PLUGIN_DIR . 'includes/classes/class-emails.php');
 
     $id 			= isset( $option['id'] ) ? $option['id'] : "";
     $placeholder 	= isset( $option['placeholder'] ) ? $option['placeholder'] : "";

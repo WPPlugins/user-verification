@@ -32,6 +32,7 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 			$user_roles = !empty($user_data->roles) ? $user_data->roles : array();
 
 
+			if(!empty($uv_exclude_user_roles))
 			foreach ($uv_exclude_user_roles as $role):
 
                 if(in_array($role, $user_roles)){
