@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.2
-	Stable tag: 1.0.26
+	Stable tag: 1.0.27
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.27 =
+* 20/08/2019 fix - user admin column issue fixed.
 
 = 1.0.26 =
 * 07/05/2019 fix - 'class_uv_emails' error issue fixed.
