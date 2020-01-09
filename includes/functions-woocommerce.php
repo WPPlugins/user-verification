@@ -1,8 +1,5 @@
 <?php
-/*
-* @Author 		pickplugins
-* Copyright: 	pickplugins.com
-*/
+
 
 
 

@@ -1,8 +1,5 @@
 <?php
-/*
-* @Author 		pickplugins
-* Copyright: 	pickplugins.com
-*/
+
 
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
@@ -529,8 +526,8 @@ function uv_resend_verification_form($attr){
 		<input type="hidden" name="resend_verification_hidden" value="Y">
 
 
-		<input type="email" name="email" placeholder="hello@hi.com" value="">
-		<input type="submit" value="Resend" name="submit">
+		<input type="email" name="email" placeholder="<?php echo __('Email address','user-verification'); ?>" value="">
+		<input type="submit" value="<?php echo __('Resend','user-verification'); ?>" name="submit">
 
 
 	</form>

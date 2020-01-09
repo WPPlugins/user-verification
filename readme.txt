@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 5.2
-	Stable tag: 1.0.27
+	Tested up to: 5.3
+	Stable tag: 1.0.29
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,12 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.29 =
+* 17/10/2019 add - remove placeholder email address for uv_resend_verification_form
+
+= 1.0.28 =
+* 04/09/2019 fix - translation support for email templates.
 
 = 1.0.27 =
 * 20/08/2019 fix - user admin column issue fixed.
