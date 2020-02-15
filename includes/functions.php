@@ -3,25 +3,15 @@
 
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
-
-
-
-
-
-
-
-
 function user_verification_is_verified($userid){
 
     $status = get_user_meta($userid, 'user_activation_status', true);
 
     if ( $status == 1 ){
         return true;
-
     }else{
         return false;
     }
-
 }
 
 
@@ -132,23 +122,6 @@ add_action('wp_ajax_nopriv_uv_ajax_approve_user_manually', 'uv_ajax_approve_user
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 function user_verification_is_username_blocked($username){
 
     $response = false;
@@ -186,7 +159,6 @@ function user_verification_is_emaildomain_blocked($user_email){
         }
 
     endif;
-
 
     return $response;
 }
@@ -692,8 +664,8 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 			'{site_name}'			=> get_bloginfo('name'),
 			'{site_description}' 	=> get_bloginfo('description'),
 			'{site_url}' 			=>  get_bloginfo('url'),						
-			// '{site_logo_url}'		=> $logo_url,
-			'{user_name}' 			=> $user_info->user_login,						  
+			'{user_name}' 			=> $user_info->user_login,
+            '{user_display_name}' 	=> $user_info->display_name,
 			'{user_avatar}' 		=> get_avatar( $user_id, 60 ),
 			'{ac_activaton_url}'	=> $link
 		);
