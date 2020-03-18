@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.3
-	Stable tag: 1.0.30
+	Stable tag: 1.0.31
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.31 =
+* 2020-02-15 add - added allowed domain
 
 = 1.0.30 =
 * 09/01/2020 add - added new email parameter {user_display_name}

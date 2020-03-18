@@ -149,6 +149,7 @@ function user_verification_is_emaildomain_blocked($user_email){
     $response = false;
     $user_verification_enable_block_domain 		= get_option('user_verification_enable_block_domain', 'no');
     $uv_settings_blocked_domain 				= get_option('uv_settings_blocked_domain', array());
+    $uv_settings_allowed_domain 				= get_option('uv_settings_allowed_domain', array());
 
     if( $user_verification_enable_block_domain == "yes" ):
 
@@ -163,7 +164,26 @@ function user_verification_is_emaildomain_blocked($user_email){
     return $response;
 }
 
+function user_verification_is_emaildomain_allowed($user_email){
 
+    $response = false;
+    $user_verification_enable_block_domain 		= get_option('user_verification_enable_block_domain', 'no');
+    $uv_settings_allowed_domain 				= get_option('uv_settings_allowed_domain', array());
+
+    if( $user_verification_enable_block_domain == "yes" ):
+
+        $email_parts = explode('@', $user_email);
+        $email_domain = isset($email_parts[1]) ? $email_parts[1] : '';
+
+
+        if( !empty( $email_domain ) && in_array( $email_domain, $uv_settings_allowed_domain ) ){
+            $response = true;
+        }
+
+    endif;
+
+    return $response;
+}
 
 
 
@@ -174,9 +194,14 @@ add_filter( 'registration_errors', 'uv_registration_protect_username', 10, 3 );
 function uv_registration_protect_username( $errors, $sanitized_user_login, $user_email ){
 
     $is_blocked = user_verification_is_username_blocked($sanitized_user_login);
+
+
     if($is_blocked){
         $errors->add( 'blocked_username', __( "<strong>{$sanitized_user_login}</strong> username is not allowed!", 'user-verification' ));
     }
+
+
+
     return $errors;
 
 }
@@ -189,9 +214,14 @@ add_filter( 'registration_errors', 'uv_registration_protect_blocked_domain', 10,
 function uv_registration_protect_blocked_domain( $errors, $sanitized_user_login, $user_email ){
 
     $is_blocked = user_verification_is_emaildomain_blocked($user_email);
-    if($is_blocked){
+    $is_allowed = user_verification_is_emaildomain_allowed($user_email);
+
+    if($is_blocked || !$is_allowed){
         $errors->add( 'blocked_domain', __( "This email domain is not allowed!", 'user-verification' ) );
     }
+
+
+
     return $errors;
 
 }

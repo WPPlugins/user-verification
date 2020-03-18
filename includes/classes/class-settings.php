@@ -194,12 +194,18 @@ $settings_security = array(
                 array(
                     'id'		=> 'uv_settings_blocked_domain',
                     'title'		=> __('Blocked Domains','user-verification'),
-                    'details'	=> __('One domain per line. wihtout http:// or https:// or www','user-verification'),
+                    'details'	=> __('One domain per line. without http:// or https:// or www','user-verification'),
                     'type'		=> 'text_multi',
                     'placeholder' => __('domain.com','user-verification'),
                 ),
 
-
+                array(
+                    'id'		=> 'uv_settings_allowed_domain',
+                    'title'		=> __('Allowed Domains','user-verification'),
+                    'details'	=> __('One domain per line. without http:// or https:// or www','user-verification'),
+                    'type'		=> 'text_multi',
+                    'placeholder' => __('domain.com','user-verification'),
+                ),
 
                 array(
                     'id'		=> 'user_verification_enable_block_username',
