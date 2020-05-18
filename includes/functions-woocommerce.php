@@ -11,8 +11,8 @@ function uv_woocommerce_on_checkout_protect_username(){
 
 
 
-    $billing_email = isset( $_POST['billing_email'] ) ? $_POST['billing_email'] : "";
-    $username = isset( $_POST['account_username'] ) ? $_POST['account_username'] : "";
+    $billing_email = isset( $_POST['billing_email'] ) ? sanitize_email($_POST['billing_email']) : "";
+    $username = isset( $_POST['account_username'] ) ? sanitize_text_field($_POST['account_username']) : "";
     if( empty( $billing_email ) ) return;
 
     if( 'yes' === get_option( 'woocommerce_registration_generate_username' ) ){
@@ -40,8 +40,8 @@ function uv_woocommerce_on_checkout_protect_blocked_domain(){
 
 
 
-    $billing_email = isset( $_POST['billing_email'] ) ? $_POST['billing_email'] : "";
-    $username = isset( $_POST['account_username'] ) ? $_POST['account_username'] : "";
+    $billing_email = isset( $_POST['billing_email'] ) ? sanitize_email($_POST['billing_email']) : "";
+    $username = isset( $_POST['account_username'] ) ? sanitize_text_field($_POST['account_username']) : "";
     if( empty( $billing_email ) ) return;
 
     $is_blocked = user_verification_is_emaildomain_blocked($billing_email);

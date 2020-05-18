@@ -58,7 +58,7 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 				array( 
 					'action' 	=> 'user_registered',
 					'user_id' 	=> $user_id,
-					'link'		=> $link
+					'link'		=> esc_url_raw($link)
 				)
 			);
 			

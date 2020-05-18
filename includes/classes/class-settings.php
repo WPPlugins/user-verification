@@ -22,14 +22,14 @@ $settings_general = array(
                     'id'		=> 'user_verification_verification_page',
                     'title'		=> __('Choose verification page','user-verification'),
                     'details'	=> __('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.','user-verification'),
-                    'type'		=> 'select2',
+                    'type'		=> 'select',
                     'args'		=> user_verification_get_pages_list(),
                 ),
                 array(
                     'id'		=> 'user_verification_redirect_verified',
                     'title'		=> __('Redirect after verification','user-verification'),
                     'details'	=> __('Redirect to any page after successfully verified account.','user-verification'),
-                    'type'		=> 'select2',
+                    'type'		=> 'select',
                     'args'		=> user_verification_get_pages_list(),
                 ),
 
@@ -85,7 +85,7 @@ $settings_general = array(
                     'details'	=> __('You can set custom page to redirect after successfully payment, and this page should check verification status and take action to stay logged-in or logged-out the user automatically. 
                     <br>please use following shortcode <code>[user_verification_message message="Please check email to verify account first"]</code> to check verification status, it will automatically logged-out the unverified user and display the custom message.
                     ','user-verification'),
-                    'type'		=> 'select2',
+                    'type'		=> 'select',
                     'args'		=> user_verification_get_pages_list(),
                 ),
 
@@ -155,7 +155,7 @@ $settings_general = array(
                     'id'		=> 'uv_pmpro_redirect_after_checkout_page_id',
                     'title'		=> __('Redirect to this page after checkout','user-verification'),
                     'details'	=> __('You can set custom page to redirect and logout after few second passed, where user can see instruction what to do next to get verified.','user-verification'),
-                    'type'		=> 'select2',
+                    'type'		=> 'select',
                     'args'		=> user_verification_get_pages_list(),
                 ),
             )
@@ -442,10 +442,10 @@ $args = array(
     'menu_slug'       => "user-verification",
     'menu_icon'       => "dashicons-shield-alt",
     'pages' 	  => array(
-        'uv-general' => $settings_general,
-        'uv-security' => $settings_security,
-        'uv-messages' => $settings_messages,
-        'uv-recaptcha' => $settings_recaptcha,
+        'user_verification_general' => $settings_general,
+        'user_verification_security' => $settings_security,
+        'user_verification_messages' => $settings_messages,
+        'user_verification_recaptcha' => $settings_recaptcha,
     ),
 );
 
@@ -540,7 +540,7 @@ $email_templates_args = array(
     'menu_slug' => "user-verification-email-template",
     'parent_slug' => "user-verification",
     'pages' 	  => array(
-        'templates' => $settings_email_templates,
+        'user_verification_templates' => $settings_email_templates,
 
 
     ),
@@ -591,60 +591,6 @@ $help = array(
 
 
 
-$our_plugins = array(
-    'page_nav' 	=> __( 'Our Plugins', 'user-verification' ),
-    'page_settings' => array(
-        'section_2' => array(
-            'title' 	=> 	__('Our plugins you may looking for','user-verification'),
-            'description' 	=> __('Please take a look on our plugin list may help on your projects..','user-verification'),
-            'options' 	=> array(
-
-                array(
-                    'id'		=> 'uv_faq',
-                    'title'		=> __('Popular Plugins','user-verification'),
-                    'details'	=> __('See our all plugins here <a href="https://www.pickplugins.com/plugins/">https://www.pickplugins.com/plugins/</a>','user-verification'),
-                    'type'		=> 'grid',
-                    'args'		=> array(
-                        array('title'=>'Post Grid','link'=>'https://www.pickplugins.com/item/post-grid-create-awesome-grid-from-any-post-type-for-wordpress/', 'content'=>'', 'thumb'=>'https://www.pickplugins.com/wp-content/uploads/2015/12/3814-post-grid-thumb-500x262.jpg'),
-                        array('title'=>'Accordion','link'=>'https://www.pickplugins.com/item/accordions-html-css3-responsive-accordion-grid-for-wordpress/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2016/01/3932-product-thumb-500x250.png' ),
-                        array('title'=>'Woocommerce Product Slider','link'=>'https://www.pickplugins.com/item/woocommerce-products-slider-for-wordpress/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2016/03/4357-woocommerce-products-slider-thumb-500x250.jpg'),
-                        array('title'=>'Team Showcase','link'=>'https://www.pickplugins.com/item/team-responsive-meet-the-team-grid-for-wordpress/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2016/06/5145-team-thumb-500x250.jpg'),
-
-                        array('title'=>'Breadcrumb','link'=>'https://www.pickplugins.com/item/breadcrumb-awesome-breadcrumbs-style-navigation-for-wordpress/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2016/03/4242-breadcrumb-500x252.png'),
-
-                        array('title'=>'Wishlist for WooCommerce','link'=>'https://www.pickplugins.com/item/woocommerce-wishlist/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2017/10/12047-woocommerce-wishlist-500x250.png'),
-
-                        array('title'=>'Job Board Manager','link'=>'https://www.pickplugins.com/item/job-board-manager-create-job-site-for-wordpress/', 'content'=>'','thumb'=>'https://www.pickplugins.com/wp-content/uploads/2015/08/3466-job-board-manager-thumb-500x250.png'),
-
-                    ),
-                ),
-
-
-
-            )
-        ),
-
-
-
-
-
-
-
-    ),
-);
-
-
-
-
-
-
-
-
-
-
-
-
-
 $help_menu_args = array(
     'add_in_menu' => true,
     'menu_type' => 'submenu',
@@ -655,8 +601,7 @@ $help_menu_args = array(
     'menu_slug' => "user-verification-help",
     'parent_slug' => "user-verification",
     'pages' 	  => array(
-        'help' => $help,
-        'our-plugins' => $our_plugins,
+        'user_verification_help' => $help,
     ),
 );
 

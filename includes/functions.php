@@ -69,7 +69,10 @@ add_action( 'admin_notices', 'user_verification_bulk_action_admin_notice' );
 function user_verification_bulk_action_admin_notice() {
 	if ( isset($_REQUEST['uv_bulk_approve']) ) {
 
-		$user_count = intval( $_REQUEST['uv_bulk_approve'] );
+
+        $user_count =  isset($_REQUEST['uv_bulk_approve']) ? sanitize_user_field($_REQUEST['uv_bulk_approve']) : '';
+
+        $user_count =  intval( $user_count );
 
 		echo '<div id="message" class="notice notice-success is-dismissible">';
 		echo sprintf(__('%s user account marked as approved.'), $user_count);
@@ -78,7 +81,8 @@ function user_verification_bulk_action_admin_notice() {
 	}
 	elseif (isset($_REQUEST['uv_bulk_disapprove'])){
 
-		$user_count = intval( $_REQUEST['uv_bulk_disapprove'] );
+        $user_count = sanitize_text_field( $_REQUEST['uv_bulk_disapprove'] );
+		$user_count = intval( $user_count );
 
 		echo '<div id="message" class="notice notice-success is-dismissible">';
 		echo sprintf(__('%s user account marked as disapproved.'), $user_count);
@@ -92,8 +96,8 @@ function user_verification_bulk_action_admin_notice() {
 
 function uv_ajax_approve_user_manually(){
 	
-	$user_id 	= isset( $_POST['user_id'] ) ? $_POST['user_id'] : '';
-	$do 		= isset( $_POST['do'] ) ? $_POST['do'] : '';
+	$user_id 	= isset( $_POST['user_id'] ) ? sanitize_text_field($_POST['user_id']) : '';
+	$do 		= isset( $_POST['do'] ) ? sanitize_text_field($_POST['do']) : '';
 	
 	if( empty( $user_id ) || empty( $do ) ) die();
 	
@@ -426,7 +430,7 @@ add_shortcode('user_verification_message', 'uv_filter_check_status');
 
 function uv_filter_check_status($attr) {
 
-    $uv_check = isset($_GET['uv_check']) ? $_GET['uv_check'] : '';
+    $uv_check = isset($_GET['uv_check']) ? sanitize_text_field($_GET['uv_check']) : '';
 
     $msg = isset($attr['message']) ? $attr['message'] : 'Please check email to get verify frist.';
     if(is_user_logged_in() && $uv_check == 'true'){
@@ -457,7 +461,7 @@ function uv_resend_verification_form($attr){
 
 	if(!empty($_POST['resend_verification_hidden'])){
 
-		$nonce = $_POST['_wpnonce'];
+		$nonce = sanitize_text_field($_POST['_wpnonce']);
 
 
 		if(wp_verify_nonce( $nonce, 'nonce_resend_verification' ) && $_POST['resend_verification_hidden'] == 'Y') {
@@ -545,15 +549,6 @@ function uv_resend_verification_form($attr){
 
 
 
-
-
-
-
-
-
-
-
-
 add_action('init','user_verification_auto_login');
 function user_verification_auto_login(){
 
@@ -562,20 +557,23 @@ function user_verification_auto_login(){
 
 		global $wpdb;
 		$table = $wpdb->prefix . "usermeta";
-		$activation_key = $_GET['key'];
-		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
+		$activation_key = sanitize_text_field($_GET['key']);
+		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s AND meta_key = 'user_activation_key'", $activation_key ) );
+
+        if(empty($meta_data)) return;
+
+		//echo '<pre>'.var_export($meta_data, true).'</pre>';
+
 
 		$user = get_user_by( 'id', $meta_data->user_id );
 
 		$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
 
-		if($user_activation_status != 0){
-
-			wp_set_current_user( $meta_data->user_id, $user->user_login );
-			wp_set_auth_cookie( $meta_data->user_id );
-			do_action( 'wp_login', $user->user_login, $user );
-
-		}
+        if($user_activation_status == 1){
+            wp_set_current_user( $meta_data->user_id, $user->user_login );
+            wp_set_auth_cookie( $meta_data->user_id );
+            do_action( 'wp_login', $user->user_login, $user );
+        }
 
 	}
 
@@ -597,10 +595,10 @@ function user_verification_auto_login(){
 	
 function uv_filter_resend_activation_link( ) {
 		
-		if( isset( $_GET['uv_action'] ) ) $uv_action = $_GET['uv_action'];
+		if( isset( $_GET['uv_action'] ) ) $uv_action = sanitize_text_field($_GET['uv_action']);
 		else return;
 		
-		if( isset( $_GET['id'] ) ) $user_id = $_GET['id'];
+		if( isset( $_GET['id'] ) ) $user_id = sanitize_text_field($_GET['id']);
 		else return;
 		
 		$user_activation_key = md5(uniqid('', true) );

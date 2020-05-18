@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.3
-	Stable tag: 1.0.31
+	Stable tag: 1.0.35
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,21 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.35 =
+* 2020-04-21 fix - sanitize settings url issue fixed.
+
+= 1.0.34 =
+* 2020-03-27 remove - remove our plugins menu.
+
+= 1.0.33 =
+* 2020-03-27 fix - sanitize variables.
+
+= 1.0.32 =
+* 2020-02-18 fix - sanitize variables.
+* 2020-02-18 fix - fixed security issue
+
 
 = 1.0.31 =
 * 2020-02-15 add - added allowed domain
