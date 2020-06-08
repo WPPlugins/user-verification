@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 5.3
-	Stable tag: 1.0.35
+	Tested up to: 5.4
+	Stable tag: 1.0.36
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,10 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.36 =
+* 2020-05-18 fix - allowed email domain issue fixed.
 
 
 = 1.0.35 =
