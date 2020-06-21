@@ -3,9 +3,9 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.36
+Version: 1.0.37
 WC requires at least: 3.0.0
-WC tested up to: 4.1
+WC tested up to: 4.2
 Text Domain: user-verification
 Domain Path: /languages
 Author: PickPlugins

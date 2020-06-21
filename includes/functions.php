@@ -750,6 +750,8 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 			'{site_url}' 			=>  get_bloginfo('url'),						
 			'{user_name}' 			=> $user_info->user_login,
             '{user_display_name}' 	=> $user_info->display_name,
+            '{user_first_name}' 	=> $user_info->first_name,
+            '{user_last_name}' 	    => $user_info->last_name,
 			'{user_avatar}' 		=> get_avatar( $user_id, 60 ),
 			'{ac_activaton_url}'	=> $link
 		);
