@@ -132,7 +132,8 @@ function user_verification_is_username_blocked($username){
     $user_verification_enable_block_username 	= get_option('user_verification_enable_block_username');
     $uv_settings_blocked_username 				= get_option('uv_settings_blocked_username');
 
-    if( $user_verification_enable_block_username == "yes" ):
+    if( $user_verification_enable_block_username == "yes" && !empty($uv_settings_blocked_username) ):
+
         foreach( $uv_settings_blocked_username as $blocked ){
             $status = preg_match("/$blocked/", $username);
             if($status == 1):
@@ -260,7 +261,7 @@ function uv_registration_protect_blocked_domain( $errors, $sanitized_user_login,
 
 
     if($is_blocked){
-        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is not allowed! 1", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
+        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is not blocked!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
     }
 
     return $errors;
@@ -282,7 +283,7 @@ function uv_registration_protect_allowed_domain( $errors, $sanitized_user_login,
 //    error_log('$is_allowed:'. $email_domain);
 
     if(!$is_allowed){
-        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is not allowed! 2", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
+        $errors->add( 'allowed_domain', sprintf(__( "This %s domain is not allowed!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
     }
 
     return $errors;
@@ -368,7 +369,7 @@ function uv_filter_check_activation() {
 	
 	$uv_message_invalid_key = get_option( 'uv_message_invalid_key' );
 	if( empty( $uv_message_invalid_key ) ) 
-	$uv_message_invalid_key = __( 'Invalid activation Key', 'user-verification' );
+	$uv_message_invalid_key = __( 'Invalid activation key', 'user-verification' );
 	
 	$uv_message_key_expired = get_option( 'uv_message_key_expired' );
 	if( empty( $uv_message_key_expired ) ) 
@@ -471,7 +472,7 @@ function uv_filter_check_activation() {
 				
             endif;
         }
-        else $html.= "<i class='fas fa-exclamation-triangle'></i> $uv_message_invalid_key";
+        //else $html.= "<i class='fas fa-exclamation-triangle'></i> $uv_message_invalid_key";
     
 
 		$html.= '</div>';

@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.38
+Version: 1.0.39
 Text Domain: user-verification
 Domain Path: /languages
 Author: PickPlugins
@@ -52,6 +52,7 @@ class UserVerification{
         require_once( UV_PLUGIN_DIR . 'includes/functions-ultimate-member.php');
 
         require_once( UV_PLUGIN_DIR . 'includes/functions-buddypress.php');
+        require_once( UV_PLUGIN_DIR . 'includes/3rd-party/functions-memberpress.php');
 
 	}
 	

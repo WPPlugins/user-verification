@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.4
-	Stable tag: 1.0.38
+	Stable tag: 1.0.39
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,14 @@ Protect your website from spam user and stop instant access by using spam email 
 * [Donate](https://www.pickplugins.com/item/user-verification/?ref=wordpress.org)
 * [Support](https://www.pickplugins.com/support/?ref=wordpress.org)
 * [Documentation](https://pickplugins.com/documentation/user-verification/?ref=wordpress.org)
+
+### 3rd Party Plugins
+
+* WooCommerce
+* Ultimate Member
+* Paid Memberships Pro
+* MemberPress
+
 
 
 ### Plugin Features
@@ -77,6 +85,14 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.39 =
+* 2020-06-22 add - MemberPress plugin integration added
+* 2020-06-22 add - BuddyPress plugin integration added
+* 2020-06-23 fix - hide Invalid activation Key if url parameter not exist.
+
+
 
 = 1.0.38 =
 * 2020-06-21 add - Verification at pending page (BuddyPress)
