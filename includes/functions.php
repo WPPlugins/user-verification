@@ -1,6 +1,4 @@
 <?php
-
-
 if ( ! defined('ABSPATH')) exit;  // if direct access 
 
 function user_verification_is_verified($userid){
@@ -23,8 +21,8 @@ add_filter('bulk_actions-users','user_verification_bulk_approve');
 function user_verification_bulk_approve($actions){
 	//unset( $actions['delete'] );
 
-	$actions['uv_bulk_approve'] = __('Approve', 'user-verification');
-	$actions['uv_bulk_disapprove'] = __('Disapprove', 'user-verification');
+	$actions['uv_bulk_approve'] = __('Mark as verified', 'user-verification');
+	$actions['uv_bulk_disapprove'] = __('Mark as unverified', 'user-verification');
 
 	return $actions;
 }
@@ -75,7 +73,7 @@ function user_verification_bulk_action_admin_notice() {
         $user_count =  intval( $user_count );
 
 		echo '<div id="message" class="notice notice-success is-dismissible">';
-		echo sprintf(__('%s user account marked as approved.'), $user_count);
+		echo sprintf(__('%s user account marked as verified.', 'user-verification'), $user_count);
 		echo '</div>';
 
 	}
@@ -85,7 +83,7 @@ function user_verification_bulk_action_admin_notice() {
 		$user_count = intval( $user_count );
 
 		echo '<div id="message" class="notice notice-success is-dismissible">';
-		echo sprintf(__('%s user account marked as disapproved.'), $user_count);
+		echo sprintf(__('%s user account marked as unverified.', 'user-verification'), $user_count);
 		echo '</div>';
 
 
@@ -106,7 +104,7 @@ function uv_ajax_approve_user_manually(){
 	
 	$user_activation_status = get_user_meta( $user_id, 'user_activation_status', true );
 	$user_activation_status = empty( $user_activation_status ) ? 0 : $user_activation_status;
-	$uv_status 				= $user_activation_status == 1 ? __('Approved', 'user-verification') : __('Pending approval', 'user-verification');
+	$uv_status 				= $user_activation_status == 1 ? __('Verified', 'user-verification') : __('Unverified', 'user-verification');
 	
 	if( $user_activation_status == 1 ){
 		
@@ -129,12 +127,16 @@ add_action('wp_ajax_nopriv_uv_ajax_approve_user_manually', 'uv_ajax_approve_user
 function user_verification_is_username_blocked($username){
 
     $response = false;
-    $user_verification_enable_block_username 	= get_option('user_verification_enable_block_username');
-    $uv_settings_blocked_username 				= get_option('uv_settings_blocked_username');
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_username_block = isset($user_verification_settings['spam_protection']['enable_username_block']) ? $user_verification_settings['spam_protection']['enable_username_block'] : 'yes';
+    $blocked_username = isset($user_verification_settings['spam_protection']['blocked_username']) ? $user_verification_settings['spam_protection']['blocked_username'] : array();
 
-    if( $user_verification_enable_block_username == "yes" && !empty($uv_settings_blocked_username) ):
 
-        foreach( $uv_settings_blocked_username as $blocked ){
+
+
+    if( $enable_username_block == "yes" && !empty($blocked_username) ):
+
+        foreach( $blocked_username as $blocked ){
             $status = preg_match("/$blocked/", $username);
             if($status == 1):
                 $response = true;
@@ -167,24 +169,24 @@ add_shortcode('user_verification_is_emaildomain_blocked','user_verification_is_e
 
 function user_verification_is_emaildomain_blocked($user_email){
 
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_domain_block = isset($user_verification_settings['spam_protection']['enable_domain_block']) ? $user_verification_settings['spam_protection']['enable_domain_block'] : 'yes';
+    $blocked_domain = isset($user_verification_settings['spam_protection']['blocked_domain']) ? $user_verification_settings['spam_protection']['blocked_domain'] : array();
 
 
     $response = false;
-    $user_verification_enable_block_domain 		= get_option('user_verification_enable_block_domain', 'no');
-    $uv_settings_blocked_domain 				= get_option('uv_settings_blocked_domain', array());
-    $uv_settings_blocked_domain = !empty($uv_settings_blocked_domain) ? $uv_settings_blocked_domain : array();
 
-    $uv_settings_blocked_domain                 = array_filter($uv_settings_blocked_domain);
+    $blocked_domain                 = array_filter($blocked_domain);
 
 
-    if($user_verification_enable_block_domain == "yes"){
+    if($enable_domain_block == "yes"){
 
         $email_parts = explode('@', $user_email);
         $email_domain = isset($email_parts[1]) ? $email_parts[1] : '';
 
-        if (!empty($uv_settings_blocked_domain)  ){
+        if (!empty($blocked_domain)  ){
 
-            if(in_array( $email_domain, $uv_settings_blocked_domain )){
+            if(in_array( $email_domain, $blocked_domain )){
                 $response = true;
             }else{
                 $response = false;
@@ -207,22 +209,25 @@ function user_verification_is_emaildomain_allowed($user_email){
 
 
     $response = true;
-    $user_verification_enable_block_domain 		= get_option('user_verification_enable_block_domain', 'no');
-    $uv_settings_allowed_domain 				= get_option('uv_settings_allowed_domain', array());
-    $uv_settings_allowed_domain = !empty($uv_settings_allowed_domain) ? $uv_settings_allowed_domain : array();
-
-    $uv_settings_allowed_domain                 = array_filter($uv_settings_allowed_domain);
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_domain_block = isset($user_verification_settings['spam_protection']['enable_domain_block']) ? $user_verification_settings['spam_protection']['enable_domain_block'] : 'yes';
+    $allowed_domain = isset($user_verification_settings['spam_protection']['allowed_domain']) ? $user_verification_settings['spam_protection']['allowed_domain'] : array();
 
 
-    if($user_verification_enable_block_domain == "yes"){
+
+
+    $allowed_domain                 = array_filter($allowed_domain);
+
+
+    if($enable_domain_block == "yes"){
 
         $email_parts = explode('@', $user_email);
         $email_domain = isset($email_parts[1]) ? $email_parts[1] : '';
 
 
-        if(!empty($uv_settings_allowed_domain)){
+        if(!empty($allowed_domain)){
 
-            if(in_array( $email_domain, $uv_settings_allowed_domain )){
+            if(in_array( $email_domain, $allowed_domain )){
                 $response = true;
             }else{
                 $response = false;
@@ -297,14 +302,21 @@ add_filter( 'wp_login_errors', 'user_verification_registered_message', 10, 2 );
 
 function user_verification_registered_message( $errors, $redirect_to ) {
 
-	$user_verification_registered_message = get_option('user_verification_registered_message');
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $email_verification_enable = isset($user_verification_settings['email_verification']['enable']) ? $user_verification_settings['email_verification']['enable'] : 'yes';
+
+    if($email_verification_enable != 'yes') return $errors;
+
+    $registration_success = isset($user_verification_settings['messages']['registration_success']) ? $user_verification_settings['messages']['registration_success'] : '';
+
 
 	if( isset( $errors->errors['registered'] ) ) {
 		
 		$tmp = $errors->errors;
 
 		$old = 'Registration complete. Please check your email.';
-		$new = $user_verification_registered_message;
+		$new = $registration_success;
 
 		foreach( $tmp['registered'] as $index => $msg ){
 			if( $msg === $old )
@@ -365,28 +377,19 @@ add_action('wp_ajax_user_verification_reset_email_templates', 'user_verification
 add_action('wp_ajax_nopriv_user_verification_reset_email_templates', 'user_verification_reset_email_templates');
 	
 function uv_filter_check_activation() {
-	
-	
-	$uv_message_invalid_key = get_option( 'uv_message_invalid_key' );
-	if( empty( $uv_message_invalid_key ) ) 
-	$uv_message_invalid_key = __( 'Invalid activation key', 'user-verification' );
-	
-	$uv_message_key_expired = get_option( 'uv_message_key_expired' );
-	if( empty( $uv_message_key_expired ) ) 
-	$uv_message_key_expired = __( 'Your key is expired', 'user-verification' );
-	
-	$uv_message_verification_success = get_option( 'uv_message_verification_success' );
-	if( empty( $uv_message_verification_success ) ) 
-	$uv_message_verification_success = __( 'Your account is now verified', 'user-verification' );
-	
-	$uv_message_activation_sent = get_option( 'uv_message_activation_sent' );
-	if( empty( $uv_message_activation_sent ) ) 
-	$uv_message_activation_sent = __( 'Activation email sent, Please check latest item on email inbox', 'user-verification' );
-
-    $user_verification_login_automatically = get_option( 'user_verification_login_automatically', 'no' );
 
 
-	
+    $user_verification_settings = get_option('user_verification_settings');
+    $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
+    $login_after_verification = isset($user_verification_settings['email_verification']['login_after_verification']) ? $user_verification_settings['email_verification']['login_after_verification'] : '';
+    $redirect_after_verification = isset($user_verification_settings['email_verification']['redirect_after_verification']) ? $user_verification_settings['email_verification']['redirect_after_verification'] : '';
+
+    $invalid_key = isset($user_verification_settings['messages']['invalid_key']) ? $user_verification_settings['messages']['invalid_key'] : __( 'Invalid activation key', 'user-verification' );
+    $key_expired = isset($user_verification_settings['messages']['key_expired']) ? $user_verification_settings['messages']['key_expired'] : __( 'Your key is expired', 'user-verification' );
+    $verification_success = isset($user_verification_settings['messages']['verification_success']) ? $user_verification_settings['messages']['verification_success'] : '';
+    $activation_sent = isset($user_verification_settings['messages']['activation_sent']) ? $user_verification_settings['messages']['activation_sent'] : '';
+
+
     $html = '<div class="user-verification check">';
 
 	if( isset( $_GET['activation_key'] ) ){
@@ -395,29 +398,28 @@ function uv_filter_check_activation() {
 		$table = $wpdb->prefix . "usermeta";
 		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
 		if( empty( $meta_data ) ) {
-			$html.= "<div class='wrong-key'><i class='fas fa-times'></i> $uv_message_invalid_key</div>";
+			$html.= "<div class='wrong-key'><i class='fas fa-times'></i> $invalid_key</div>";
 		}
 		else{
 			$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
 			if( $user_activation_status != 0 ) {
-				$html.= "<div class='expired'><i class='far fa-calendar-times'></i> $uv_message_key_expired</div>";
+				$html.= "<div class='expired'><i class='far fa-calendar-times'></i> $key_expired</div>";
 			}
             else {
-                $user_verification_redirect_verified = get_option('user_verification_redirect_verified');
-                if($user_verification_redirect_verified=='none'){
+                if($redirect_after_verification=='none'){
 	                $redirect_page_url = '';
                 }else{
-	                $redirect_page_url = get_permalink($user_verification_redirect_verified);
+	                $redirect_page_url = get_permalink($redirect_after_verification);
                 }
 
 
-				$html.= "<div class='verified'><i class='fas fa-check-square'></i> $uv_message_verification_success</div>";
+				$html.= "<div class='verified'><i class='fas fa-check-square'></i> $verification_success</div>";
                 update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
 
                 $user_data = get_userdata( $meta_data->user_id );
                 uv_mail( $user_data->user_email, array( 'action' => 'email_confirmed', 'user_id' => $meta_data->user_id, ) );
 
-                if( $user_verification_login_automatically ==  "yes"  ){
+                if( $login_after_verification ==  "yes"  ){
 
 
 					$user = get_user_by( 'id', $meta_data->user_id );
@@ -433,9 +435,8 @@ function uv_filter_check_activation() {
 
 				}
 				
-				if(($user_verification_redirect_verified != 'none')):
+				if(($redirect_after_verification != 'none')):
 					$html.= "<script>jQuery(document).ready(function($){window.location.href = '$redirect_page_url';})</script>";
-				else:
 				endif;
 			}
 		}
@@ -452,8 +453,7 @@ function uv_filter_check_activation() {
 
                 update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
 
-                $user_verification_verification_page = get_option('user_verification_verification_page');
-                $verification_page_url = get_permalink($user_verification_verification_page);
+                $verification_page_url = get_permalink($verification_page_id);
 
                 $user_data 	= get_userdata( $user_id );
                 $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
@@ -467,13 +467,12 @@ function uv_filter_check_activation() {
                     )
                 );
 
-                $html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $uv_message_activation_sent</div>";
+                $html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $activation_sent</div>";
 				
 				
             endif;
         }
-        //else $html.= "<i class='fas fa-exclamation-triangle'></i> $uv_message_invalid_key";
-    
+
 
 		$html.= '</div>';
 		return $html;
@@ -483,9 +482,9 @@ add_shortcode('user_verification_check', 'uv_filter_check_activation');
 
 
 
-add_shortcode('user_verification_message', 'uv_filter_check_status');
+add_shortcode('user_verification_message', 'user_verification_check_status');
 
-function uv_filter_check_status($attr) {
+function user_verification_check_status($attr) {
 
     $uv_check = isset($_GET['uv_check']) ? sanitize_text_field($_GET['uv_check']) : '';
 
@@ -520,6 +519,11 @@ function uv_resend_verification_form($attr){
 
 		$nonce = sanitize_text_field($_POST['_wpnonce']);
 
+        $user_verification_settings = get_option('user_verification_settings');
+        $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
+        $activation_sent = isset($user_verification_settings['messages']['activation_sent']) ? $user_verification_settings['messages']['activation_sent'] : __( 'Activation mail has sent', 'user-verification' );
+
+
 
 		if(wp_verify_nonce( $nonce, 'nonce_resend_verification' ) && $_POST['resend_verification_hidden'] == 'Y') {
 
@@ -538,12 +542,7 @@ function uv_resend_verification_form($attr){
 				update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
 
 
-				$uv_message_activation_sent = get_option( 'uv_message_activation_sent' );
-				if( empty( $uv_message_activation_sent ) )
-					$uv_message_activation_sent = __( 'Activation email sent, Please check latest item on email inbox', 'user-verification' );
-
-				$user_verification_verification_page = get_option('user_verification_verification_page');
-				$verification_page_url = get_permalink($user_verification_verification_page);
+				$verification_page_url = get_permalink($verification_page_id);
 
 				$user_data 	= get_userdata( $user_id );
 				$link 		= $verification_page_url.'?activation_key='.$user_activation_key;
@@ -557,7 +556,7 @@ function uv_resend_verification_form($attr){
 					)
 				);
 
-				$html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $uv_message_activation_sent</div>";
+				$html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $activation_sent</div>";
 
 
             else:
@@ -639,55 +638,6 @@ function user_verification_auto_login(){
 
 
 
-
-
-
-
-
-
-
-
-//add_action( 'wp_footer', 'uv_filter_check_activation', 100 );
-
-	
-function uv_filter_resend_activation_link( ) {
-		
-		if( isset( $_GET['uv_action'] ) ) $uv_action = sanitize_text_field($_GET['uv_action']);
-		else return;
-		
-		if( isset( $_GET['id'] ) ) $user_id = sanitize_text_field($_GET['id']);
-		else return;
-		
-		$user_activation_key = md5(uniqid('', true) );
-		
-		update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
-
-        $user_verification_verification_page = get_option('user_verification_verification_page');
-        $verification_page_url = get_permalink($user_verification_verification_page);
-
-		$user_data 	= get_userdata( $user_id );
-		$link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-		// $message 	= "<h3>Please verify your account by clicking the link below</h3>";
-		// $message   .= "<a href='$link' style='padding:10px 25px; background:#16A05C; color:#fff;font-size:17px;text-decoration:none;'>Activate</a>";
-		// $headers 	= array('Content-Type: text/html; charset=UTF-8');
-	  
-		uv_mail( 
-			$user_data->user_email,
-			array( 
-				'action' 	=> 'email_confirmed',
-				'user_id' 	=> $user_id,
-				'link'		=> $link
-			)
-		);
-			
-			
-		// uv_mail( $user_data->user_email, 'Verify Your Account', $message );
-		
-		uv_show_box_resend_email();
-	}
-//add_action( 'wp_footer', 'uv_filter_resend_activation_link', 101 );
-
-
 // Login Check
 add_action( 'authenticate', 'uv_user_authentication', 9999, 3 );
 function uv_user_authentication( $errors, $username, $passwords ) { 
@@ -703,22 +653,28 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		if( $user_activation_status == 0 && $user->ID != 1 ) {
 
-            $user_verification_verification_page = get_option('user_verification_verification_page');
-            $verification_page_url = get_permalink($user_verification_verification_page);
+            $user_verification_settings = get_option('user_verification_settings');
+
+            $email_verification_enable = isset($user_verification_settings['email_verification']['enable']) ? $user_verification_settings['email_verification']['enable'] : 'yes';
+
+            if($email_verification_enable != 'yes') return $errors;
+
+            $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
+            $verify_email = isset($user_verification_settings['messages']['verify_email']) ? $user_verification_settings['messages']['verify_email'] : __( 'Verify your email first!', 'user-verification' );
+
+
+            $verification_page_url = get_permalink($verification_page_id);
 
 
 			$resend_link = $verification_page_url.'?uv_action=resend&id='. $user->ID;
 			
-			$uv_message_verify_email = get_option( 'uv_message_verify_email' );
-			if( empty( $uv_message_verify_email ) ) 
-			$uv_message_verify_email = __( 'Verify your email first!', 'user-verification' );
-		
+
 			$message = apply_Filters(
 				'account_lock_message', 
 				sprintf(
 					'<strong>%s</strong> %s <a href="%s">%s</a>', 
 					__('Error:', 'user-verification'),
-					$uv_message_verify_email,
+                    $verify_email,
 					$resend_link,
 					__('Resend verification email','user-verification' )
 				), 
@@ -734,7 +690,7 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		
 		if( empty( $email_to_add ) ) return false;
 
-        require_once( UV_PLUGIN_DIR . 'includes/classes/class-emails.php');
+        require_once( user_verification_plugin_dir . 'includes/classes/class-emails.php');
 
 		$action 	= isset( $args['action'] ) ? $args['action'] : '';
 		$user_id 	= isset( $args['user_id'] ) ? $args['user_id'] : 1;
@@ -762,12 +718,12 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		if(empty($uv_email_templates_data)){
 				
 			$class_uv_emails = new class_uv_emails();
-			$templates_data = $class_uv_emails->uv_email_templates_data();
+			$templates_data = $class_uv_emails->email_templates_data();
 		
 		} else {
 
 			$class_uv_emails = new class_uv_emails();
-			$templates_data = $class_uv_emails->uv_email_templates_data();
+			$templates_data = $class_uv_emails->email_templates_data();
 				
 			$templates_data = array_merge($templates_data, $uv_email_templates_data);
 		}
@@ -799,55 +755,13 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 		return $status;
 	}
 		
-	function uv_show_box_resend_email() {
-		
-		$uv_message_activation_sent = get_option( 'uv_message_activation_sent' );
-		if( empty( $uv_message_activation_sent ) ) 
-		$uv_message_activation_sent = __( 'Activation Email Sent', 'user-verification' );
-		
-		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
-		<span class='uv_popup_box_close'><i class='fas fa-times-circle'></i></span><i class='fas fa-check-square'></i>
-		<h3 class='uv_popup_box_data'>$uv_message_activation_sent</h3></div></div>";
-	}
-	
-	function uv_show_box_key_error() {
-		
-		$uv_message_invalid_key = get_option( 'uv_message_invalid_key' );
-		if( empty( $uv_message_invalid_key ) ) 
-		$uv_message_invalid_key = __( 'Invalid activation Key', 'user-verification' );
-	
-		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
-		<span class='uv_popup_box_close'><i class='fa fa-times-circle-o'></i></span>
-		<i class='fas fa-exclamation-triangle'></i><h3 class='uv_popup_box_data'>$uv_message_invalid_key</h3></div></div>";
-	}
-	
-	function uv_show_box_finished() {
-		
-		$uv_message_verification_success = get_option( 'uv_message_verification_success' );
-		if( empty( $uv_message_verification_success ) )
-		$uv_message_verification_success = __( 'Your account is now verified', 'user-verification' );
-	
-		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
-		<span class='uv_popup_box_close'><i class='fas fa-times-circle'></i></span>
-		<i class='fas fa-check-square'></i><h3 class='uv_popup_box_data'>$uv_message_verification_success</h3></div></div>";
-	}
-	
-	function uv_show_box_key_expired() {
-		
-		$uv_message_key_expired = get_option( 'uv_message_key_expired' );
-		if( empty( $uv_message_key_expired ) )
-		$uv_message_key_expired = __( 'Your account is now verified', 'user-verification' );
-	
-		echo "<div class='uv_popup_box_container'><div class='uv_popup_box_content'>
-		<span class='uv_popup_box_close'><i class='fas fa-times-circle'></i></span>
-		<i class='fas fa-exclamation-triangle'></i><h3 class='uv_popup_box_data'>$uv_message_key_expired</h3></div></div>";
-	}
 
 
 
 
 
-function uv_all_user_roles() {
+
+function user_verification_user_roles() {
 
 	$wp_roles = new WP_Roles();
 
@@ -859,213 +773,6 @@ function uv_all_user_roles() {
 	//echo '<pre>'.var_export($wp_roles, true).'</pre>';
 
 }
-
-
-
-add_action('pick_settings_action_custom_field_grid','pick_settings_action_custom_field_grid', 0,1);
-
-
-function pick_settings_action_custom_field_grid($option) {
-
-    $id 			= isset( $option['id'] ) ? $option['id'] : "";
-    $placeholder 	= isset( $option['placeholder'] ) ? $option['placeholder'] : "";
-    $args 			= isset( $option['args'] ) ? $option['args'] : "";
-
-    $values 	 		= get_option( $id );
-
-    ?>
-    <div class="grid">
-        <?php
-
-        foreach($args as $key=>$grid_item){
-
-            $title = isset($grid_item['title']) ? $grid_item['title'] : '';
-            $link = isset($grid_item['link']) ? $grid_item['link'] : '';
-            $thumb = isset($grid_item['thumb']) ? $grid_item['thumb'] : '';
-
-            ?>
-
-            <div class="item">
-                <div class="thumb"><a href="<?php echo $link; ?>"><img src="<?php echo $thumb; ?>"></img></a></div>
-                <div class="name"><a href="<?php echo $link; ?>"><?php echo $title; ?></a></div>
-            </div>
-            <?php
-
-        }
-        ?>
-    </div>
-
-    <style type="text/css">
-        .grid{}
-        .grid .item{
-            width: 300px;
-            display: inline-block;
-            vertical-align: top;
-            margin: 10px;
-            background: #ddd;
-            overflow: hidden;
-        }
-        .grid .name{
-
-        }
-
-        .grid .name a{
-            margin: 10px;
-            text-decoration: none;
-            display: block;
-            font-weight: 600;
-        }
-        }
-
-        .grid .thumb{ }
-        .grid .thumb img{
-            width: 100%;
-            height: auto;
-        }
-
-
-    </style>
-    <?php
-
-
-
-}
-
-
-add_action('pick_settings_action_custom_field_email_templates','pick_settings_action_custom_field_email_templates', 0,1);
-
-
-function pick_settings_action_custom_field_email_templates($option) {
-
-    require_once( UV_PLUGIN_DIR . 'includes/classes/class-emails.php');
-
-    $id 			= isset( $option['id'] ) ? $option['id'] : "";
-    $placeholder 	= isset( $option['placeholder'] ) ? $option['placeholder'] : "";
-    $values 	 		= get_option( $id );
-
-
-
-    if(empty($values)){
-
-        $class_uv_emails = new class_uv_emails();
-        $values = $class_uv_emails->uv_email_templates_data();
-
-    }
-
-    ?>
-    <div class="button reset-email-templates">Reset Templates</div>
-    <div class="templates_editor">
-    <?php
-
-    foreach($values as $key=>$templates){
-
-        $email_to = isset($templates['email_to']) ? $templates['email_to'] : '';
-        $email_from = isset($templates['email_from']) ? $templates['email_from'] : '';
-        $email_from_name = isset($templates['email_from_name']) ? $templates['email_from_name'] : '';
-        $enable = isset($templates['enable']) ? $templates['enable'] : '';
-        $description = isset($templates['description']) ? $templates['description'] : '';
-
-        ?>
-
-        <h2 class="header"><?php echo $templates['name']; ?>
-            <input type="hidden" name="uv_email_templates_data[<?php echo $key; ?>][name]" value="<?php echo $templates['name']; ?>" />
-        </h2>
-
-        <div class="options">
-            <div class="description"><?php echo $description; ?></div>
-            <label><?php echo __('Enable ?', 'user-verification'); ?>
-                <select name="uv_email_templates_data[<?php echo $key; ?>][enable]" >
-                    <?php
-                    if($enable=='yes'){
-                        ?>
-                        <option selected  value="yes" ><?php echo __('Yes', 'user-verification'); ?></option>
-                        <?php
-                    }
-                    else{
-                        ?>
-                        <option value="yes" ><?php echo __('Yes', 'user-verification'); ?></option>
-                        <?php
-                    }
-                    if($enable=='no'){
-                        ?>
-                        <option selected value="no" ><?php echo __('No', 'user-verification'); ?></option>
-                        <?php
-                    }
-                    else{
-                        ?>
-                        <option value="no" ><?php echo __('No', 'user-verification'); ?></option>
-                        <?php
-                    }
-                    ?>
-
-                </select>
-
-            </label><br>
-            <label><?php echo __('Email To: (Copy)', 'user-verification'); ?>
-                <input placeholder="support@hello.com,hello_2@hello.com" type="text" name="uv_email_templates_data[<?php echo $key; ?>][email_to]" value="<?php echo $email_to; ?>" />
-            </label><br>
-
-            <label><?php echo __('Email from name:', 'user-verification'); ?>
-                <input placeholder="My Site Name" type="text" name="uv_email_templates_data[<?php echo $key; ?>][email_from_name]" value="<?php echo $email_from_name; ?>" />
-            </label><br>
-
-            <label><?php echo __('Email from:', 'user-verification'); ?>
-                <input placeholder="support@hello.com" type="text" name="uv_email_templates_data[<?php echo $key; ?>][email_from]" value="<?php echo $email_from; ?>" />
-            </label><br>
-
-            <label><?php echo __('Email Subject:','user-verification'); ?>
-                <input type="text" name="uv_email_templates_data[<?php echo $key; ?>][subject]" value="<?php echo $templates['subject']; ?>" />
-            </label><br>
-
-
-
-
-            <?php
-
-            ob_start();
-            wp_editor( $templates['html'], $key, $settings = array('textarea_name'=>'uv_email_templates_data['.$key.'][html]','media_buttons'=>false,'wpautop'=>true,'teeny'=>true,'editor_height'=>'200px', ) );
-            $editor_contents = ob_get_clean();
-
-            ?>
-            <label><?php echo __('Email Body:','user-verification'); ?><br/>
-                <?php
-                echo $editor_contents;
-
-                ?>
-            </label>
-        </div>
-
-        <?php
-            }
-        ?>
-    </div>
-
-
-    <script>
-        jQuery(document).ready(function($){
-
-            $('.templates_editor').accordion({collapsible: true, active:999});
-
-        })
-
-    </script>
-    <?php
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
