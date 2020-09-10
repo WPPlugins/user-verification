@@ -74,7 +74,7 @@ add_action('bp_signup_validate','validate_email_edu');
 
 function bp_core_signup_user_uv( $user_id, $user_login, $user_password, $user_email, $usermeta) {
 
-    uv_action_user_register_function( $user_id );
+    user_verification_user_registered( $user_id );
 
 }
 add_action( "bp_core_signup_user", "bp_core_signup_user_uv", 10, 5 );
@@ -143,7 +143,7 @@ function bp_members_signup_custom_column_uv_bp( $val, $column_name, $signup_obje
 
         if( $user_activation_status == 1 ) {
 
-            echo "<span class='uv_action uv_remove_approval' user_id='$user_id' do='remove_approval'>".__('Mark as Unverified', 'user-verification')."</span>";
+            echo "<span class='uv_action uv_remove_approval' user_id='$user_id' do='remove_approval'>".__('Mark as unverified', 'user-verification')."</span>";
         }
 
         echo "<span class='activation_key' > ".$activation_key."</span>";
