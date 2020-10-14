@@ -1,4 +1,5 @@
 <?php
+if ( ! defined('ABSPATH')) exit;  // if direct access
 
 add_action( 'um_registration_after_auto_login', 'uv_um_registration_after_auto_login', 100, 1 );
 function uv_um_registration_after_auto_login( $user_id ) {

@@ -68,13 +68,26 @@ function user_verification_bulk_action_admin_notice() {
 	if ( isset($_REQUEST['uv_bulk_approve']) ) {
 
 
-        $user_count =  isset($_REQUEST['uv_bulk_approve']) ? sanitize_user_field($_REQUEST['uv_bulk_approve']) : '';
+        $user_count =  isset($_REQUEST['uv_bulk_approve']) ? sanitize_text_field($_REQUEST['uv_bulk_approve']) : '';
+
+
 
         $user_count =  intval( $user_count );
 
-		echo '<div id="message" class="notice notice-success is-dismissible">';
-		echo sprintf(__('%s user account marked as verified.', 'user-verification'), $user_count);
-		echo '</div>';
+        ?>
+        <div id="message" class="updated notice is-dismissible">
+            <p>
+                <?php
+
+                echo sprintf(__('%s user account marked as verified.', 'user-verification'), $user_count);
+
+                ?>
+            </p>
+
+        </div>
+        <?php
+
+
 
 	}
 	elseif (isset($_REQUEST['uv_bulk_disapprove'])){
@@ -82,9 +95,21 @@ function user_verification_bulk_action_admin_notice() {
         $user_count = sanitize_text_field( $_REQUEST['uv_bulk_disapprove'] );
 		$user_count = intval( $user_count );
 
-		echo '<div id="message" class="notice notice-success is-dismissible">';
-		echo sprintf(__('%s user account marked as unverified.', 'user-verification'), $user_count);
-		echo '</div>';
+
+
+        ?>
+        <div id="message" class="updated notice is-dismissible">
+            <p>
+                <?php
+
+                echo sprintf(__('%s user account marked as unverified.', 'user-verification'), $user_count);
+
+                ?>
+            </p>
+
+        </div>
+        <?php
+
 
 
 	}
@@ -102,8 +127,6 @@ function user_verification_is_username_blocked($username){
     $user_verification_settings = get_option('user_verification_settings');
     $enable_username_block = isset($user_verification_settings['spam_protection']['enable_username_block']) ? $user_verification_settings['spam_protection']['enable_username_block'] : 'yes';
     $blocked_username = isset($user_verification_settings['spam_protection']['blocked_username']) ? $user_verification_settings['spam_protection']['blocked_username'] : array();
-
-
 
 
     if( $enable_username_block == "yes" && !empty($blocked_username) ):
@@ -238,7 +261,7 @@ function uv_registration_protect_blocked_domain( $errors, $sanitized_user_login,
 
 
     if($is_blocked){
-        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is not blocked!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
+        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is blocked!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
     }
 
     return $errors;
@@ -287,13 +310,14 @@ function user_verification_registered_message( $errors, $redirect_to ) {
 		
 		$tmp = $errors->errors;
 
-		$old = 'Registration complete. Please check your email.';
+		$old = __('Registration complete. Please check your email 1.', 'user-verification');
 		$new = $registration_success;
 
 		foreach( $tmp['registered'] as $index => $msg ){
 			if( $msg === $old )
 			$tmp['registered'][$index] = $new;
 		}
+
 		$errors->errors = $tmp;
 
 		unset( $tmp );
@@ -344,307 +368,29 @@ function user_verification_reset_email_templates( ) {
 	if(current_user_can('manage_options')){
 		delete_option('uv_email_templates_data');
 	}
-}	
+}
+
 add_action('wp_ajax_user_verification_reset_email_templates', 'user_verification_reset_email_templates');
 add_action('wp_ajax_nopriv_user_verification_reset_email_templates', 'user_verification_reset_email_templates');
 	
 function uv_filter_check_activation() {
 
 
-    $user_verification_settings = get_option('user_verification_settings');
-    $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
-    $login_after_verification = isset($user_verification_settings['email_verification']['login_after_verification']) ? $user_verification_settings['email_verification']['login_after_verification'] : '';
-    $redirect_after_verification = isset($user_verification_settings['email_verification']['redirect_after_verification']) ? $user_verification_settings['email_verification']['redirect_after_verification'] : '';
 
-    $invalid_key = isset($user_verification_settings['messages']['invalid_key']) ? $user_verification_settings['messages']['invalid_key'] : __( 'Invalid activation key', 'user-verification' );
-    $key_expired = isset($user_verification_settings['messages']['key_expired']) ? $user_verification_settings['messages']['key_expired'] : __( 'Your key is expired', 'user-verification' );
-    $verification_success = isset($user_verification_settings['messages']['verification_success']) ? $user_verification_settings['messages']['verification_success'] : '';
-    $activation_sent = isset($user_verification_settings['messages']['activation_sent']) ? $user_verification_settings['messages']['activation_sent'] : '';
+    $html = '';
 
+    if(current_user_can('manage_options')){
+        _deprecated_function( __FUNCTION__, '1.0.46', '' );
 
-    $html = '<div class="user-verification check">';
 
-	if( isset( $_GET['activation_key'] ) ){
-		$activation_key = sanitize_text_field($_GET['activation_key']);
-		global $wpdb;
-		$table = $wpdb->prefix . "usermeta";
-		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s", $activation_key ) );
-		if( empty( $meta_data ) ) {
-			$html.= "<div class='wrong-key'><i class='fas fa-times'></i> $invalid_key</div>";
-		}
-		else{
-			$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
-			if( $user_activation_status != 0 ) {
-				$html.= "<div class='expired'><i class='far fa-calendar-times'></i> $key_expired</div>";
-			}
-            else {
-                if($redirect_after_verification=='none'){
-	                $redirect_page_url = '';
-                }else{
-	                $redirect_page_url = get_permalink($redirect_after_verification);
-                }
+        $html.= __('This shortcode is no longer need. only admin can see this message');
 
-                $user_id = $meta_data->user_id;
+    }
 
 
-                $html.= "<div class='verified'><i class='fas fa-check-square'></i> $verification_success</div>";
-                update_user_meta( $meta_data->user_id, 'user_activation_status', 1 );
+    return $html;
 
-
-
-                $class_user_verification_emails = new class_user_verification_emails();
-                $email_templates_data = $class_user_verification_emails->email_templates_data();
-
-                $logo_id = isset($user_verification_settings['logo_id']) ? $user_verification_settings['logo_id'] : '';
-
-                $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
-                $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
-                $email_templates_data = isset($user_verification_settings['email_templates_data']['email_confirmed']) ? $user_verification_settings['email_templates_data']['email_confirmed'] : $email_templates_data['email_confirmed'];
-
-
-                $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
-                $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
-                $email_from_name = isset($email_templates_data['email_from_name']) ? $email_templates_data['email_from_name'] : '';
-                $reply_to = isset($email_templates_data['reply_to']) ? $email_templates_data['reply_to'] : '';
-                $reply_to_name = isset($email_templates_data['reply_to_name']) ? $email_templates_data['reply_to_name'] : '';
-                $email_subject = isset($email_templates_data['subject']) ? $email_templates_data['subject'] : '';
-                $email_body = isset($email_templates_data['html']) ? $email_templates_data['html'] : '';
-
-                $email_body = do_shortcode($email_body);
-                $email_body = wpautop($email_body);
-
-                $verification_page_url = get_permalink($verification_page_id);
-                $permalink_structure = get_option('permalink_structure');
-
-                $user_activation_key =  md5(uniqid('', true) );
-
-                update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
-                update_user_meta( $user_id, 'user_activation_status', 1 );
-
-                $user_data 	= get_userdata( $user_id );
-
-
-
-
-                $user_roles = !empty($user_data->roles) ? $user_data->roles : array();
-
-
-                if(!empty($exclude_user_roles))
-                    foreach ($exclude_user_roles as $role):
-
-                        if(in_array($role, $user_roles)){
-                            //update_option('uv_custom_option', $role);
-                            update_user_meta( $user_id, 'user_activation_status', 1 );
-                            return;
-                        }
-
-                    endforeach;
-
-
-                if(empty($permalink_structure)){
-                    $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
-
-                }else{
-
-                    $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-                }
-
-
-
-                $site_name = get_bloginfo('name');
-                $site_description = get_bloginfo('description');
-                $site_url = get_bloginfo('url');
-                $site_logo_url = wp_get_attachment_url($logo_id);
-
-                $vars = array(
-                    '{site_name}'=> esc_html($site_name),
-                    '{site_description}' => esc_html($site_description),
-                    '{site_url}' => esc_url_raw($site_url),
-                    '{site_logo_url}' => esc_url_raw($site_logo_url),
-
-                    '{first_name}' => esc_html($user_data->last_name),
-                    '{last_name}' => esc_html($user_data->last_name),
-                    '{user_display_name}' => esc_html($user_data->display_name),
-                    '{user_email}' => esc_html($user_data->user_email),
-                    '{user_name}' => esc_html($user_data->user_nicename),
-                    '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
-
-                    '{ac_activaton_url}' => esc_url_raw($link),
-
-                );
-
-
-
-                $vars = apply_filters('user_verification_mail_vars', $vars);
-
-
-
-                $email_data['email_to'] =  $user_data->user_email;
-                $email_data['email_bcc'] =  $email_bcc;
-                $email_data['email_from'] = $email_from ;
-                $email_data['email_from_name'] = $email_from_name;
-                $email_data['reply_to'] = $reply_to;
-                $email_data['reply_to_name'] = $reply_to_name;
-
-                $email_data['subject'] = strtr($email_subject, $vars);
-                $email_data['html'] = strtr($email_body, $vars);
-                $email_data['attachments'] = array();
-
-
-                $mail_status = $class_user_verification_emails->send_email($email_data);
-
-
-
-                if( $login_after_verification ==  "yes"  ){
-
-
-					$user = get_user_by( 'id', $meta_data->user_id );
-
-
-					//var_dump($user);
-
-
-					wp_set_current_user( $meta_data->user_id, $user->user_login );
-					//wp_set_auth_cookie( $meta_data->user_id );
-					//do_action( 'wp_login', $user->user_login );
-					$redirect_page_url = $redirect_page_url.'?uv_autologin=yes&key='.$activation_key;
-
-				}
-				
-				if(($redirect_after_verification != 'none')):
-					$html.= "<script>jQuery(document).ready(function($){window.location.href = '$redirect_page_url';})</script>";
-				endif;
-			}
-		}
-	}
-
-	elseif (isset( $_GET['uv_action']) && isset($_GET['id'])){
-
-            $uv_action = sanitize_text_field($_GET['uv_action']);
-            $user_id = (int) sanitize_text_field($_GET['id']);
-
-            if($uv_action=='resend'):
-
-
-                $email_verification_enable = isset($user_verification_settings['email_verification']['enable']) ? $user_verification_settings['email_verification']['enable'] : 'yes';
-
-                if($email_verification_enable != 'yes') return;
-
-                $class_user_verification_emails = new class_user_verification_emails();
-                $email_templates_data = $class_user_verification_emails->email_templates_data();
-
-                $logo_id = isset($user_verification_settings['logo_id']) ? $user_verification_settings['logo_id'] : '';
-
-                $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
-                $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
-                $email_templates_data = isset($user_verification_settings['email_templates_data']['email_resend_key']) ? $user_verification_settings['email_templates_data']['email_resend_key'] : $email_templates_data['email_resend_key'];
-
-
-                $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
-                $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
-                $email_from_name = isset($email_templates_data['email_from_name']) ? $email_templates_data['email_from_name'] : '';
-                $reply_to = isset($email_templates_data['reply_to']) ? $email_templates_data['reply_to'] : '';
-                $reply_to_name = isset($email_templates_data['reply_to_name']) ? $email_templates_data['reply_to_name'] : '';
-                $email_subject = isset($email_templates_data['subject']) ? $email_templates_data['subject'] : '';
-                $email_body = isset($email_templates_data['html']) ? $email_templates_data['html'] : '';
-
-                $email_body = do_shortcode($email_body);
-                $email_body = wpautop($email_body);
-
-                $verification_page_url = get_permalink($verification_page_id);
-                $permalink_structure = get_option('permalink_structure');
-
-                $user_activation_key =  md5(uniqid('', true) );
-
-                update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
-                update_user_meta( $user_id, 'user_activation_status', 0 );
-
-                $user_data 	= get_userdata( $user_id );
-
-
-
-
-                $user_roles = !empty($user_data->roles) ? $user_data->roles : array();
-
-
-                if(!empty($exclude_user_roles)){
-                    foreach ($exclude_user_roles as $role):
-
-                        if(in_array($role, $user_roles)){
-                            //update_option('uv_custom_option', $role);
-                            update_user_meta( $user_id, 'user_activation_status', 1 );
-                            return;
-                        }
-
-                    endforeach;
-                }
-
-
-
-                if(empty($permalink_structure)){
-                    $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
-
-                }else{
-
-                    $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-                }
-
-
-
-                $site_name = get_bloginfo('name');
-                $site_description = get_bloginfo('description');
-                $site_url = get_bloginfo('url');
-                $site_logo_url = wp_get_attachment_url($logo_id);
-
-                $vars = array(
-                    '{site_name}'=> esc_html($site_name),
-                    '{site_description}' => esc_html($site_description),
-                    '{site_url}' => esc_url_raw($site_url),
-                    '{site_logo_url}' => esc_url_raw($site_logo_url),
-
-                    '{first_name}' => esc_html($user_data->last_name),
-                    '{last_name}' => esc_html($user_data->last_name),
-                    '{user_display_name}' => esc_html($user_data->display_name),
-                    '{user_email}' => esc_html($user_data->user_email),
-                    '{user_name}' => esc_html($user_data->user_nicename),
-                    '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
-
-                    '{ac_activaton_url}' => esc_url_raw($link),
-
-                );
-
-
-
-                $vars = apply_filters('user_verification_mail_vars', $vars);
-
-
-
-                $email_data['email_to'] =  $user_data->user_email;
-                $email_data['email_bcc'] =  $email_bcc;
-                $email_data['email_from'] = $email_from ;
-                $email_data['email_from_name'] = $email_from_name;
-                $email_data['reply_to'] = $reply_to;
-                $email_data['reply_to_name'] = $reply_to_name;
-
-                $email_data['subject'] = strtr($email_subject, $vars);
-                $email_data['html'] = strtr($email_body, $vars);
-                $email_data['attachments'] = array();
-
-
-                $mail_status = $class_user_verification_emails->send_email($email_data);
-
-
-
-                $html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $activation_sent</div>";
-				
-				
-            endif;
-        }
-
-
-		$html.= '</div>';
-		return $html;
-	}	
+}
 
 add_shortcode('user_verification_check', 'uv_filter_check_activation');
 
@@ -656,7 +402,7 @@ function user_verification_check_status($attr) {
 
     $uv_check = isset($_GET['uv_check']) ? sanitize_text_field($_GET['uv_check']) : '';
 
-    $msg = isset($attr['message']) ? $attr['message'] : 'Please check email to get verify frist.';
+    $msg = isset($attr['message']) ? $attr['message'] :__( 'Please check email to get verify first.','user-verification');
     if(is_user_logged_in() && $uv_check == 'true'){
         $userid = get_current_user_id();
         $status = user_verification_is_verified($userid);
@@ -720,6 +466,7 @@ function uv_resend_verification_form($attr){
                 $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
                 $email_templates_data = isset($user_verification_settings['email_templates_data']['email_resend_key']) ? $user_verification_settings['email_templates_data']['email_resend_key'] : $email_templates_data['email_resend_key'];
 
+                $enable = isset($email_templates_data['enable']) ? $email_templates_data['enable'] : 'yes';
 
                 $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
                 $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
@@ -733,6 +480,8 @@ function uv_resend_verification_form($attr){
                 $email_body = wpautop($email_body);
 
                 $verification_page_url = get_permalink($verification_page_id);
+                $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
+
                 $permalink_structure = get_option('permalink_structure');
 
                 $user_activation_key =  md5(uniqid('', true) );
@@ -762,13 +511,15 @@ function uv_resend_verification_form($attr){
 
 
 
-                if(empty($permalink_structure)){
-                    $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
+                $verification_url = add_query_arg(
+                    array(
+                        'activation_key' => $user_activation_key,
+                        'user_verification_action' => 'email_verification',
+                    ),
+                    $verification_page_url
+                );
 
-                }else{
-
-                    $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-                }
+                $verification_url = wp_nonce_url( $verification_url,  'email_verification' );
 
 
 
@@ -790,7 +541,7 @@ function uv_resend_verification_form($attr){
                     '{user_name}' => esc_html($user_data->user_nicename),
                     '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
 
-                    '{ac_activaton_url}' => esc_url_raw($link),
+                    '{ac_activaton_url}' => esc_url_raw($verification_url),
 
                 );
 
@@ -812,8 +563,9 @@ function uv_resend_verification_form($attr){
                 $email_data['attachments'] = array();
 
 
-                $mail_status = $class_user_verification_emails->send_email($email_data);
-
+                if($enable == 'yes'){
+                    $mail_status = $class_user_verification_emails->send_email($email_data);
+                }
 
 
 				$html.= "<div class='resend'><i class='fas fa-paper-plane'></i> $activation_sent</div>";
@@ -869,12 +621,21 @@ add_action('init','user_verification_auto_login');
 function user_verification_auto_login(){
 
 
-	if( isset( $_GET['uv_autologin'] ) && $_GET['uv_autologin']=='yes' && isset( $_GET['key'] ) ){
+    if (isset($_REQUEST['user_verification_action']) && trim($_REQUEST['user_verification_action']) == 'autologin' &&
+    isset($_REQUEST['activation_key'])) {
+
+        $activation_key = isset($_REQUEST['activation_key']) ? sanitize_text_field($_REQUEST['activation_key']) : '';
+
 
 		global $wpdb;
 		$table = $wpdb->prefix . "usermeta";
-		$activation_key = sanitize_text_field($_GET['key']);
-		$meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s AND meta_key = 'user_activation_key'", $activation_key ) );
+
+        //var_dump($activation_key);
+
+
+
+        $meta_data	= $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE meta_value = %s AND meta_key = 'user_activation_key'", $activation_key ) );
+
 
         if(empty($meta_data)) return;
 
@@ -884,6 +645,8 @@ function user_verification_auto_login(){
 		$user = get_user_by( 'id', $meta_data->user_id );
 
 		$user_activation_status = get_user_meta( $meta_data->user_id, 'user_activation_status', true );
+
+
 
         if($user_activation_status == 1){
             wp_set_current_user( $meta_data->user_id, $user->user_login );
@@ -924,18 +687,27 @@ function uv_user_authentication( $errors, $username, $passwords ) {
 
 
             $verification_page_url = get_permalink($verification_page_id);
+            $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
 
 
-			$resend_link = $verification_page_url.'?uv_action=resend&id='. $user->ID;
-			
+            $resend_verification_url = add_query_arg(
+                array(
+                    'user_id' => $user->ID,
+                    'user_verification_action' => 'resend_verification',
+                ),
+                $verification_page_url
+            );
 
-			$message = apply_Filters(
+            $resend_verification_url = wp_nonce_url( $resend_verification_url,  'resend_verification' );
+
+
+            $message = apply_Filters(
 				'account_lock_message', 
 				sprintf(
 					'<strong>%s</strong> %s <a href="%s">%s</a>', 
 					__('Error:', 'user-verification'),
                     $verify_email,
-					$resend_link,
+                    $resend_verification_url,
 					__('Resend verification email','user-verification' )
 				), 
 				$username
@@ -990,6 +762,7 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
 
 
         //error_log(serialize($email_templates_data));
+        $enable = isset($email_templates_data['enable']) ? $email_templates_data['enable'] : 'yes';
 
         $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
         $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
@@ -1003,6 +776,9 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
         $email_body = wpautop($email_body);
 
         $verification_page_url = get_permalink($verification_page_id);
+        $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
+
+
         $permalink_structure = get_option('permalink_structure');
 
         $user_activation_key =  md5(uniqid('', true) );
@@ -1030,13 +806,17 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
             endforeach;
 
 
-        if(empty($permalink_structure)){
-            $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
+        $verification_url = add_query_arg(
+            array(
+                'activation_key' => $user_activation_key,
+                'user_verification_action' => 'email_verification',
+            ),
+            $verification_page_url
+        );
 
-        }else{
+        $verification_url = wp_nonce_url( $verification_url,  'email_verification' );
 
-            $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-        }
+
 
 
 
@@ -1058,7 +838,7 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
             '{user_name}' => esc_html($user_data->user_nicename),
             '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
 
-            '{ac_activaton_url}' => esc_url_raw($link),
+            '{ac_activaton_url}' => esc_url_raw($verification_url),
 
         );
 
@@ -1081,8 +861,10 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
 
 
 
-        $mail_status = $class_user_verification_emails->send_email($email_data);
+        if($enable == 'yes'){
+            $mail_status = $class_user_verification_emails->send_email($email_data);
 
+        }
 
 
 

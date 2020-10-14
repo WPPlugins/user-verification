@@ -1,4 +1,5 @@
 <?php
+if ( ! defined('ABSPATH')) exit;  // if direct access
 
 
 add_filter('pmpro_confirmation_url', 'uv_pmpro_confirmation_url', 10, 3);
@@ -33,6 +34,7 @@ function uv_pmpro_confirmation_message($confirmation_message, $pmpro_invoice){
         //$current_user = wp_get_current_user();
         $user_id = $current_user->ID;
         $verification_page_url = get_permalink($verification_page_id);
+        $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
 
         $resend_link = $verification_page_url.'?uv_action=resend&id='. $user_id;
 
@@ -178,6 +180,8 @@ function my_pmpro_registration_success_send_activation_mail(){
         $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
         $email_templates_data = isset($user_verification_settings['email_templates_data']['user_registered']) ? $user_verification_settings['email_templates_data']['user_registered'] : $email_templates_data['user_registered'];
 
+        $enable = isset($email_templates_data['enable']) ? $email_templates_data['enable'] : 'yes';
+
 
         $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
         $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
@@ -191,6 +195,8 @@ function my_pmpro_registration_success_send_activation_mail(){
         $email_body = wpautop($email_body);
 
         $verification_page_url = get_permalink($verification_page_id);
+        $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
+
         $permalink_structure = get_option('permalink_structure');
 
         $user_activation_key =  md5(uniqid('', true) );
@@ -218,13 +224,16 @@ function my_pmpro_registration_success_send_activation_mail(){
             endforeach;
 
 
-        if(empty($permalink_structure)){
-            $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
 
-        }else{
+        $verification_url = add_query_arg(
+            array(
+                'activation_key' => $user_activation_key,
+                'user_verification_action' => 'email_verification',
+            ),
+            $verification_page_url
+        );
 
-            $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-        }
+        $verification_url = wp_nonce_url( $verification_url,  'email_verification' );
 
 
 
@@ -246,7 +255,7 @@ function my_pmpro_registration_success_send_activation_mail(){
             '{user_name}' => esc_html($user_data->user_nicename),
             '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
 
-            '{ac_activaton_url}' => esc_url_raw($link),
+            '{ac_activaton_url}' => esc_url_raw($verification_url),
 
         );
 
@@ -268,8 +277,10 @@ function my_pmpro_registration_success_send_activation_mail(){
         $email_data['attachments'] = array();
 
 
-        $mail_status = $class_user_verification_emails->send_email($email_data);
+        if($enable == 'yes'){
+            $mail_status = $class_user_verification_emails->send_email($email_data);
 
+        }
 
 
         //all good

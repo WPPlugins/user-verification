@@ -18,9 +18,6 @@ function user_verification_settings_content_email_verification(){
     $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
 
 
-
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
-
     ?>
     <div class="section">
         <div class="section-title"><?php echo __('Email verification', 'user-verification'); ?></div>
@@ -47,7 +44,7 @@ function user_verification_settings_content_email_verification(){
             'id'		=> 'verification_page_id',
             'parent'		=> 'user_verification_settings[email_verification]',
             'title'		=> __('Choose verification page','user-verification'),
-            'details'	=> __('Verification checker page where you place the shortcode <code>[user_verification_check]</code>, please create a page and use this shortcode uder post content.','user-verification'),
+            'details'	=> __('Select page where verification will process. default home page if select none.','user-verification'),
             'type'		=> 'select',
             'value'		=> $verification_page_id,
             'default'		=> '',
@@ -79,7 +76,7 @@ function user_verification_settings_content_email_verification(){
             'id'		=> 'login_after_verification',
             'parent'		=> 'user_verification_settings[email_verification]',
             'title'		=> __('Automatically login after verification','user-verification'),
-            'details'	=> __('Yes means, users click on the Account activation link from email and they login automatically to your website, No means they don\'t','user-verification'),
+            'details'	=> __('Set yes to login automatically after verification completed, otherwise set no.','user-verification'),
             'type'		=> 'select',
             'value'		=> $login_after_verification,
             'default'		=> 'yes',
@@ -311,7 +308,7 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
                         $email_body = isset($templates_data_display['html']) ? $templates_data_display['html'] : '';
 
 
-                        $enable = isset($templates_data_display['enable']) ? $templates_data_display['enable'] : '';
+                        $enable = isset($templates_data_display['enable']) ? $templates_data_display['enable'] : 'yes';
                         $description = isset($templates_data_display['description']) ? $templates_data_display['description'] : '';
 
                         $parameters = isset($email_templates_parameters[$key]) ? $email_templates_parameters[$key] : array();
@@ -350,104 +347,179 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
                                 <div class="description"><?php echo $description; ?></div><br/><br/>
 
 
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Enable?', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <select name="user_verification_settings[email_templates_data][<?php echo $key; ?>][enable]" >
-                                            <option <?php echo selected($enable,'yes'); ?> value="yes" ><?php echo __('Yes', 'user-verification'); ?></option>
-                                            <option <?php echo selected($enable,'no'); ?>  value="no" ><?php echo __('No', 'user-verification'); ?></option>
-                                        </select>
-                                        <p class="description"><?php echo __('Enable or disable this email notification.', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
+
+                                <?php
 
 
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Email Bcc', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input placeholder="hello_1@hello.com,hello_2@hello.com" type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][email_bcc]" value="<?php echo $email_bcc; ?>" />
-                                        <p class="description"><?php echo __('Send a copy to these email(Bcc)', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
+                                $args = array(
+                                    'id'		=> 'enable',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Enable?','user-verification'),
+                                    'details'	=> __('Enable or disable this email notification.','user-verification'),
+                                    'type'		=> 'select',
+                                    'value'		=> $enable,
+                                    'default'		=> 'yes',
+                                    'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
 
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Email from name', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input placeholder="<?php echo __('Your name', 'user-verification'); ?>" type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][email_from_name]" value="<?php echo $email_from_name; ?>" />
-                                        <p class="description"><?php echo __('Email send from name', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
+                                );
 
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Email from', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input placeholder="hello_1@hello.com" type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][email_from]" value="<?php echo $email_from; ?>" />
-                                        <p class="description"><?php echo __('Email send from', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
-
-
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Reply to name', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input placeholder="<?php echo __('Your name', 'user-verification'); ?>" type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][reply_to_name]" value="<?php echo $reply_to_name; ?>" />
-                                        <p class="description"><?php echo __('Email reply to name', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
-
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Reply to', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input placeholder="hello_1@hello.com" type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][reply_to]" value="<?php echo $reply_to; ?>" />
-                                        <p class="description"><?php echo __('Reply to email address', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
+                                $settings_tabs_field->generate_field($args);
 
 
 
 
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Email Subject', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <input type="text" name="user_verification_settings[email_templates_data][<?php echo $key; ?>][subject]" value="<?php echo $email_subject; ?>" />
-                                        <p class="description"><?php echo __('Write email subject', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
-
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Email Body', 'user-verification'); ?></div>
-                                    <div class="field-input">
-                                        <?php
-
-                                        wp_editor( $email_body, $key, $settings = array('textarea_name'=>'user_verification_settings[email_templates_data]['.$key.'][html]','media_buttons'=>false,'wpautop'=>true,'teeny'=>true,'editor_height'=>'400px', ) );
-
-                                        ?>
-                                        <p class="description"><?php echo __('Write email body', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
-
-                                <div class="setting-field">
-                                    <div class="field-lable"><?php echo __('Parameter', 'user-verification'); ?></div>
-                                    <div class="field-input">
-
-                                        <ul>
 
 
-                                            <?php
+                                $args = array(
+                                    'id'		=> 'email_bcc',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Email Bcc','user-verification'),
+                                    'details'	=> __('Send a copy to these email(Bcc)','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $email_bcc,
+                                    'default'		=> '',
+                                    'placeholder'		=> get_bloginfo('admin_email'),
 
-                                            if(!empty($parameters)):
-                                                foreach ($parameters as $parameterId=>$parameter):
-                                                    ?>
-                                                    <li><code><?php echo $parameterId; ?></code> => <?php echo $parameter; ?></li>
-                                                <?php
-                                                endforeach;
-                                            endif;
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+
+                                $args = array(
+                                    'id'		=> 'email_from_name',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Email from name','user-verification'),
+                                    'details'	=> __('Write email displaying from name','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $email_from_name,
+                                    'default'		=> '',
+                                    'placeholder'		=> get_bloginfo('title'),
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+
+
+                                $args = array(
+                                    'id'		=> 'email_from',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Email from','user-verification'),
+                                    'details'	=> __('Email from email address','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $email_from,
+                                    'default'		=> '',
+                                    'placeholder'		=> get_bloginfo('admin_email'),
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+                                $args = array(
+                                    'id'		=> 'reply_to_name',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Reply to name','user-verification'),
+                                    'details'	=> __('Email reply to name','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $reply_to_name,
+                                    'default'		=> '',
+                                    'placeholder'		=> get_bloginfo('title'),
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+
+                                $args = array(
+                                    'id'		=> 'reply_to',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Reply to','user-verification'),
+                                    'details'	=> __('Reply to email address','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $reply_to,
+                                    'default'		=> '',
+                                    'placeholder'		=> get_bloginfo('admin_email'),
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+
+
+                                $args = array(
+                                    'id'		=> 'subject',
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Email subject','user-verification'),
+                                    'details'	=> __('Write email subjects','user-verification'),
+                                    'type'		=> 'text',
+                                    'value'		=> $email_subject,
+                                    'default'		=> '',
+                                    'placeholder'		=> '',
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+                                $args = array(
+                                    'id'		=> 'html',
+                                    'css_id'		=> $key,
+                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Email body','user-verification'),
+                                    'details'	=> __('Write email body','user-verification'),
+                                    'type'		=> 'wp_editor',
+
+                                    'value'		=> $email_body,
+                                    'default'		=> '',
+                                    'placeholder'		=> '',
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+                                ob_start();
+                                ?>
+                                <ul>
+
+
+                                    <?php
+
+                                    if(!empty($parameters)):
+                                        foreach ($parameters as $parameterId=>$parameter):
                                             ?>
-                                        </ul>
+                                            <li><code><?php echo $parameterId; ?></code> => <?php echo $parameter; ?></li>
+                                        <?php
+                                        endforeach;
+                                    endif;
+                                    ?>
+                                </ul>
+                                <?php
 
-                                        <p class="description"><?php echo __('Available parameter for this email template', 'user-verification'); ?></p>
-                                    </div>
-                                </div>
+
+                                $custom_html = ob_get_clean();
+
+                                $args = array(
+                                    'id'		=> 'html',
+//                                    'parent'		=> 'user_verification_settings[email_templates_data]['.$key.']',
+                                    'title'		=> __('Parameter','user-verification'),
+                                    'details'	=> __('Available parameter for this email template','user-verification'),
+                                    'type'		=> 'custom_html',
+                                    'html'		=> $custom_html,
+                                    'default'		=> '',
+
+
+                                );
+
+                                $settings_tabs_field->generate_field($args);
+
+                                ?>
+
 
                             </div>
 
@@ -497,98 +569,6 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
 
 
 
-add_action('user_verification_settings_content_woocommerce', 'user_verification_settings_content_woocommerce');
-
-function user_verification_settings_content_woocommerce(){
-    $settings_tabs_field = new settings_tabs_field();
-
-    $user_verification_settings = get_option('user_verification_settings');
-
-    //delete_option('user_verification_settings');
-
-
-    $disable_auto_login = isset($user_verification_settings['woocommerce']['disable_auto_login']) ? $user_verification_settings['woocommerce']['disable_auto_login'] : 'yes';
-    $message_after_registration = isset($user_verification_settings['woocommerce']['message_after_registration']) ? $user_verification_settings['woocommerce']['message_after_registration'] : 'yes';
-    $redirect_after_payment = isset($user_verification_settings['woocommerce']['redirect_after_payment']) ? $user_verification_settings['woocommerce']['redirect_after_payment'] : '';
-
-
-
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
-
-    ?>
-    <div class="section">
-        <div class="section-title"><?php echo __('WooCommerce', 'user-verification'); ?></div>
-        <p class="description section-description"><?php echo __('Customize options for WooCommerce.', 'user-verification'); ?></p>
-
-        <?php
-
-
-        $args = array(
-            'id'		=> 'disable_auto_login',
-            'parent'		=> 'user_verification_settings[woocommerce]',
-            'title'		=> __('Disable auto login','user-verification'),
-            'details'	=> __('You can disable auto login after registration via WooCommerce register form. this also disable login on checkout page.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $disable_auto_login,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-        $args = array(
-            'id'		=> 'message_after_registration',
-            'parent'		=> 'user_verification_settings[woocommerce]',
-            'title'		=> __('Display Message after successfully registration','user-verification'),
-            'details'	=> __('You can display custom message on after successfully registration via WooCommerce register form.','user-verification'),
-            'type'		=> 'text',
-            'value'		=> $message_after_registration,
-            'default'		=> '',
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-
-
-
-        $args = array(
-            'id'		=> 'redirect_after_payment',
-            'parent'		=> 'user_verification_settings[email_verification]',
-            'title'		=> __('Redirect after payment','user-verification'),
-            'details'	=> __('You can set custom page to redirect after successfully payment, and this page should check verification status and take action to stay logged-in or logged-out the user automatically. please use following shortcode <code>[user_verification_message message="Please check email to verify account first"]</code> to check verification status, it will automatically logged-out the unverified user and display the custom message.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $redirect_after_payment,
-            'default'		=> '',
-            'args'		=> user_verification_get_pages_list(),
-
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        $args = array(
-            'id'		=> 'disable_auto_login',
-            'parent'		=> 'user_verification_settings[woocommerce]',
-            'title'		=> __('Disable auto login','user-verification'),
-            'details'	=> __('You can disable auto login after registration via WooCommerce register form. this also disable login on checkout page.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $disable_auto_login,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        ?>
-
-    </div>
-
-    <?php
-}
-
-
 
 add_action('user_verification_settings_content_spam_protection', 'user_verification_settings_content_spam_protection');
 
@@ -609,7 +589,12 @@ function user_verification_settings_content_spam_protection(){
     $enable_username_block = isset($user_verification_settings['spam_protection']['enable_username_block']) ? $user_verification_settings['spam_protection']['enable_username_block'] : 'no';
     $blocked_username = isset($user_verification_settings['spam_protection']['blocked_username']) ? $user_verification_settings['spam_protection']['blocked_username'] : array();
 
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
+    $enable_browser_block = isset($user_verification_settings['spam_protection']['enable_browser_block']) ?
+        $user_verification_settings['spam_protection']['enable_browser_block'] : 'no';
+    $allowed_browsers = isset($user_verification_settings['spam_protection']['allowed_browsers']) ? $user_verification_settings['spam_protection']['allowed_browsers'] : array();
+
+
+    //echo '<pre>'.var_export($_SERVER['HTTP_USER_AGENT'], true).'</pre>';
 
     ?>
     <div class="section">
@@ -692,7 +677,38 @@ function user_verification_settings_content_spam_protection(){
 
 
 
+        $args = array(
+            'id'		=> 'enable_browser_block',
+            'parent'		=> 'user_verification_settings[spam_protection]',
+            'title'		=> __('Enable device/browser block','user-verification'),
+            'details'	=> __('User will not able to register blocked device or browser, like chrome, safari, etc.','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $enable_browser_block,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
 
+        //$settings_tabs_field->generate_field($args);
+
+
+
+        $args = array(
+            'id'		=> 'allowed_browsers',
+            'parent'		=> 'user_verification_settings[spam_protection]',
+            'title'		=> __('Allowed devices/browsers','user-verification'),
+            'details'	=> __('Select the browser list to allow user login.','user-verification'),
+            'type'		=> 'checkbox',
+            'style'		=> array('inline'=>false ),
+
+            'value'		=> $allowed_browsers,
+            'args'		=> array('chrome'=>__('Chrome','user-verification'), 'safari'=>__('Safari','user-verification')
+            ),
+
+            'default'		=> array(),
+
+        );
+
+        //$settings_tabs_field->generate_field($args);
 
 
 
@@ -816,262 +832,18 @@ function user_verification_settings_content_recaptcha(){
 
 
 
-add_action('user_verification_settings_content_recaptcha', 'user_verification_settings_content_recaptcha_woo');
 
-function user_verification_settings_content_recaptcha_woo(){
 
 
-    $settings_tabs_field = new settings_tabs_field();
 
-    $user_verification_settings = get_option('user_verification_settings');
 
-    //delete_option('user_verification_settings');
 
 
-    $wc_login_form = isset($user_verification_settings['recaptcha']['wc_login_form']) ? $user_verification_settings['recaptcha']['wc_login_form'] : 'no';
-    $wc_register_form = isset($user_verification_settings['recaptcha']['wc_register_form']) ? $user_verification_settings['recaptcha']['wc_register_form'] : 'no';
-    $wc_lostpassword_form = isset($user_verification_settings['recaptcha']['wc_lostpassword_form']) ? $user_verification_settings['recaptcha']['wc_lostpassword_form'] : 'no';
 
 
 
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
 
-    ?>
-    <div class="section">
-        <div class="section-title"><?php echo __('WooCommerce reCAPTCHA', 'user-verification'); ?></div>
-        <p class="description section-description"><?php echo __('Customize options for WooCommerce reCAPTCHA.', 'user-verification'); ?></p>
 
-        <?php
-
-
-        $args = array(
-            'id'		=> 'wc_login_form',
-            'parent'		=> 'user_verification_settings[recaptcha]',
-            'title'		=> __('WooCommerce login from','user-verification'),
-            'details'	=> __('Enable reCAPTCHA on WooCommerce login from','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $wc_login_form,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        $args = array(
-            'id'		=> 'wc_register_form',
-            'parent'		=> 'user_verification_settings[recaptcha]',
-            'title'		=> __('WooCommerce register from','user-verification'),
-            'details'	=> __('Enable reCAPTCHA on WooCommerce register from','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $wc_register_form,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-        $args = array(
-            'id'		=> 'wc_lostpassword_form',
-            'parent'		=> 'user_verification_settings[recaptcha]',
-            'title'		=> __('WooCommerce lost password from','user-verification'),
-            'details'	=> __('Enable reCAPTCHA on WooCommerce lost password from','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $wc_lostpassword_form,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-
-
-        ?>
-
-    </div>
-
-    <?php
-}
-
-
-
-
-
-
-
-
-
-
-add_action('user_verification_settings_content_ultimate_member', 'user_verification_settings_content_ultimate_member');
-
-function user_verification_settings_content_ultimate_member(){
-
-
-    $settings_tabs_field = new settings_tabs_field();
-
-    $user_verification_settings = get_option('user_verification_settings');
-
-    //delete_option('user_verification_settings');
-
-
-    $disable_auto_login = isset($user_verification_settings['ultimate_member']['disable_auto_login']) ? $user_verification_settings['ultimate_member']['disable_auto_login'] : 'no';
-    $message_before_header = isset($user_verification_settings['ultimate_member']['message_before_header']) ? $user_verification_settings['ultimate_member']['message_before_header'] : '';
-
-
-
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
-
-    ?>
-    <div class="section">
-        <div class="section-title"><?php echo __('WooCommerce', 'user-verification'); ?></div>
-        <p class="description section-description"><?php echo __('Customize options for WooCommerce.', 'user-verification'); ?></p>
-
-        <?php
-
-
-        $args = array(
-            'id'		=> 'disable_auto_login',
-            'parent'		=> 'user_verification_settings[ultimate_member]',
-            'title'		=> __('Disable auto login','user-verification'),
-            'details'	=> __('You can disable auto login after registration via ultimate member register form.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $disable_auto_login,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        $args = array(
-            'id'		=> 'message_before_header',
-            'parent'		=> 'user_verification_settings[ultimate_member]',
-            'title'		=> __('Display Message after successfully registration','user-verification'),
-            'details'	=> __('You can display custom message at profile header after redirect profile page via Ultimate Member.','user-verification'),
-            'type'		=> 'text',
-            'value'		=> $message_before_header,
-            'default'		=> '',
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-
-        ?>
-
-    </div>
-
-    <?php
-}
-
-
-
-
-
-
-add_action('user_verification_settings_content_paid_memberships_pro', 'user_verification_settings_content_paid_memberships_pro');
-
-function user_verification_settings_content_paid_memberships_pro(){
-
-
-    $settings_tabs_field = new settings_tabs_field();
-
-    $user_verification_settings = get_option('user_verification_settings');
-
-    //delete_option('user_verification_settings');
-
-
-    $disable_auto_login = isset($user_verification_settings['paid_memberships_pro']['disable_auto_login']) ? $user_verification_settings['paid_memberships_pro']['disable_auto_login'] : 'no';
-    $message_checkout_page = isset($user_verification_settings['paid_memberships_pro']['message_checkout_page']) ? $user_verification_settings['paid_memberships_pro']['message_checkout_page'] : '';
-    $redirect_timout = isset($user_verification_settings['paid_memberships_pro']['redirect_timout']) ? $user_verification_settings['paid_memberships_pro']['redirect_timout'] : '';
-    $redirect_after_checkout = isset($user_verification_settings['paid_memberships_pro']['redirect_after_checkout']) ? $user_verification_settings['paid_memberships_pro']['redirect_after_checkout'] : '';
-
-
-
-    //echo '<pre>'.var_export($user_verification_settings, true).'</pre>';
-
-    ?>
-    <div class="section">
-        <div class="section-title"><?php echo __('WooCommerce', 'user-verification'); ?></div>
-        <p class="description section-description"><?php echo __('Customize options for WooCommerce.', 'user-verification'); ?></p>
-
-        <?php
-
-
-        $args = array(
-            'id'		=> 'disable_auto_login',
-            'parent'		=> 'user_verification_settings[ultimate_member]',
-            'title'		=> __('Disable auto login','user-verification'),
-            'details'	=> __('You can disable auto login after registration via Paid Memberships Pro checkout(register) form.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $disable_auto_login,
-            'default'		=> '',
-            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        $args = array(
-            'id'		=> 'message_checkout_page',
-            'parent'		=> 'user_verification_settings[ultimate_member]',
-            'title'		=> __('Display message on checkout confirmation page','user-verification'),
-            'details'	=> __('You can display custom message on checkout confirmation page.','user-verification'),
-            'type'		=> 'text',
-            'value'		=> $message_checkout_page,
-            'default'		=> '',
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-        $args = array(
-            'id'		=> 'redirect_timout',
-            'parent'		=> 'user_verification_settings[ultimate_member]',
-            'title'		=> __('Automatically logout after second','user-verification'),
-            'details'	=> __('After successfully checkout user will wait for few second to display the message and then redirect to another page. <br> 1000 = 1 second','user-verification'),
-            'type'		=> 'text',
-            'value'		=> $redirect_timout,
-            'default'		=> '',
-            'placeholder'		=> '3000',
-
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-
-        $args = array(
-            'id'		=> 'redirect_after_checkout',
-            'parent'		=> 'user_verification_settings[email_verification]',
-            'title'		=> __('Redirect to this page after checkout','user-verification'),
-            'details'	=> __('You can set custom page to redirect and logout after few second passed, where user can see instruction what to do next to get verified.','user-verification'),
-            'type'		=> 'select',
-            'value'		=> $redirect_after_checkout,
-            'default'		=> '',
-            'args'		=> user_verification_get_pages_list(),
-
-        );
-
-        $settings_tabs_field->generate_field($args);
-
-
-
-
-
-
-
-
-
-
-
-        ?>
-
-    </div>
-
-    <?php
-}
 
 
 

@@ -1,8 +1,5 @@
 <?php
-
-
-
-
+if ( ! defined('ABSPATH')) exit;  // if direct access
 
 
 add_action('woocommerce_checkout_process', 'uv_woocommerce_on_checkout_protect_username');

@@ -14,6 +14,8 @@ class class_user_verification_notices{
 
     public function mark_as_verified(){
 
+        $output = array();
+
         wp_parse_str($_SERVER['QUERY_STRING'], $output);
         $mark_as_verified = isset($output['mark_as_verified']) ? sanitize_text_field($output['mark_as_verified']) : '';
 
@@ -106,6 +108,7 @@ class class_user_verification_notices{
         wp_parse_str($_SERVER['QUERY_STRING'], $output);
         $resend_verification = isset($output['resend_verification']) ? sanitize_text_field($output['resend_verification']) : '';
 
+
         if(empty($resend_verification)) return;
         if($resend_verification != 'yes') return;
 
@@ -113,6 +116,9 @@ class class_user_verification_notices{
 
         $user_id = isset($output['user_id']) ? sanitize_text_field($output['user_id']) : '';
         $_wpnonce = isset($output['_wpnonce']) ? sanitize_text_field($output['_wpnonce']) : '';
+
+
+
 
 
         if ( wp_verify_nonce( $_wpnonce, 'resend_verification' )  ){
@@ -133,6 +139,7 @@ class class_user_verification_notices{
             $exclude_user_roles = isset($user_verification_settings['email_verification']['exclude_user_roles']) ? $user_verification_settings['email_verification']['exclude_user_roles'] : array();
             $email_templates_data = isset($user_verification_settings['email_templates_data']['email_resend_key']) ? $user_verification_settings['email_templates_data']['email_resend_key'] : $email_templates_data['email_resend_key'];
 
+            $enable = isset($email_templates_data['enable']) ? $email_templates_data['enable'] : 'yes';
 
             $email_bcc = isset($email_templates_data['email_bcc']) ? $email_templates_data['email_bcc'] : '';
             $email_from = isset($email_templates_data['email_from']) ? $email_templates_data['email_from'] : '';
@@ -146,12 +153,19 @@ class class_user_verification_notices{
             $email_body = wpautop($email_body);
 
             $verification_page_url = get_permalink($verification_page_id);
+            $verification_page_url = !empty($verification_page_url) ? $verification_page_url : get_bloginfo('url');
+
             $permalink_structure = get_option('permalink_structure');
 
             $user_activation_key =  md5(uniqid('', true) );
 
+
+
+
             update_user_meta( $user_id, 'user_activation_key', $user_activation_key );
             update_user_meta( $user_id, 'user_activation_status', 0 );
+
+
 
             $user_data 	= get_userdata( $user_id );
 
@@ -175,13 +189,16 @@ class class_user_verification_notices{
 
 
 
-            if(empty($permalink_structure)){
-                $link 		= $verification_page_url.'&activation_key='.$user_activation_key;
 
-            }else{
+            $verification_url = add_query_arg(
+                array(
+                    'activation_key' => $user_activation_key,
+                    'user_verification_action' => 'email_verification',
+                ),
+                $verification_page_url
+            );
 
-                $link 		= $verification_page_url.'?activation_key='.$user_activation_key;
-            }
+            $verification_url = wp_nonce_url( $verification_url,  'email_verification' );
 
 
 
@@ -203,7 +220,7 @@ class class_user_verification_notices{
                 '{user_name}' => esc_html($user_data->user_nicename),
                 '{user_avatar}' => get_avatar( $user_data->user_email, 60 ),
 
-                '{ac_activaton_url}' => esc_url_raw($link),
+                '{ac_activaton_url}' => esc_url_raw($verification_url),
 
             );
 
@@ -225,8 +242,10 @@ class class_user_verification_notices{
             $email_data['attachments'] = array();
 
 
-            $mail_status = $class_user_verification_emails->send_email($email_data);
+            if($enable == 'yes'){
+                $mail_status = $class_user_verification_emails->send_email($email_data);
 
+            }
 
 
             $display_name = $user_data->display_name;
