@@ -10,6 +10,8 @@ class class_user_verification_emails{
 
     public function send_email($email_data){
 
+        $email_data = apply_filters('user_verification_email_data',$email_data);
+
 
         $email_to = isset($email_data['email_to']) ? $email_data['email_to'] : '';
         $email_bcc = isset($email_data['email_bcc']) ? $email_data['email_bcc'] : '';
@@ -118,8 +120,8 @@ class class_user_verification_emails{
             '{site_logo_url}' => __('Website logo URL','user-verification'),
             '{user_name}' => __('Username','user-verification'),
             '{user_display_name}' => __('User display name','user-verification'),
-            '{user_first_name}' => __('User first name','user-verification'),
-            '{user_last_name}' => __('User last name','user-verification'),
+            '{first_name}' => __('User first name','user-verification'),
+            '{last_name}' => __('User last name','user-verification'),
             '{user_avatar}' => __('User avatar','user-verification'),
             '{user_email}' => __('User email address','user-verification'),
             '{ac_activaton_url}' => __('Account activation URL','user-verification'),
@@ -133,8 +135,8 @@ class class_user_verification_emails{
             '{site_logo_url}' => __('Website logo URL','user-verification'),
             '{user_name}' => __('Username','user-verification'),
             '{user_display_name}' => __('User display name','user-verification'),
-            '{user_first_name}' => __('User first name','user-verification'),
-            '{user_last_name}' => __('User last name','user-verification'),
+            '{first_name}' => __('User first name','user-verification'),
+            '{last_name}' => __('User last name','user-verification'),
             '{user_avatar}' => __('User avatar','user-verification'),
             '{user_email}' => __('User email address','user-verification'),
 
@@ -147,8 +149,8 @@ class class_user_verification_emails{
             '{site_logo_url}' => __('Website logo URL','user-verification'),
             '{user_name}' => __('Username','user-verification'),
             '{user_display_name}' => __('User display name','user-verification'),
-            '{user_first_name}' => __('User first name','user-verification'),
-            '{user_last_name}' => __('User last name','user-verification'),
+            '{first_name}' => __('User first name','user-verification'),
+            '{last_name}' => __('User last name','user-verification'),
             '{user_avatar}' => __('User avatar','user-verification'),
             '{user_email}' => __('User email address','user-verification'),
             '{ac_activaton_url}' => __('Account activation URL','user-verification'),

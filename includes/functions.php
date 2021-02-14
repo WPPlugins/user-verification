@@ -310,7 +310,7 @@ function user_verification_registered_message( $errors, $redirect_to ) {
 		
 		$tmp = $errors->errors;
 
-		$old = __('Registration complete. Please check your email 1.', 'user-verification');
+		$old = __('Registration complete. Please check your email.', 'user-verification');
 		$new = $registration_success;
 
 		foreach( $tmp['registered'] as $index => $msg ){
@@ -383,7 +383,7 @@ function uv_filter_check_activation() {
         _deprecated_function( __FUNCTION__, '1.0.46', '' );
 
 
-        $html.= __('This shortcode is no longer need. only admin can see this message');
+        $html.= __('This shortcode is no longer need, only admin can see this message');
 
     }
 
@@ -403,6 +403,7 @@ function user_verification_check_status($attr) {
     $uv_check = isset($_GET['uv_check']) ? sanitize_text_field($_GET['uv_check']) : '';
 
     $msg = isset($attr['message']) ? $attr['message'] :__( 'Please check email to get verify first.','user-verification');
+
     if(is_user_logged_in() && $uv_check == 'true'){
         $userid = get_current_user_id();
         $status = user_verification_is_verified($userid);
@@ -534,7 +535,7 @@ function uv_resend_verification_form($attr){
                     '{site_url}' => esc_url_raw($site_url),
                     '{site_logo_url}' => esc_url_raw($site_logo_url),
 
-                    '{first_name}' => esc_html($user_data->last_name),
+                    '{first_name}' => esc_html($user_data->first_name),
                     '{last_name}' => esc_html($user_data->last_name),
                     '{user_display_name}' => esc_html($user_data->display_name),
                     '{user_email}' => esc_html($user_data->user_email),
@@ -598,8 +599,6 @@ function uv_resend_verification_form($attr){
 		wp_nonce_field( 'nonce_resend_verification' );
 		?>
 		<input type="hidden" name="resend_verification_hidden" value="Y">
-
-
 		<input type="email" name="email" placeholder="<?php echo __('Email address','user-verification'); ?>" value="">
 		<input type="submit" value="<?php echo __('Resend','user-verification'); ?>" name="submit">
 
@@ -740,6 +739,7 @@ function user_verification_user_roles() {
 
 
 
+
 add_action( 'user_register', 'user_verification_user_registered', 30 );
 
 if ( ! function_exists( 'user_verification_user_registered' ) ) {
@@ -748,6 +748,9 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
 
         $user_verification_settings = get_option('user_verification_settings');
         $email_verification_enable = isset($user_verification_settings['email_verification']['enable']) ? $user_verification_settings['email_verification']['enable'] : 'yes';
+
+        $email_verification_enable = apply_filters('user_verification_enable', $email_verification_enable);
+
 
         if($email_verification_enable != 'yes') return;
 
@@ -831,7 +834,7 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
             '{site_url}' => esc_url_raw($site_url),
             '{site_logo_url}' => esc_url_raw($site_logo_url),
 
-            '{first_name}' => esc_html($user_data->last_name),
+            '{first_name}' => esc_html($user_data->first_name),
             '{last_name}' => esc_html($user_data->last_name),
             '{user_display_name}' => esc_html($user_data->display_name),
             '{user_email}' => esc_html($user_data->user_email),
