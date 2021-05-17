@@ -314,9 +314,9 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
     function user_verification_settings_content_email_templates(){
 
         $settings_tabs_field = new settings_tabs_field();
-        $class_license_manager_emails = new class_user_verification_emails();
-        $templates_data_default = $class_license_manager_emails->email_templates_data();
-        $email_templates_parameters = $class_license_manager_emails->email_templates_parameters();
+        $class_user_verification_emails = new class_user_verification_emails();
+        $templates_data_default = $class_user_verification_emails->email_templates_data();
+        $email_templates_parameters = $class_user_verification_emails->email_templates_parameters();
 
 
         $user_verification_settings = get_option('user_verification_settings');
@@ -610,7 +610,7 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
 
 
             $args = array(
-                'id'		=> 'license_manager_email_templates',
+                'id'		=> 'email_templates',
                 //'parent'		=> '',
                 'title'		=> __('Email templates','user-verification'),
                 'details'	=> __('Customize email templates.','user-verification'),
@@ -1009,6 +1009,6 @@ add_action('user_verification_settings_save', 'user_verification_settings_save')
 
 function user_verification_settings_save(){
 
-    $user_verification_settings = isset($_POST['user_verification_settings']) ?  stripslashes_deep($_POST['user_verification_settings']) : array();
+    $user_verification_settings = isset($_POST['user_verification_settings']) ?  user_verification_recursive_sanitize_arr($_POST['user_verification_settings']) : array();
     update_option('user_verification_settings', $user_verification_settings);
 }

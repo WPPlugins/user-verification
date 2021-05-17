@@ -16,8 +16,8 @@ function wdm_login_form_captcha(){
 
     if($default_login_page == 'yes'):
 	    ?>
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
 
 	    <?php
     endif;
@@ -64,8 +64,8 @@ function uv_recaptcha_register_form(){
 
 	if($default_registration_page == 'yes'):
 		?>
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
 
 		<?php
 	endif;
@@ -107,8 +107,8 @@ function uv_recaptcha_password_reset_form(){
 	if($default_lostpassword_page == 'yes'):
 		?>
 
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
         <br>
 
 
@@ -151,8 +151,8 @@ function uv_recaptcha_wc_login_form(){
 	if($wc_login_form == 'yes'):
 		?>
 
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
         <br>
 		<?php
 	endif;
@@ -175,8 +175,8 @@ function uv_recaptcha_wc_register_form(){
 	if($wc_register_form == 'yes' ):
         ?>
 
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
         <br>
 
         <?php
@@ -223,8 +223,8 @@ function uv_recaptcha_wc_lostpassword_form(){
 	if($wc_lostpassword_form == 'yes' ):
 		?>
 
-        <script src='https://www.google.com/recaptcha/api.js'></script>
-        <div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>
+        <?php wp_enqueue_script('recaptcha_js'); ?>
+        <div class="g-recaptcha" data-sitekey="<?php echo esc_attr($sitekey); ?>"></div>
         <br>
 
 		<?php
@@ -259,7 +259,8 @@ function uv_recaptcha_comment_form( $default ) {
 
 
 	if($comment_form == 'yes'):
-		$default[ 'fields' ][ 'recaptcha' ] = '<script src="https://www.google.com/recaptcha/api.js"></script><div class="g-recaptcha" data-sitekey="<?php echo $sitekey; ?>"></div>';
+        wp_enqueue_script('recaptcha_js');
+        $default[ 'fields' ][ 'recaptcha' ] = '<div class="g-recaptcha" data-sitekey="<?php echo '.esc_attr($sitekey).'; ?>"></div>';
     endif;
 
 

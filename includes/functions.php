@@ -79,7 +79,7 @@ function user_verification_bulk_action_admin_notice() {
             <p>
                 <?php
 
-                echo sprintf(__('%s user account marked as verified.', 'user-verification'), $user_count);
+                echo sprintf(__('%s user account marked as verified.', 'user-verification'), esc_html($user_count));
 
                 ?>
             </p>
@@ -102,7 +102,7 @@ function user_verification_bulk_action_admin_notice() {
             <p>
                 <?php
 
-                echo sprintf(__('%s user account marked as unverified.', 'user-verification'), $user_count);
+                echo sprintf(__('%s user account marked as unverified.', 'user-verification'), esc_html($user_count));
 
                 ?>
             </p>
@@ -151,7 +151,7 @@ function uv_registration_protect_username( $errors, $sanitized_user_login, $user
 
 
     if($username_blocked){
-        $errors->add( 'blocked_username', __( "<strong>{$sanitized_user_login}</strong> username is not allowed!", 'user-verification' ));
+        $errors->add( 'blocked_username', __( "<strong>{".esc_html($sanitized_user_login)."}</strong> username is not allowed!", 'user-verification' ));
     }
 
     return $errors;
@@ -261,7 +261,7 @@ function uv_registration_protect_blocked_domain( $errors, $sanitized_user_login,
 
 
     if($is_blocked){
-        $errors->add( 'blocked_domain', sprintf(__( "This %s domain is blocked!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
+        $errors->add( 'blocked_domain', sprintf(__( "This <strong>%s</strong> domain is blocked!", 'user-verification' ), esc_url_raw($email_domain)) );
     }
 
     return $errors;
@@ -283,7 +283,7 @@ function uv_registration_protect_allowed_domain( $errors, $sanitized_user_login,
 //    error_log('$is_allowed:'. $email_domain);
 
     if(!$is_allowed){
-        $errors->add( 'allowed_domain', sprintf(__( "This %s domain is not allowed!", 'user-verification' ), '<strong>'.$email_domain.'</strong>') );
+        $errors->add( 'allowed_domain', sprintf(__( "This <strong>%s</strong> domain is not allowed!", 'user-verification' ), esc_url_raw($email_domain)) );
     }
 
     return $errors;
@@ -879,3 +879,17 @@ if ( ! function_exists( 'user_verification_user_registered' ) ) {
 
 
 
+
+function user_verification_recursive_sanitize_arr($array) {
+
+    foreach ( $array as $key => &$value ) {
+        if ( is_array( $value ) ) {
+            $value = user_verification_recursive_sanitize_arr($value);
+        }
+        else {
+            $value = wp_kses_post( $value );
+        }
+    }
+
+    return $array;
+}
