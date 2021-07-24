@@ -635,6 +635,67 @@ if(!function_exists('user_verification_settings_content_email_templates')) {
 }
 
 
+add_action('user_verification_settings_content_email_otp', 'user_verification_settings_content_email_otp');
+
+function user_verification_settings_content_email_otp(){
+
+
+    $settings_tabs_field = new settings_tabs_field();
+
+    $user_verification_settings = get_option('user_verification_settings');
+
+    //delete_option('user_verification_settings');
+
+
+    $enable_default_login = isset($user_verification_settings['email_otp']['enable_default_login']) ? $user_verification_settings['email_otp']['enable_default_login'] : 'no';
+    $enable_default_register = isset($user_verification_settings['email_otp']['enable_default_register']) ? $user_verification_settings['email_otp']['enable_default_register'] : 'no';
+
+
+    //echo '<pre>'.var_export($_SERVER['HTTP_USER_AGENT'], true).'</pre>';
+
+    ?>
+    <div class="section">
+        <div class="section-title"><?php echo __('Email OTP', 'user-verification'); ?></div>
+        <p class="description section-description"><?php echo __('Customize options for email OTP.', 'user-verification'); ?></p>
+
+        <?php
+
+
+        $args = array(
+            'id'		=> 'enable_default_login',
+            'parent'		=> 'user_verification_settings[email_otp]',
+            'title'		=> __('Enable on default login','user-verification'),
+            'details'	=> __('Enable OTP on default login page. every time a user try to login will require a OTP send via mail.','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $enable_default_login,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+
+        $args = array(
+            'id'		=> 'enable_default_register',
+            'parent'		=> 'user_verification_settings[email_otp]',
+            'title'		=> __('Enable on default register','user-verification'),
+            'details'	=> __('Enable OTP on default registration page. every time a user try to register will require a OTP send via mail.','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $enable_default_register,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        //$settings_tabs_field->generate_field($args);
+
+
+        ?>
+
+    </div>
+
+    <?php
+}
+
 
 
 

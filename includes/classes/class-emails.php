@@ -69,6 +69,7 @@ class class_user_verification_emails{
 		include user_verification_plugin_dir . 'templates/emails/user_registered.php';
 		include user_verification_plugin_dir . 'templates/emails/email_confirmed.php';
 		include user_verification_plugin_dir . 'templates/emails/email_resend_key.php';
+        include user_verification_plugin_dir . 'templates/emails/send_mail_otp.php';
 
 		$templates_data = array(
 			'user_registered'=>array(
@@ -101,6 +102,19 @@ class class_user_verification_emails{
                  'email_from_name'=> get_bloginfo('name'),
                  'enable'=> 'yes',
 			),
+
+            'send_mail_otp'=>array(
+                'name'=>__('Send mail OTP','user-verification'),
+                'description'=>__('Notification email for sending mail OTP.','user-verification'),
+                'subject'=>__('OTP - {site_url}','user-verification'),
+                'html'=>$templates_data_html['send_mail_otp'],
+                'email_to'=>get_option('admin_email'),
+                'email_from'=>get_option('admin_email'),
+                'email_from_name'=> get_bloginfo('name'),
+                'enable'=> 'yes',
+            ),
+
+
 		);
 		
 		$templates_data = apply_filters('user_verification_email_templates_data', $templates_data);
@@ -156,6 +170,23 @@ class class_user_verification_emails{
             '{ac_activaton_url}' => __('Account activation URL','user-verification'),
 
             );
+
+        $parameters['send_mail_otp'] = array(
+            '{site_name}' => __('Website title','user-verification'),
+            '{site_description}' => __('Website tagline','user-verification'),
+            '{site_url}' => __('Website URL','user-verification'),
+            '{site_logo_url}' => __('Website logo URL','user-verification'),
+            '{user_name}' => __('Username','user-verification'),
+            '{user_display_name}' => __('User display name','user-verification'),
+            '{first_name}' => __('User first name','user-verification'),
+            '{last_name}' => __('User last name','user-verification'),
+            '{user_avatar}' => __('User avatar','user-verification'),
+            '{user_email}' => __('User email address','user-verification'),
+            '{otp_code}' => __('OTP','user-verification'),
+
+        );
+
+
 
         $parameters = apply_filters('user_verification_email_templates_parameters',$parameters);
 

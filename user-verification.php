@@ -3,7 +3,7 @@
 Plugin Name: User Verification
 Plugin URI: http://pickplugins.com
 Description: Verify user before access on your website.
-Version: 1.0.57
+Version: 1.0.59
 Text Domain: user-verification
 Domain Path: /languages
 Author: PickPlugins
@@ -97,11 +97,13 @@ class UserVerification{
 		
 		require_once( user_verification_plugin_dir . 'includes/functions.php');
 		require_once( user_verification_plugin_dir . 'includes/functions-recaptcha.php');
+        require_once( user_verification_plugin_dir . 'includes/functions-mail-otp.php');
 
         require_once( user_verification_plugin_dir . 'includes/functions-cron-hook.php');
 
         require_once( user_verification_plugin_dir . 'includes/3rd-party/3rd-party.php');
 
+        require_once( user_verification_plugin_dir . 'includes/functions-user-profile.php');
 
 
     }
@@ -147,8 +149,13 @@ class UserVerification{
 
 
     public function _login_scripts(){
-
+        wp_enqueue_script('jquery');
         wp_register_script('recaptcha_js',  'https://www.google.com/recaptcha/api.js' );
+        wp_enqueue_script('scripts-login', plugins_url( '/assets/front/js/scripts-login.js' , __FILE__ ) , array( 'jquery' ));
+        wp_register_style('font-awesome-5', user_verification_plugin_url.'assets/global/css/font-awesome-5.css');
+
+        wp_localize_script( 'scripts-login', 'user_verification_ajax', array( 'user_verification_ajaxurl' => admin_url( 'admin-ajax.php')));
+
 
     }
 
@@ -185,8 +192,10 @@ class UserVerification{
 			'mark_as_unverified' => __( 'Mark as unverified', 'user-verification' ),
 			'updating' => __( 'Updating user', 'user-verification' ),
 		));
-							
-		wp_enqueue_style('uv_admin_style', user_verification_plugin_url.'assets/admin/css/style.css');
+
+        wp_register_script('jquery.lazy', user_verification_plugin_url.'assets/admin/js/jquery.lazy.js', array('jquery'));
+
+        wp_enqueue_style('uv_admin_style', user_verification_plugin_url.'assets/admin/css/style.css');
         wp_enqueue_style('jquery-ui', user_verification_plugin_url.'assets/global/css/jquery-ui.css');
 
         wp_register_style('font-awesome-4', user_verification_plugin_url.'assets/global/css/font-awesome-4.css');

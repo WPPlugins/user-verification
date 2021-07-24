@@ -3,12 +3,12 @@ if ( ! defined('ABSPATH')) exit;  // if direct access
 
 function user_verification_login_redirect( $url, $query, $user ) {
 
-    error_log(serialize($query));
+    //error_log(serialize($query));
 
     return home_url();
 }
 
-add_filter( 'login_redirect', 'user_verification_login_redirect', 10, 3 );
+//add_filter( 'login_redirect', 'user_verification_login_redirect', 10, 3 );
 
 
 

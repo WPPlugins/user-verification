@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.7
-	Stable tag: 1.0.57
+	Stable tag: 1.0.59
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Protect your website from spam user and stop instant access by using spam email 
 
 
 ### Plugin Features
+
+**OTP for WordPress default Login**
+Every time user try to login on your WordPress site will require a OTP send via mail, where user can still using their account password from 3rd party login form,
 
 **Block user name**
 Default WordPress registration will create user name from email, in most case some user name will look like admin1 or admin2 or some critical username may confused other users. sometime bad people may take advantages from this case, you can protect user name to register. you can use pattern to block user name that start by specific string or contain or end with.
@@ -107,8 +110,15 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 == Changelog ==
 
+= 1.0.59 =
+* 2021-07-23 fix - OTP is not correct issue fixed.
+
+= 1.0.58 =
+* 2021-07-23 add - OTP for default WordPress login
+
+
 = 1.0.57 =
-* 2021-07-18 fix - recamptcha issue fixed.
+* 2021-07-18 fix - recaptcha issue fixed.
 
 
 = 1.0.56 =
