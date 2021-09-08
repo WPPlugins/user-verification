@@ -17,7 +17,7 @@ jQuery(document).ready(function($){
         // 'g-recaptcha-response': grecaptcha.getResponse()
 
         if(user_login.length <= 0 || user_login == null){
-            error = $( '<div id="login_error">\t<strong>Error</strong>: Username or mail should not empty.<br></div>' ).insertBefore( "#loginform" );
+            error = $( '<div id="login_error">\t<strong>Error</strong>: Username or email should not empty.<br></div>' ).insertBefore( "#loginform" );
 
             setTimeout( function(){
 

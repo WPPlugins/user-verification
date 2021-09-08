@@ -648,6 +648,9 @@ function user_verification_settings_content_email_otp(){
 
 
     $enable_default_login = isset($user_verification_settings['email_otp']['enable_default_login']) ? $user_verification_settings['email_otp']['enable_default_login'] : 'no';
+    $enable_wc_login = isset($user_verification_settings['email_otp']['enable_wc_login']) ? $user_verification_settings['email_otp']['enable_wc_login'] : 'no';
+
+
     $enable_default_register = isset($user_verification_settings['email_otp']['enable_default_register']) ? $user_verification_settings['email_otp']['enable_default_register'] : 'no';
 
 
@@ -668,6 +671,20 @@ function user_verification_settings_content_email_otp(){
             'details'	=> __('Enable OTP on default login page. every time a user try to login will require a OTP send via mail.','user-verification'),
             'type'		=> 'select',
             'value'		=> $enable_default_login,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+
+        $args = array(
+            'id'		=> 'enable_wc_login',
+            'parent'		=> 'user_verification_settings[email_otp]',
+            'title'		=> __('Enable on WooCommerce login','user-verification'),
+            'details'	=> __('Enable OTP on WooCommerce login page. every time a user try to login via WooCommerce login form will require a OTP send via mail.','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $enable_wc_login,
             'default'		=> '',
             'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
         );

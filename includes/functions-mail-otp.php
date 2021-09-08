@@ -61,6 +61,98 @@ function user_verification_login_form_otp(){
 }
 
 
+add_action('woocommerce_login_form', 'user_verification_wc_login_form_otp');
+function user_verification_wc_login_form_otp(){
+
+    $user_verification_settings = get_option('user_verification_settings');
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_wc_login = isset($user_verification_settings['email_otp']['enable_wc_login']) ? $user_verification_settings['email_otp']['enable_wc_login'] : 'no';
+
+    if($enable_wc_login != 'yes') return;
+
+    wp_enqueue_script('scripts-otp');
+    wp_enqueue_style('font-awesome-5');
+
+    ?>
+
+    <div class="user-verification-otp">
+
+        <div class="button-send-otp" id="send-otp">
+            <span class="button-text"><?php echo __('Send OTP', 'user-verification'); ?></span>
+            <span class="button-icon icon-loading"><i class="fas fa-spin fa-spinner"></i></span>
+        </div>
+
+        <div class="otp-messages">
+
+
+        </div>
+
+    </div>
+
+    <style>
+        .user-pass-wrap, .forgetmenot, .submit{
+            display:none;
+        }
+        #send-otp{
+            text-align: center;
+            padding: 5px;
+            background: #2271b1;
+            margin: 10px 0 15px 0;
+            color: #fff;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        #send-otp .icon-loading{
+            display:none;
+        }
+        #send-otp.loading .icon-loading{
+            display: inline-block;
+        }
+        .otp-messages{}
+        .otp-messages .otp-message{
+            background: #dddddd9e;
+            margin: 5px 0;
+            padding: 5px;
+        }
+        .otp-messages .otp-message.success{
+            border-left: 4px solid #4caf50;
+        }
+
+        .otp-messages .otp-message.info{
+            border-left: 4px solid #1b96ff;
+        }
+        .otp-messages .otp-message.error{
+            border-left: 4px solid #f96c5d;
+        }
+        .otp-messages .otp-message.warning{
+            border-left: 4px solid #fdb209;
+        }
+
+
+        /*WooCommerce*/
+
+        .woocommerce-form-login p{
+            display:none;
+        }
+        .woocommerce-form-login p:nth-child(1){
+            display:block;
+        }
+
+        .password-input, label[for=password], .woocommerce-form-login__submit, .woocommerce-form-login__rememberme, .lost_password{
+            display:none;
+        }
+
+    </style>
+
+    <?php
+
+
+}
+
+
+
 
 function user_verification_send_otp(){
 
@@ -80,7 +172,7 @@ function user_verification_send_otp(){
     $user = (is_email($user_login)) ? get_user_by( 'email', $user_login ) :  get_user_by( 'login', $user_login );
     $user_id = isset($user->ID) ? $user->ID : '';
 
-    error_log($user_id);
+    //error_log($user_id);
 
     if(empty($user_id)){
         $error->add( 'user_not_found', __( 'ERROR: User not found.', 'job-board-manager' ) );
@@ -131,7 +223,6 @@ function user_verification_send_otp(){
 
         //wp_set_password( $password, $user_id );
         update_user_meta($user_id, 'uv_otp', $password);
-        update_user_meta($user_id, 'uv_otp_limit', 1);
 
 
         if(!empty($uv_otp_count)){
@@ -154,7 +245,12 @@ function user_verification_send_otp(){
             //$otp_via_sms = user_verification_send_otp_via_sms($user_data);
 
 
-            $response['success_message'] = '<div class="message">OTP has been sent successfully.</div>';
+            if($otp_via_mail){
+                $response['success_message'] = '<div class="message otp-message error">OTP has been sent successfully.</div>';
+            }else{
+                $response['success_message'] = '<div class="message otp-message error">OTP generated, but unable to send mail.</div>';
+
+            }
 
 
             $response['otp_via_mail'] = $otp_via_mail;
@@ -174,7 +270,7 @@ function user_verification_send_otp(){
             if(!empty($error_messages))
                 foreach ($error_messages as $message){
                     ?>
-                    <div class="message"><?php echo $message; ?></div>
+                    <div class="message otp-message error"><?php echo $message; ?></div>
                     <?php
                 }
 
@@ -192,8 +288,8 @@ add_action('wp_ajax_user_verification_send_otp', 'user_verification_send_otp');
 add_action('wp_ajax_nopriv_user_verification_send_otp', 'user_verification_send_otp');
 
 
-add_filter('check_password','user_verification_check_password_otp', 99, 4);
-function user_verification_check_password_otp($check, $password, $hash, $user_id) {
+add_filter('check_password','user_verification_check_password_otp_default_login', 99, 4);
+function user_verification_check_password_otp_default_login($check, $password, $hash, $user_id) {
 
     $user_verification_settings = get_option('user_verification_settings');
     $enable_default_login = isset($user_verification_settings['email_otp']['enable_default_login']) ? $user_verification_settings['email_otp']['enable_default_login'] : 'no';
@@ -212,8 +308,35 @@ function user_verification_check_password_otp($check, $password, $hash, $user_id
 }
 
 
-add_filter('wp_authenticate_user','user_verification_auth_otp',10,2);
-function user_verification_auth_otp($user, $password) {
+add_filter('check_password','user_verification_check_password_otp_wc_login', 99, 4);
+function user_verification_check_password_otp_wc_login($check, $password, $hash, $user_id) {
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_wc_login = isset($user_verification_settings['email_otp']['enable_wc_login']) ? $user_verification_settings['email_otp']['enable_wc_login'] : 'no';
+
+    if($enable_wc_login != 'yes') return $check;
+
+//    error_log($check);
+//    error_log($password);
+//    error_log($hash);
+//    error_log($user_id);
+
+    //$errors = [];
+
+    return true;
+
+}
+
+
+
+
+
+
+
+
+
+add_filter('wp_authenticate_user','user_verification_auth_otp_default_login',10,2);
+function user_verification_auth_otp_default_login($user, $password){
 
 
     $user_verification_settings = get_option('user_verification_settings');
@@ -221,26 +344,97 @@ function user_verification_auth_otp($user, $password) {
 
     if($enable_default_login != 'yes') return $user;
 
-    $error = array();
+    $error = new WP_Error();
 
 
     $user_id = isset($user->ID) ? $user->ID : '';
-    $uv_otp = isset($_POST['pwd']) ? sanitize_text_field($_POST['pwd']) : '';
+    //$uv_otp = isset($_POST['pwd']) ? sanitize_text_field($_POST['pwd']) : '';
+
+    //error_log($password);
+    //error_log($uv_otp);
+
+    if(empty($password)){
+        $error->add('otp_empty', __('OTP should not empty. 1','user-verification'));
+
+    }
 
     $saved_otp = get_user_meta($user_id,'uv_otp', true);
-    $otp_error = 'OTP is not correct';
+
+    if(empty($saved_otp)){
+        $error->add('otp_not_found', __('OTP not found. 1','user-verification'));
+
+    }
 
 //    error_log($saved_otp);
 //    error_log($uv_otp);
     //error_log(serialize($user));
 
+    if($saved_otp != $password){
+        $error->add('otp_not_match', __('OTP is not correct.','user-verification'));
 
-    if($saved_otp == $uv_otp){
-        return  $user;
-
-    }else{
-        return new WP_Error( 'user_not_verified', $otp_error );
     }
+
+
+    if ( !$error->has_errors()) {
+        return  $user;
+    }else{
+        return  $error;
+    }
+
+
+
+
+
+}
+
+
+//add_filter('wp_authenticate_user','user_verification_auth_otp_wc_login',10,2);
+function user_verification_auth_otp_wc_login($user, $password) {
+
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_wc_login = isset($user_verification_settings['email_otp']['enable_wc_login']) ? $user_verification_settings['email_otp']['enable_wc_login'] : 'no';
+
+    if($enable_wc_login != 'yes') return $user;
+
+    $error = new WP_Error();
+
+
+    $user_id = isset($user->ID) ? $user->ID : '';
+    $uv_otp = isset($_POST['password']) ? sanitize_text_field($_POST['password']) : '';
+
+    //error_log($password);
+    //error_log($uv_otp);
+
+
+    if(empty($password)){
+        $error->add('otp_empty', __('OTP should not empty.','user-verification'));
+
+    }
+
+    $saved_otp = get_user_meta($user_id,'uv_otp', true);
+
+    if(empty($saved_otp)){
+        $error->add('otp_not_found', __('OTP not found.','user-verification'));
+
+    }
+
+//    error_log($saved_otp);
+//    error_log($uv_otp);
+    //error_log(serialize($user));
+
+    if($saved_otp != $password){
+        $error->add('otp_not_match', __('OTP is not correct.','user-verification'));
+
+    }
+
+
+    if ( !$error->has_errors() ) {
+        return  $user;
+    }else{
+        return  $error;
+    }
+
 
 
 
@@ -249,8 +443,24 @@ function user_verification_auth_otp($user, $password) {
 
 
 
+function user_verification_clear_otp_on_logout($user_id) {
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $enable_default_login = isset($user_verification_settings['email_otp']['enable_default_login']) ? $user_verification_settings['email_otp']['enable_default_login'] : 'no';
+
+    if($enable_default_login != 'yes') return;
+
+    delete_user_meta($user_id, 'uv_otp');
+
+
+    //delete_transient( 'wpdocs_transient_name' );
+}
+add_action( 'wp_logout', 'user_verification_clear_otp_on_logout' );
+
 
 function user_verification_send_otp_via_mail($user_data){
+
+    //return true;
 
     $user_email = $user_data['user_email'];
     $phone_number = $user_data['phone_number'];

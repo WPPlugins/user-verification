@@ -549,7 +549,7 @@ class class_user_verification_manage_verification{
 
                     jsData = <?php echo json_encode($jsData); ?>
 
-                    console.log(jsData);
+                    //console.log(jsData);
                     activation_status = jsData['activation_status'];
                     status_icon = jsData['status_icon'];
                     status_text = jsData['status_text'];

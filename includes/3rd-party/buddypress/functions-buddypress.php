@@ -95,7 +95,7 @@ add_filter( "bp_members_signup_columns", "bp_members_signup_columns_uv", 10 );
 
 function bp_members_signup_custom_column_uv_bp( $val, $column_name, $signup_object ) {
 
-    error_log(serialize($signup_object));
+    //error_log(serialize($signup_object));
 
     $id = $signup_object->id;
 

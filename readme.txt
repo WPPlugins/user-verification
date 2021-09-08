@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 5.7
-	Stable tag: 1.0.59
+	Tested up to: 5.8
+	Stable tag: 1.0.60
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,9 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.60 =
+* 2021-07-24 add - OTP on WooCommerce login page.
 
 = 1.0.59 =
 * 2021-07-23 fix - OTP is not correct issue fixed.
