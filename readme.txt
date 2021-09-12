@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.8
-	Stable tag: 1.0.60
+	Stable tag: 1.0.61
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,14 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.61 =
+* 2021-09-08 add - isspammy.com Integration
+* 2021-09-08 add - Report on mark as spam comments to isspammy.com so that they can't spam on any other WordPress site
+* 2021-09-08 add - Report on mark as trash comments to isspammy.com so that they can't spam on any other WordPress site
+* 2021-09-08 add - Block spammer comments if spammer found on isspammy.com server.
+* 2021-09-08 add - Block user registeration if spammer found on isspammy.com server.
+
 
 = 1.0.60 =
 * 2021-07-24 add - OTP on WooCommerce login page.

@@ -98,15 +98,17 @@ function uv_registration_errors( $errors, $sanitized_user_login, $user_email ) {
     $captcha_error = isset($user_verification_settings['messages']['captcha_error']) ? $user_verification_settings['messages']['captcha_error'] : __('Captcha Error. Please try again.','user-verification');
 
     $secretkey = isset($user_verification_settings['recaptcha']['secretkey']) ? $user_verification_settings['recaptcha']['secretkey'] : '';
+    if(isset($_POST['g-recaptcha-response'])){
+        $response = wp_remote_get("https://www.google.com/recaptcha/api/siteverify?secret=". $secretkey ."&response=". $_POST['g-recaptcha-response']);
+        $response = json_decode($response["body"], true);
 
-    $response = wp_remote_get("https://www.google.com/recaptcha/api/siteverify?secret=". $secretkey ."&response=". $_POST['g-recaptcha-response']);
-    $response = json_decode($response["body"], true);
+        if($default_registration_page == 'yes'):
+            if ( $response["success"] != true ) {
+                $errors->add( 'loginCaptchaError',  $captcha_error  );
+            }
+        endif;
+    }
 
-	if($default_registration_page == 'yes'):
-		if ( $response["success"] != true ) {
-			$errors->add( 'loginCaptchaError',  $captcha_error  );
-		}
-    endif;
 
 
 
@@ -322,14 +324,18 @@ function uv_verify_recaptcha_comment_form( $commentdata ) {
 
     $secretkey = isset($user_verification_settings['recaptcha']['secretkey']) ? $user_verification_settings['recaptcha']['secretkey'] : '';
 
-    $response = wp_remote_get("https://www.google.com/recaptcha/api/siteverify?secret=". $secretkey ."&response=". $_POST['g-recaptcha-response']);
-    $response = json_decode($response["body"], true);
+    if(isset($_POST['g-recaptcha-response'])){
+        $response = wp_remote_get("https://www.google.com/recaptcha/api/siteverify?secret=". $secretkey ."&response=". $_POST['g-recaptcha-response']);
+        $response = json_decode($response["body"], true);
 
-	if($comment_form == 'yes'):
-		if ( $response["success"] != true ) {
-			wp_die( __('Captcha error, please try again.','user-verification') );
-		}
-    endif;
+        if($comment_form == 'yes'):
+            if ( $response["success"] != true ) {
+                wp_die( __('Captcha error, please try again.','user-verification') );
+            }
+        endif;
+    }
+
+
 
 	return $commentdata;
 }

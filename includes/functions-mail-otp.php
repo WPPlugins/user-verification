@@ -163,7 +163,7 @@ function user_verification_send_otp(){
 
     // Check if username is empty or null
     if(empty($user_login)):
-        $error->add( 'empty_user_login', __( 'ERROR: User login should not empty.', 'job-board-manager' ) );
+        $error->add( 'empty_user_login', __( 'ERROR: User login should not empty.', 'user-verification' ) );
     endif;
 
 
@@ -175,7 +175,7 @@ function user_verification_send_otp(){
     //error_log($user_id);
 
     if(empty($user_id)){
-        $error->add( 'user_not_found', __( 'ERROR: User not found.', 'job-board-manager' ) );
+        $error->add( 'user_not_found', __( 'ERROR: User not found.', 'user-verification' ) );
     }
 
 

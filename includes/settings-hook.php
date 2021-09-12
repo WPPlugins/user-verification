@@ -740,6 +740,8 @@ function user_verification_settings_content_spam_protection(){
     $allowed_browsers = isset($user_verification_settings['spam_protection']['allowed_browsers']) ? $user_verification_settings['spam_protection']['allowed_browsers'] : array();
 
 
+
+
     //echo '<pre>'.var_export($_SERVER['HTTP_USER_AGENT'], true).'</pre>';
 
     ?>
@@ -863,6 +865,94 @@ function user_verification_settings_content_spam_protection(){
         ?>
 
     </div>
+
+
+    <div class="section">
+        <div class="section-title"><?php echo __('isspammy.com Integration', 'user-verification'); ?></div>
+        <p class="description section-description"><?php echo __('Enable integration with <a href="http://isspammy.com">http://isspammy.com</a>', 'user-verification'); ?></p>
+
+        <?php
+
+        $report_comment_spam = isset($user_verification_settings['isspammy']['report_comment_spam']) ? $user_verification_settings['isspammy']['report_comment_spam'] : 'yes';
+        $report_comment_trash = isset($user_verification_settings['isspammy']['report_comment_trash']) ? $user_verification_settings['isspammy']['report_comment_trash'] : 'yes';
+        $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'yes';
+        $block_register = isset($user_verification_settings['isspammy']['block_register']) ? $user_verification_settings['isspammy']['block_register'] : 'yes';
+        $block_login = isset($user_verification_settings['isspammy']['block_login']) ? $user_verification_settings['isspammy']['block_login'] : 'yes';
+
+        $args = array(
+            'id'		=> 'report_comment_spam',
+            'parent'		=> 'user_verification_settings[isspammy]',
+            'title'		=> __('Report spam comments email','user-verification'),
+            'details'	=> __('Report spam comment email address to isspammy.com, when you marked a comment as spam it will send comment email address to isspammy.com via API','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $report_comment_spam,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+        $args = array(
+            'id'		=> 'report_comment_trash',
+            'parent'		=> 'user_verification_settings[isspammy]',
+            'title'		=> __('Report trash comments email','user-verification'),
+            'details'	=> __('Report trash comment email address to isspammy.com, when you trashed a comment it will send comment email address to isspammy.com via API','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $report_comment_trash,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+        $args = array(
+            'id'		=> 'block_comment',
+            'parent'		=> 'user_verification_settings[isspammy]',
+            'title'		=> __('Block spammer comments','user-verification'),
+            'details'	=> __('When enabled it will blocked or deleted all comment from spammer reported on isspammy.com','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $block_comment,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+
+        $args = array(
+            'id'		=> 'block_register',
+            'parent'		=> 'user_verification_settings[isspammy]',
+            'title'		=> __('Block user registeration','user-verification'),
+            'details'	=> __('When enabled it will blocked or deleted all registration from spammer reported on isspammy.com','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $block_register,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        $settings_tabs_field->generate_field($args);
+
+
+        $args = array(
+            'id'		=> 'block_login',
+            'parent'		=> 'user_verification_settings[isspammy]',
+            'title'		=> __('Block user login','user-verification'),
+            'details'	=> __('When enabled it will blocked all login from spammer reported on isspammy.com','user-verification'),
+            'type'		=> 'select',
+            'value'		=> $block_login,
+            'default'		=> '',
+            'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+        );
+
+        //$settings_tabs_field->generate_field($args);
+
+
+
+
+        ?>
+
+    </div>
+
 
     <?php
 }
