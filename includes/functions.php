@@ -8,7 +8,7 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 
     $user_verification_settings = get_option('user_verification_settings');
 
-    $block_register = isset($user_verification_settings['isspammy']['block_register']) ? $user_verification_settings['isspammy']['block_register'] : 'yes';
+    $block_register = isset($user_verification_settings['isspammy']['block_register']) ? $user_verification_settings['isspammy']['block_register'] : 'no';
 
     if($block_register != 'yes') return;
 
@@ -18,12 +18,11 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 
     // API query parameters
     $api_params = array(
-        'report_spam' => $user_email,
-        'ref_domain' => $domain,
+        'check' => $user_email,
     );
 
     // Send query to the license manager server
-    $response = wp_remote_get(add_query_arg($api_params, 'http://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
 
     // Check for error in the response
     if (is_wp_error($response)){
@@ -55,70 +54,6 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 
 
 
-//add_filter( 'login_redirect', 'user_verification_wp_login_block_spammer', 10, 3 );
-
-function user_verification_wp_login_block_spammer( $redirect_to, $requested_redirect_to, $user) {
-
-
-    $user_verification_settings = get_option('user_verification_settings');
-
-    $block_register = isset($user_verification_settings['isspammy']['block_register']) ? $user_verification_settings['isspammy']['block_register'] : 'yes';
-
-    if($block_register != 'yes') return;
-
-    // do the code here
-    $domain = get_bloginfo('url');
-
-//    $user_name = sanitize_user( wp_unslash( $_POST['log'] ) );
-//    $user      = get_user_by( 'login', $user_name );
-//
-//    if ( ! $user && strpos( $user_name, '@' ) ) {
-//        $user = get_user_by( 'email', $user_name );
-//    }
-
-
-    $email = $user->user_email;
-    error_log(serialize($user));
-
-    // API query parameters
-    $api_params = array(
-        'report_spam' => $email,
-        'ref_domain' => $domain,
-    );
-
-    // Send query to the license manager server
-    $response = wp_remote_get(add_query_arg($api_params, 'http://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
-
-    // Check for error in the response
-    if (is_wp_error($response)){
-        echo __("Unexpected Error! The query returned with an error.", 'post-grid');
-    }
-    else{
-        //var_dump($response);//uncomment it if you want to look at the full response
-
-        // License data.
-        $spammer_data = json_decode(wp_remote_retrieve_body($response));
-        //var_dump($license_data);
-        //echo $license_data->message;
-
-        $spammer_found = isset($spammer_data->spammer_found) ? sanitize_text_field($spammer_data->spammer_found) : 'no';
-
-//        if($spammer_found == 'yes'){
-//            $errors->add( 'blocked_spammer', __( "Spammers ar not allowed to register.", 'user-verification' ));
-//
-//        }
-
-
-
-    }
-
-
-    return $redirect_to;
-
-
-
-}
-
 
 
 
@@ -132,12 +67,12 @@ function user_verification_trash_comment( $comment_id, $comment ) {
 
     $user_verification_settings = get_option('user_verification_settings');
 
-    $report_comment_trash = isset($user_verification_settings['isspammy']['report_comment_trash']) ? $user_verification_settings['isspammy']['report_comment_trash'] : 'yes';
+    $report_comment_trash = isset($user_verification_settings['isspammy']['report_comment_trash']) ? $user_verification_settings['isspammy']['report_comment_trash'] : 'no';
 
     if($report_comment_trash != 'yes') return;
 
     // do the code here
-    error_log($comment_id);
+    //error_log($comment_id);
     $domain = get_bloginfo('url');
 
 
@@ -148,7 +83,7 @@ function user_verification_trash_comment( $comment_id, $comment ) {
     );
 
     // Send query to the license manager server
-    $response = wp_remote_get(add_query_arg($api_params, 'http://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
 
     // Check for error in the response
     if (is_wp_error($response)){
@@ -180,12 +115,12 @@ function user_verification_spam_comment( $comment_id, $comment ) {
 
     $user_verification_settings = get_option('user_verification_settings');
 
-    $report_comment_spam = isset($user_verification_settings['isspammy']['report_comment_spam']) ? $user_verification_settings['isspammy']['report_comment_spam'] : 'yes';
+    $report_comment_spam = isset($user_verification_settings['isspammy']['report_comment_spam']) ? $user_verification_settings['isspammy']['report_comment_spam'] : 'no';
 
     if($report_comment_spam != 'yes') return;
 
     // do the code here
-    error_log($comment_id);
+    //error_log($comment_id);
     $domain = get_bloginfo('url');
 
 
@@ -196,7 +131,7 @@ function user_verification_spam_comment( $comment_id, $comment ) {
     );
 
     // Send query to the license manager server
-    $response = wp_remote_get(add_query_arg($api_params, 'http://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
 
     // Check for error in the response
     if (is_wp_error($response)){
@@ -236,7 +171,7 @@ function user_verification_preprocess_comment( $commentdata ) {
 
     $user_verification_settings = get_option('user_verification_settings');
 
-    $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'yes';
+    $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'no';
 
     if($block_comment != 'yes') return;
 
@@ -252,7 +187,7 @@ function user_verification_preprocess_comment( $commentdata ) {
     );
 
     // Send query to the license manager server
-    $response = wp_remote_get(add_query_arg($api_params, 'http://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
 
     // Check for error in the response
     if (is_wp_error($response)){
@@ -714,6 +649,7 @@ add_shortcode('uv_resend_verification_form', 'uv_resend_verification_form');
 function uv_resend_verification_form($attr){
 
 	ob_start();
+
 
 
 	if(!empty($_POST['resend_verification_hidden'])){

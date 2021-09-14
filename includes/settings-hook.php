@@ -1109,6 +1109,66 @@ function user_verification_settings_content_recaptcha(){
 
 
 
+add_action('user_verification_settings_content_tools', 'user_verification_settings_content_tools');
+
+if(!function_exists('user_verification_settings_content_tools')) {
+    function user_verification_settings_content_tools($tab){
+
+        $settings_tabs_field = new settings_tabs_field();
+        $user_verification_settings = get_option('user_verification_settings');
+
+        $delete_unverified_user = isset($user_verification_settings['unverified']['delete_user']) ? $user_verification_settings['unverified']['delete_user'] : 'no';
+
+        //var_dump($delete_unverified_user);
+
+        if($delete_unverified_user == 'yes'){
+            if (!wp_next_scheduled('user_verification_delete_unverified_user')) {
+                wp_schedule_event(time(), 'daily', 'user_verification_delete_unverified_user');
+
+            }
+
+        }else{
+            wp_clear_scheduled_hook('user_verification_delete_unverified_user');
+
+        }
+
+
+
+
+        ?>
+        <div class="section">
+            <div class="section-title"><?php echo __('Tools', 'user-verification'); ?></div>
+            <p class="description section-description"><?php //echo __('Use following to get help and support from our expert team.', 'user-verification'); ?></p>
+
+            <?php
+
+            $args = array(
+                'id'		=> 'delete_user',
+                'parent'		=> 'user_verification_settings[unverified]',
+                'title'		=> __('Delete unverified users','user-verification'),
+                'details'	=> __('Enable to delete unverified users.','user-verification'),
+                'type'		=> 'select',
+                'value'		=> $delete_unverified_user,
+                'default'		=> '',
+                'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
+            );
+
+            $settings_tabs_field->generate_field($args);
+
+
+
+
+
+            ?>
+
+
+        </div>
+        <?php
+
+
+    }
+}
+
 
 
 

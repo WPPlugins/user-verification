@@ -58,7 +58,12 @@ $user_verification_settings_tab[] = array(
 
 
 
-
+$user_verification_settings_tab[] = array(
+    'id' => 'tools',
+    'title' => sprintf(__('%s Tools','user-verification'),'<i class="fas fa-magic"></i>'),
+    'priority' => 80,
+    'active' => ($current_tab == 'tools') ? true : false,
+);
 
 
 

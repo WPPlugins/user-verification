@@ -55,6 +55,69 @@ function user_verification_clean_user_meta(){
 
 
 
+
+add_action('user_verification_delete_unverified_user', 'user_verification_delete_unverified_user');
+
+function user_verification_delete_unverified_user(){
+
+
+    $meta_query = array();
+
+    $meta_query[] = array(
+        array(
+            'key' => 'user_activation_status',
+            'value' => '0',
+            'compare' => '=',
+        ),
+    );
+
+
+
+    $users = get_users(
+        array(
+            //'role'    => 'administrator',
+            'orderby' => 'ID',
+            'order'   => 'ASC',
+            'number'  => 20,
+            'paged'   => 1,
+            'meta_query' => $meta_query,
+
+        )
+    );
+
+    //echo '<pre>'.var_export($users, true).'</pre>';
+
+
+    foreach($users as $user) {
+        $user_id = $user->ID;
+        $user_email = $user->user_email;
+        $user_roles = $user->roles;
+
+        //echo '<pre>'.var_export($user_email, true).'</pre>';
+
+        if(!in_array('administrator', $user_roles)){
+            wp_delete_user($user_id, 1);
+        }
+
+
+
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 //add_action('user_verification_activation', 'user_verification_upgrade_settings');
 
 function user_verification_upgrade_settings(){
