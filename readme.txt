@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.8
-	Stable tag: 1.0.62
+	Stable tag: 1.0.64
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,11 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.64 =
+* 2021-09-14 add - Comment posting issue fixed.
+* 2021-09-14 add - user Registration issue fixed
+
 
 = 1.0.63 =
 * 2021-09-12 add - isspammy.com Integration secure connection issue fixed

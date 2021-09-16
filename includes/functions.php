@@ -10,10 +10,10 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 
     $block_register = isset($user_verification_settings['isspammy']['block_register']) ? $user_verification_settings['isspammy']['block_register'] : 'no';
 
-    if($block_register != 'yes') return;
+    if($block_register != 'yes') return $errors;
 
     // do the code here
-    $domain = get_bloginfo('url');
+    //$domain = get_bloginfo('url');
 
 
     // API query parameters
@@ -26,7 +26,7 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 
     // Check for error in the response
     if (is_wp_error($response)){
-        echo __("Unexpected Error! The query returned with an error.", 'post-grid');
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
     }
     else{
         //var_dump($response);//uncomment it if you want to look at the full response
@@ -39,7 +39,7 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
         $spammer_found = isset($spammer_data->spammer_found) ? sanitize_text_field($spammer_data->spammer_found) : 'no';
 
         if($spammer_found == 'yes'){
-            $errors->add( 'blocked_spammer', __( "Spammers ar not allowed to register.", 'user-verification' ));
+            $errors->add( 'blocked_spammer', __( "Spammers are not allowed to register.", 'user-verification' ));
 
         }
 
@@ -87,7 +87,7 @@ function user_verification_trash_comment( $comment_id, $comment ) {
 
     // Check for error in the response
     if (is_wp_error($response)){
-        echo __("Unexpected Error! The query returned with an error.", 'post-grid');
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
     }
     else{
         //var_dump($response);//uncomment it if you want to look at the full response
@@ -135,7 +135,7 @@ function user_verification_spam_comment( $comment_id, $comment ) {
 
     // Check for error in the response
     if (is_wp_error($response)){
-        echo __("Unexpected Error! The query returned with an error.", 'post-grid');
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
     }
     else{
         //var_dump($response);//uncomment it if you want to look at the full response
@@ -173,7 +173,7 @@ function user_verification_preprocess_comment( $commentdata ) {
 
     $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'no';
 
-    if($block_comment != 'yes') return;
+    if($block_comment != 'yes') return $commentdata;
 
     // do the code here
     //error_log($commentdata['comment_author_email']);
@@ -183,7 +183,6 @@ function user_verification_preprocess_comment( $commentdata ) {
     // API query parameters
     $api_params = array(
         'check' => $commentdata['comment_author_email'],
-        'ref_domain' => $domain,
     );
 
     // Send query to the license manager server
@@ -191,7 +190,7 @@ function user_verification_preprocess_comment( $commentdata ) {
 
     // Check for error in the response
     if (is_wp_error($response)){
-        echo __("Unexpected Error! The query returned with an error.", 'post-grid');
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
     }
     else{
         //var_dump($response);//uncomment it if you want to look at the full response
@@ -201,9 +200,13 @@ function user_verification_preprocess_comment( $commentdata ) {
         //var_dump($license_data);
         //echo $license_data->message;
 
-        error_log(serialize($spammer_data));
+        //error_log(serialize($spammer_data));
 
         $spammer_found = isset($spammer_data->spammer_found) ? sanitize_text_field($spammer_data->spammer_found) : 'no';
+
+
+        //error_log(serialize($spammer_found));
+
 
         if($spammer_found == 'yes'){
             $commentdata = array();
@@ -215,7 +218,72 @@ function user_verification_preprocess_comment( $commentdata ) {
 
 }
 
-add_action( 'preprocess_comment', 'user_verification_preprocess_comment', 90 );
+//add_action( 'preprocess_comment', 'user_verification_preprocess_comment', 90 );
+
+
+
+function user_verification_duplicate_comment_id($dupe_id, $commentdata ) {
+
+    $user_verification_settings = get_option('user_verification_settings');
+
+    $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'no';
+
+    if($block_comment != 'yes') return $dupe_id;
+
+    // do the code here
+    //error_log(serialize($commentdata));
+
+
+    // API query parameters
+    $api_params = array(
+        'check' => $commentdata['comment_author_email'],
+    );
+
+    // Send query to the license manager server
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+
+    // Check for error in the response
+    if (is_wp_error($response)){
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
+    }
+    else{
+        //var_dump($response);//uncomment it if you want to look at the full response
+
+        // License data.
+        $spammer_data = json_decode(wp_remote_retrieve_body($response));
+        //var_dump($license_data);
+        //echo $license_data->message;
+
+        //error_log(serialize($spammer_data));
+
+        $spammer_found = isset($spammer_data->spammer_found) ? sanitize_text_field($spammer_data->spammer_found) : 'no';
+
+
+        //error_log(serialize($spammer_found));
+
+
+        if($spammer_found == 'yes'){
+            //$commentdata = array();
+
+            $dupe_id = true;
+        }
+
+    }
+
+    return $dupe_id;
+
+}
+
+add_action( 'duplicate_comment_id', 'user_verification_duplicate_comment_id', 90, 2 );
+
+
+
+
+
+
+
+
+
 
 
 
