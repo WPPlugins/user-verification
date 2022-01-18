@@ -53,6 +53,24 @@ function registration_errors_block_spammer( $errors, $sanitized_user_login, $use
 }
 
 
+//add_filter( 'wp_login_errors', 'user_verification_wp_login_errors_block_spammers', 10, 2 );
+
+function user_verification_wp_login_errors_block_spammers( $errors, $redirect_to ) {
+
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $email_verification_enable = isset($user_verification_settings['email_verification']['enable']) ? $user_verification_settings['email_verification']['enable'] : 'yes';
+    $block_login = isset($user_verification_settings['isspammy']['block_login']) ? $user_verification_settings['isspammy']['block_login'] : 'yes';
+
+    $errors->add( 'blocked_spammer', __( "Spammers are not allowed to login.", 'user-verification' ));
+
+
+    //error_log(serialize($_POST));
+
+
+    return $errors;
+}
+
 
 
 
@@ -167,6 +185,74 @@ add_action( 'spam_comment', 'user_verification_spam_comment', 10, 2 );
 
 
 
+
+
+
+
+
+add_filter( 'pre_comment_approved', 'user_verification_pre_comment_approved', 10, 2 );
+function user_verification_pre_comment_approved( $approved, $commentdata ){
+
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $block_comment = isset($user_verification_settings['isspammy']['block_comment']) ? $user_verification_settings['isspammy']['block_comment'] : 'no';
+
+    //if($block_comment != 'yes') return $approved;
+    // do the code here
+    //$domain = get_bloginfo('url');
+
+
+    // API query parameters
+    $api_params = array(
+        'check' => $commentdata['comment_author_email'],
+    );
+
+    // Send query to the license manager server
+    $response = wp_remote_get(add_query_arg($api_params, 'https://isspammy.com/'), array('timeout' => 20, 'sslverify' => false));
+
+    // Check for error in the response
+    if (is_wp_error($response)){
+        echo __("Unexpected Error! The query returned with an error.", 'user-verification');
+    }
+    else{
+        //var_dump($response);//uncomment it if you want to look at the full response
+
+        // License data.
+        $spammer_data = json_decode(wp_remote_retrieve_body($response));
+        //var_dump($license_data);
+        //echo $license_data->message;
+
+        $spammer_found = isset($spammer_data->spammer_found) ? sanitize_text_field($spammer_data->spammer_found) : 'no';
+
+        if($spammer_found == 'yes'){
+
+            $approved = 'trash';
+
+        }
+
+
+
+    }
+
+
+
+    return $approved;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function user_verification_preprocess_comment( $commentdata ) {
 
     $user_verification_settings = get_option('user_verification_settings');
@@ -274,7 +360,7 @@ function user_verification_duplicate_comment_id($dupe_id, $commentdata ) {
 
 }
 
-add_action( 'duplicate_comment_id', 'user_verification_duplicate_comment_id', 90, 2 );
+//add_action( 'duplicate_comment_id', 'user_verification_duplicate_comment_id', 90, 2 );
 
 
 

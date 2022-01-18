@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.8
-	Stable tag: 1.0.64
+	Stable tag: 1.0.66
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,14 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.66 =
+* 2021-09-17 fix - Spammers are not allowed to login issue fixed
+
+
+= 1.0.65 =
+* 2021-09-16 fix - isspammy.com integration "Block spammer comments" goes to trash instead of showing error message.
+
 
 = 1.0.64 =
 * 2021-09-14 add - Comment posting issue fixed.

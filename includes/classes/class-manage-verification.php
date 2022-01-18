@@ -313,23 +313,23 @@ class class_user_verification_manage_verification{
 
         if (isset($_REQUEST['user_verification_action']) && trim($_REQUEST['user_verification_action']) == 'email_verification') {
 
+
             wp_enqueue_style('font-awesome-5');
 
 
             $activation_key = isset($_REQUEST['activation_key']) ? sanitize_text_field($_REQUEST['activation_key']) : '';
             $user_verification_settings = get_option('user_verification_settings');
 
-
-          $messages = isset($user_verification_settings['messages']) ? $user_verification_settings['messages'] : array();
-          $verification_success = isset($messages['verification_success']) ? $messages['verification_success'] : __('Thanks for Verifying.','user-verification');
-          $verification_fail = isset($messages['verification_fail']) ? $messages['verification_fail'] : __('Sorry! Verification failed.','user-verification');
-          $please_wait = isset($messages['please_wait']) ? $messages['please_wait'] : '';
-          $title_checking_verification = isset($messages['title_checking_verification']) ? $messages['title_checking_verification'] : __('Checking Verification','user-verification');
-
+            $messages = isset($user_verification_settings['messages']) ? $user_verification_settings['messages'] : array();
+            $verification_success = isset($messages['verification_success']) ? $messages['verification_success'] : __('Thanks for Verifying.','user-verification');
+            $verification_fail = isset($messages['verification_fail']) ? $messages['verification_fail'] : __('Sorry! Verification failed.','user-verification');
+            $please_wait = isset($messages['please_wait']) ? $messages['please_wait'] : '';
+            $title_checking_verification = isset($messages['title_checking_verification']) ? $messages['title_checking_verification'] : __('Checking Verification','user-verification');
 
 
 
-          $login_after_verification = isset($user_verification_settings['email_verification']['login_after_verification']) ? $user_verification_settings['email_verification']['login_after_verification'] : '';
+
+            $login_after_verification = isset($user_verification_settings['email_verification']['login_after_verification']) ? $user_verification_settings['email_verification']['login_after_verification'] : '';
             $redirect_after_verification = isset($user_verification_settings['email_verification']['redirect_after_verification']) ? $user_verification_settings['email_verification']['redirect_after_verification'] : '';
             $verification_page_id = isset($user_verification_settings['email_verification']['verification_page_id']) ? $user_verification_settings['email_verification']['verification_page_id'] : '';
 

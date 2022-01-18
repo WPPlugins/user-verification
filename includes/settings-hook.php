@@ -944,7 +944,7 @@ function user_verification_settings_content_spam_protection(){
             'args'		=> array('yes'=>__('Yes','user-verification'), 'no'=>__('No','user-verification')  ),
         );
 
-        //$settings_tabs_field->generate_field($args);
+        $settings_tabs_field->generate_field($args);
 
 
 
