@@ -4,7 +4,7 @@
 	Tags:  User Verification
 	Requires at least: 4.1
 	Tested up to: 5.8
-	Stable tag: 1.0.66
+	Stable tag: 1.0.67
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,13 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+= 1.0.67 =
+* 2021-10-09 fix - Popup - Redirect after verification text added.
+* 2021-10-09 fix - Popup - If not redirect automatically text added.
+* 2021-10-09 fix - Popup - Double Please wait text issue fixed.
+* 2021-01-18 fix - Hide verification status column on user list if email verification disabled.
+
 
 = 1.0.66 =
 * 2021-09-17 fix - Spammers are not allowed to login issue fixed

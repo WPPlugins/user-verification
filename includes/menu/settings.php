@@ -54,7 +54,12 @@ $user_verification_settings_tab[] = array(
 
 
 
-
+//$user_verification_settings_tab[] = array(
+//  'id' => 'temp_login',
+//  'title' => sprintf(__('%s Temp Login','user-verification'),'<i class="fab fa-keycdn"></i>'),
+//  'priority' => 80,
+//  'active' => ($current_tab == 'temp_login') ? true : false,
+//);
 
 
 
@@ -100,6 +105,10 @@ array_multisort($tabs_sorted, SORT_ASC, $user_verification_settings_tab);
 
 
 $user_verification_settings = get_option('user_verification_settings');
+
+//delete_option('user_verification_settings');
+
+
 
 ?>
 <div class="wrap">

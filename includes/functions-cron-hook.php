@@ -200,8 +200,7 @@ function user_verification_upgrade_settings(){
     $uv_message_verification_success =  get_option('uv_message_verification_success');
     $user_verification_settings['messages']['verification_success'] = $uv_message_verification_success;
 
-    $uv_message_key_expired =  get_option('uv_message_key_expired');
-    $user_verification_settings['messages']['key_expired'] = $uv_message_key_expired;
+
 
     $uv_message_captcha_error =  get_option('uv_message_captcha_error');
     $user_verification_settings['messages']['captcha_error'] = $uv_message_captcha_error;
