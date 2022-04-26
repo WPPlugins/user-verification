@@ -562,7 +562,9 @@ if (!function_exists('user_verification_settings_content_email_templates')) {
                                 'details'    => __('Write email body', 'user-verification'),
                                 'type'        => 'wp_editor',
 
-                                'value'        => $email_body,
+                                //'value'        => $email_body,
+                                'value'        => htmlspecialchars_decode($email_body, ENT_QUOTES),
+
                                 'default'        => '',
                                 'placeholder'        => '',
 

@@ -1240,7 +1240,7 @@ function user_verification_recursive_sanitize_arr($array)
         if (is_array($value)) {
             $value = user_verification_recursive_sanitize_arr($value);
         } else {
-            $value = wp_kses_post($value);
+            $value = wp_unslash(esc_html($value));
         }
     }
 

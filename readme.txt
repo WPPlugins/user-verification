@@ -3,8 +3,8 @@
 	Donate link: http://pickplugins.com
 	Tags:  User Verification
 	Requires at least: 4.1
-	Tested up to: 5.8
-	Stable tag: 1.0.67
+	Tested up to: 5.9
+	Stable tag: 1.0.71
 	License: GPLv2 or later
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,19 @@ Plugin is translation ready , please find the 'en.po' for default translation fi
 
 
 == Changelog ==
+
+
+= 1.0.71 =
+* 2022-04-23 fix - Mail templates broken issue fixed.
+
+= 1.0.70 =
+* 2022-04-23 fix - esc html issue fixed on saving options
+
+= 1.0.69 =
+* 2022-04-23 fix - slash issue fixed on saving options
+
+= 1.0.68 =
+* 2021-10-09 update - WPML string support updated
 
 = 1.0.67 =
 * 2021-10-09 fix - Popup - Redirect after verification text added.
