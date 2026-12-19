@@ -1,11 +1,19 @@
 <?php
-if ( ! defined('ABSPATH')) exit;  // if direct access 
+if (!defined('ABSPATH')) exit;  // if direct access 
+
+
+
+
+
+
+
 
 add_shortcode('user_verification_clean_user_meta', 'user_verification_clean_user_meta');
 
 add_action('user_verification_clean_user_meta', 'user_verification_clean_user_meta');
 
-function user_verification_clean_user_meta(){
+function user_verification_clean_user_meta()
+{
 
 
     $meta_query = array();
@@ -37,20 +45,14 @@ function user_verification_clean_user_meta(){
         )
     );
 
-    //echo '<pre>'.var_export($users, true).'</pre>';
 
 
-    foreach($users as $user) {
+    foreach ($users as $user) {
         $user_id = $user->ID;
         $user_email = $user->user_email;
 
-        //echo '<pre>'.var_export($user_email, true).'</pre>';
-
-        delete_user_meta( $user_id,  'user_activation_key',  $meta_value = '' );
-
-
+        delete_user_meta($user_id,  'user_activation_key',  $meta_value = '');
     }
-
 }
 
 
@@ -58,8 +60,15 @@ function user_verification_clean_user_meta(){
 
 add_action('user_verification_delete_unverified_user', 'user_verification_delete_unverified_user');
 
-function user_verification_delete_unverified_user(){
+function user_verification_delete_unverified_user()
+{
 
+
+    $user_verification_settings = get_option('user_verification_settings');
+    $delete_user_delay = isset($user_verification_settings['unverified']['delay']) ? $user_verification_settings['unverified']['delay'] : '720';
+    $delete_max_number = isset($user_verification_settings['unverified']['delete_max_number']) ? $user_verification_settings['unverified']['delete_max_number'] : 20;
+
+    $delete_user_delay_seconds = $delete_user_delay * 60;
 
     $meta_query = array();
 
@@ -78,35 +87,139 @@ function user_verification_delete_unverified_user(){
             //'role'    => 'administrator',
             'orderby' => 'ID',
             'order'   => 'ASC',
-            'number'  => 20,
+            'number'  => $delete_max_number,
             'paged'   => 1,
             'meta_query' => $meta_query,
 
         )
     );
 
-    //echo '<pre>'.var_export($users, true).'</pre>';
 
 
-    foreach($users as $user) {
+    if (!empty($users)) {
+        foreach ($users as $user) {
+            $user_id = $user->ID;
+            $user_email = $user->user_email;
+            $user_roles = $user->roles;
+
+            $user_registered = $user->user_registered;
+
+
+
+            $gmt_offset = get_option('gmt_offset');
+            $user_registered_gmt = date("Y-m-d H:i:s", strtotime('+' . $gmt_offset . ' hour', strtotime($user_registered)));
+            $datetime_now = date('Y-m-d H:i:s', strtotime('+' . $gmt_offset . ' hour'));
+            $seconds  = strtotime($datetime_now) - strtotime($user_registered_gmt);
+
+
+
+            if ($seconds > $delete_user_delay_seconds) {
+
+                if (!in_array('administrator', $user_roles)) {
+                    require_once(ABSPATH . 'wp-admin/includes/user.php');
+                    wp_delete_user($user_id, 1);
+                }
+            }
+        }
+    }
+}
+
+
+
+
+add_action('user_verification_existing_user_verified', 'user_verification_existing_user_verified');
+
+function user_verification_existing_user_verified()
+{
+
+
+    $meta_query = array();
+
+    $meta_query[] = array(
+        array(
+            'key' => 'user_activation_status',
+            'compare' => 'NOT EXISTS',
+        ),
+    );
+
+
+
+    $users = get_users(
+        array(
+            //'role'    => 'administrator',
+            'orderby' => 'ID',
+            'order'   => 'ASC',
+            'number'  => 100,
+            'paged'   => 1,
+            'meta_query' => $meta_query,
+
+        )
+    );
+
+
+
+    foreach ($users as $user) {
         $user_id = $user->ID;
         $user_email = $user->user_email;
         $user_roles = $user->roles;
 
-        //echo '<pre>'.var_export($user_email, true).'</pre>';
 
-        if(!in_array('administrator', $user_roles)){
-            wp_delete_user($user_id, 1);
+        if (!in_array('administrator', $user_roles)) {
+            update_user_meta($user_id, 'user_activation_status', 1);
         }
-
-
-
-
     }
-
 }
 
 
+add_shortcode('user_verification_validated_users_email', 'user_verification_validated_users_email');
+
+
+add_action('user_verification_validated_users_email', 'user_verification_validated_users_email');
+
+function user_verification_validated_users_email()
+{
+
+    $EmailVerifier = new UserVerificationEmailVerifier();
+
+    $meta_query = array();
+
+    $meta_query[] = array(
+        array(
+            'key' => 'uv_validated_user',
+            'compare' => 'NOT EXISTS',
+        ),
+    );
+
+
+
+    $users = get_users(
+        array(
+            //'role'    => 'administrator',
+            'orderby' => 'ID',
+            'order'   => 'ASC',
+            'number'  => 3,
+            'paged'   => 1,
+            'meta_query' => $meta_query,
+
+        )
+    );
+
+
+
+    foreach ($users as $user) {
+        $user_id = $user->ID;
+        $user_email = $user->user_email;
+        $user_roles = $user->roles;
+
+
+        if (!in_array('administrator', $user_roles)) {
+            $status = $EmailVerifier->verifyEmail($user_email);
+
+
+            //update_user_meta($user_id, 'uv_validated_user', 1);
+        }
+    }
+}
 
 
 
@@ -120,12 +233,13 @@ function user_verification_delete_unverified_user(){
 
 //add_action('user_verification_activation', 'user_verification_upgrade_settings');
 
-function user_verification_upgrade_settings(){
+function user_verification_upgrade_settings()
+{
 
     $user_verification_settings = get_option('user_verification_settings');
     $settings_upgrade_1_0_43 = isset($user_verification_settings['settings_upgrade_1_0_43']) ? $user_verification_settings['settings_upgrade_1_0_43'] : '';
 
-    if($settings_upgrade_1_0_43 == 'done') return;
+    if ($settings_upgrade_1_0_43 == 'done') return;
 
     $user_verification_settings = array();
 
@@ -176,7 +290,7 @@ function user_verification_upgrade_settings(){
     $uv_settings_blocked_domain =  get_option('uv_settings_blocked_domain');
     $user_verification_settings['spam_protection']['blocked_domain'] = $uv_settings_blocked_domain;
 
-    $uv_settings_allowed_domain=  get_option('uv_settings_allowed_domain');
+    $uv_settings_allowed_domain =  get_option('uv_settings_allowed_domain');
     $user_verification_settings['spam_protection']['allowed_domain'] = $uv_settings_allowed_domain;
 
     $user_verification_enable_block_username =  get_option('user_verification_enable_block_username');
@@ -237,8 +351,4 @@ function user_verification_upgrade_settings(){
     $user_verification_settings['settings_upgrade_1_0_43'] = 'done';
 
     update_option('user_verification_settings', $user_verification_settings);
-
-
 }
-
-

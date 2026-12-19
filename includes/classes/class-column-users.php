@@ -49,20 +49,39 @@ class class_user_verification_users_columns
             ob_start();
 
             $user_activation_status = get_user_meta($user_id, 'user_activation_status', true);
-            $user_activation_status = empty($user_activation_status) ? 0 : $user_activation_status;
+            //$user_activation_status = empty($user_activation_status) ? 0 : $user_activation_status;
             $uv_status                 = $user_activation_status == 1 ? __('Verified', 'user-verification') : __('Unverified', 'user-verification');
             $activation_key = get_user_meta($user_id, 'user_activation_key', true);
 
+            //var_dump($user_activation_status);
+
+
 ?>
             <div class='uv_status status-<?php echo esc_attr($user_activation_status); ?>'>
-                <?php echo esc_html($uv_status); ?>
+                <?php
+
+                if ($user_activation_status === '1') {
+                    echo esc_html_e('Verified', 'user-verification');
+                }
+
+                if ($user_activation_status === '0') {
+                    echo esc_html_e('Unverified', 'user-verification');
+                }
+
+                if ($user_activation_status === '') {
+                    echo esc_html_e('Old User', 'user-verification');
+                }
+
+
+
+                ?>
             </div>
             <div class='row-actions'>
                 <?php
 
                 $actionurl = admin_url() . 'users.php';
 
-                if ($user_activation_status == 0) {
+                if ($user_activation_status === '0' || $user_activation_status === '') {
 
                     $mark_as_verified_url = add_query_arg(
                         array(
@@ -83,16 +102,16 @@ class class_user_verification_users_columns
                         $actionurl
                     );
 
-                    $resend_verification_url = wp_nonce_url($resend_verification_url,  'resend_verification');
+                    $resend_verification_url = wp_nonce_url($resend_verification_url,  'resend_verification_' . $user_id);
 
 
                 ?>
 
                     <span class="mark_as_verified">
-                        <a href="<?php echo esc_url_raw($mark_as_verified_url); ?>"><?php echo __('Mark as Verified', 'user-verification'); ?></a>
+                        <a href="<?php echo esc_url_raw($mark_as_verified_url); ?>"><?php echo esc_html_e('Mark as Verified', 'user-verification'); ?></a>
                     </span> |
                     <span class="resend_verification">
-                        <a href="<?php echo esc_url_raw($resend_verification_url); ?>"><?php echo __('Resend verification', 'user-verification'); ?></a>
+                        <a href="<?php echo esc_url_raw($resend_verification_url); ?>"><?php echo esc_html_e('Resend verification', 'user-verification'); ?></a>
                     </span>
                 <?php
 
@@ -112,13 +131,18 @@ class class_user_verification_users_columns
 
                 ?>
                     <span class="mark_as_unverified">
-                        <a href="<?php echo esc_url_raw($mark_as_unverified_url); ?>"><?php echo __('Mark as unverified', 'user-verification'); ?></a>
+                        <a href="<?php echo esc_url_raw($mark_as_unverified_url); ?>"><?php echo esc_html_e('Mark as unverified', 'user-verification'); ?></a>
                     </span>
                 <?php
                 }
                 ?>
-                <span class='activation_key' title="<?php echo __('Activation key', 'user-verification'); ?>"><?php
-                                                                                                                echo esc_html($activation_key); ?></span>
+
+                <?php
+
+
+
+                ?>
+
             </div>
 
 <?php

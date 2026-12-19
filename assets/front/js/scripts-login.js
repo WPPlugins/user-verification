@@ -1,92 +1,94 @@
-jQuery(document).ready(function($){
+document.addEventListener("DOMContentLoaded", function (event) {
+
+    var loginform = document.querySelector('#loginform');
 
 
-	//$("label[for='user_login'").text("Username or Email Address or Phone Number");
+    var passwordLbl = document.querySelector('.user-pass-wrap label');
+
+    var passwordInput = document.querySelector('.user-pass-wrap input[type=password]');
+    var passwordHidePass = document.querySelector('.wp-pwd button');
+
+
+    var submitBtn = document.querySelector('.submit input[type=submit]');
+    var submitBtnText = submitBtn.value;
+    var messageWrap = document.getElementById('user_verification-message');
+
+
+
+    submitBtn.value = 'Send OTP';
+    passwordLbl.innerHTML = 'Enter OTP';
+
+    passwordLbl.style.display = 'none';
+
+    passwordInput.style.display = 'none';
+    passwordHidePass.style.opacity = 0;
+    submitBtn.setAttribute('sendotp', 'true');
+
+
+    loginform.addEventListener("submit", (event) => {
+
+
+        var sendotp = submitBtn.getAttribute("sendotp");
 
 
 
 
-	$(document).on('click', '#send-otp', function() {
+        if (sendotp != null) {
+            event.preventDefault();
+            var formData = new FormData(loginform);
+            var log = formData.get('log');
+            var user_verification_otp_nonce = formData.get('user_verification_otp_nonce');
 
-		user_login = $('#user_login').val();
 
+            messageWrap.innerHTML = '<i class="fas fa-spin fa-spinner"></i>';
 
-		//console.log(user_login.length );
-        //console.log(grecaptcha.getResponse() );
+            if (log != undefined && log.length == 0) {
+                messageWrap.innerHTML = 'Username should not empty';
 
-        // 'g-recaptcha-response': grecaptcha.getResponse()
+                return '';
 
-        if(user_login.length <= 0 || user_login == null){
-            error = $( '<div id="login_error">\t<strong>Error</strong>: Username or email should not empty.<br></div>' ).insertBefore( "#loginform" );
+            }
 
-            setTimeout( function(){
+            jQuery.ajax({
+                type: 'POST',
+                context: this,
+                url: user_verification_ajax.user_verification_ajaxurl,
+                data: {
+                    "action": "user_verification_send_otp",
+                    'user_login': log,
+                    'nonce': user_verification_otp_nonce,
+                },
+                success: function (response) {
+                    var data = JSON.parse(response);
+                    otp_via_mail = data['otp_via_mail'];
+                    otp_via_sms = data['otp_via_sms'];
+                    error = data['error'];
+                    success_message = data['success_message'];
 
-                error.fadeOut(2000).remove();
+                    passwordInput.value = '';
 
-            }, 3000 );
+                    if (error) {
+                        messageWrap.innerHTML = error;
 
-            return;
+                    } else {
+
+                        messageWrap.innerHTML = success_message;
+
+                        submitBtn.removeAttribute('sendotp');
+                        submitBtn.value = submitBtnText;
+                        passwordLbl.style.display = 'block'
+
+                        passwordInput.style.display = 'block'
+
+                    }
+
+                }
+            });
+
         }
 
 
-        $(this).addClass('loading');
-
-		$.ajax(
-			{
-				type: 'POST',
-				context: this,
-				url:user_verification_ajax.user_verification_ajaxurl,
-				data: {"action": "user_verification_send_otp", 'user_login': user_login,  },
-				success: function(response)
-				{
-					var data = JSON.parse( response );
-					otp_via_mail = data['otp_via_mail'];
-					otp_via_sms = data['otp_via_sms'];
-                    error = data['error'];
-					success_message = data['success_message'];
-
-                    $(this).removeClass('loading');
-
-
-                    //console.log(data);
-					//console.log(data.success_message);
-
-                    if(error){
-                        error = $( error ).insertBefore( '#loginform' );
-						setTimeout( function(){error.fadeOut(500).remove();}, 3000 );
-
-                    }
-
-                    else{
-
-
-                        if(otp_via_sms || otp_via_mail){
-							message = $( success_message ).insertBefore( '#loginform' );
-							setTimeout( function(){message.fadeOut(500).remove();}, 3000 );
-
-                            //$(this).text('OTP has been sent');
-
-
-                        }
-
-
-                        $('.user-pass-wrap, .forgetmenot, .submit').fadeIn('slow');
-                        //$(this).fadeOut();
-                        $('#user_pass').removeAttr('disabled');
-                        $("label[for='user_pass'").text("Enter OTP");
-
-                    }
-
-					//location.reload();
-				}
-			});
-
-
-
-	})
-
-
-
+    });
 
 
 
